@@ -1,3 +1,11 @@
+v2.50 - 29 November 2026
+
+Beacon test no longer depends on today's date. Three createHandler tests in test/hit-handler.test.mjs expected hitm:2026-08-01 keys while the handler builds its day key from the real clock (makassarDateKey(new Date()) in api/_hit-handler.js), so they failed on any other day. The createHandler block now freezes Date at 2026-08-01T04:00:00Z (12:00 WITA) with Node's built-in mock timers (node:test mock.timers, Date only) and resets it after each test. npm test now passes 13 of 13 on any date.
+
+Test file only. Not changed: api/ (what the beacon records, WITA day boundaries, Redis keys, TTLs and API responses), package.json and package-lock.json (no new dependencies), any .html file, vercel.json.
+
+sitemap.xml - Not changed.
+
 v2.49 - 29 November 2026
 
 WhatsApp openers by service and source. Every pre-filled WhatsApp line now says what the visitor wants, and a small inline script adds how they found us.
