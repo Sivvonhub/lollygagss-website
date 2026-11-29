@@ -1,4 +1,4 @@
-import { test, describe } from 'node:test';
+import { test, describe, mock, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { isBotUA, buildHitKeys, createHandler } from '../api/_hit-handler.js';
 
@@ -106,6 +106,16 @@ describe('buildHitKeys (test/paid/bot classification)', () => {
 });
 
 describe('createHandler (alias parity + write completion)', () => {
+  // The handler builds its day key from the real clock (makassarDateKey(new Date())),
+  // so freeze Date at 2026-08-01 12:00 WITA (04:00 UTC), mid-day so no WITA
+  // midnight boundary is near. Only Date is mocked; timers and promises run as normal.
+  beforeEach(() => {
+    mock.timers.enable({ apis: ['Date'], now: new Date('2026-08-01T04:00:00Z') });
+  });
+  afterEach(() => {
+    mock.timers.reset();
+  });
+
   test('always responds 204, even without a configured redis client', async () => {
     const handler = createHandler(null);
     const req = makeReq({ p: '/', g: '0', ect: '', vw: '390' }, 'curl/8.5.0');
