@@ -897,5 +897,41 @@
   })();
 </script>
 
+<!-- wa-opener v1: adds how the visitor found us to pre-filled WhatsApp lines. No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
+<script>
+(function () {
+  try {
+    var KEY = 'lg_wa_src';
+    var q = location.search, src = '', saved = '', rh = '';
+    var um = (q.match(/[?&]utm_medium=([^&]*)/) || [])[1] || '';
+    var us = ((q.match(/[?&]utm_source=([^&]*)/) || [])[1] || '').toLowerCase();
+    try { rh = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
+    if (/[?&](gclid|gbraid|wbraid)=/.test(q)) src = 'ad';
+    else if (/^gbp/i.test(um)) src = 'maps';
+    else if (us === 'ig' || us === 'instagram' || /(^|\.)instagram\.com$/.test(rh)) src = 'instagram';
+    else if (us === 'threads' || /(^|\.)threads\.(com|net)$/.test(rh)) src = 'threads';
+    else if (us === 'facebook' || us === 'fb' || /(^|\.)facebook\.com$/.test(rh)) src = 'facebook';
+    else if (us === 'pinterest' || /(^|\.)pinterest\.[a-z.]+$/.test(rh)) src = 'pinterest';
+    else if (/(^|\.)google\.[a-z.]+$/.test(rh)) src = 'google';
+    try { saved = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    var use = src === 'ad' ? 'ad' : (saved || src);
+    if (!use) return;
+    try { sessionStorage.setItem(KEY, use); } catch (e) {}
+    var EN = { ad: 'I saw your ad', maps: 'I found you on Google Maps', instagram: 'I found you on Instagram', threads: 'I found you on Threads', facebook: 'I found you on Facebook', pinterest: 'I found you on Pinterest', google: 'I found you on Google' };
+    var ID = { ad: 'saya lihat iklannya', maps: 'saya tahu dari Google Maps', instagram: 'saya tahu dari Instagram', threads: 'saya tahu dari Threads', facebook: 'saya tahu dari Facebook', pinterest: 'saya tahu dari Pinterest', google: 'saya tahu dari Google' };
+    if (!EN[use]) return;
+    var GE = 'Hi Lollygagss Studio, ', GI = 'Halo Lollygagss Studio, ';
+    var links = document.querySelectorAll('a[href^="https://wa.me/"]');
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].href), t = u.searchParams.get('text'), n = '';
+      if (!t) continue;
+      if (t.indexOf(GE) === 0) n = GE + EN[use] + ' and ' + t.slice(GE.length);
+      else if (t.indexOf(GI) === 0) n = GI + ID[use] + ' dan ' + t.slice(GI.length).replace(/^saya /, '');
+      if (n) links[i].href = u.origin + u.pathname + '?text=' + encodeURIComponent(n).replace(/'/g, '%27');
+    }
+  } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
