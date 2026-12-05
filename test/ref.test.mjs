@@ -6,7 +6,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createRefHandler, createRefReportHandler, refFor, validateSave,
-  DAILY_CAP, TTL_SECONDS, refKey, dayKey, cappedKey,
+  DAILY_CAP, TEST_DAILY_CAP, TTL_SECONDS, refKey, dayKey, cappedKey,
 } from '../api/_ref-shared.js';
 
 function makeFakeRedis() {
@@ -141,6 +141,19 @@ describe('/api/r save', () => {
     assert.equal(resT.statusCode, 200);
   });
 
+  test('test records have their own cap of 200 a day, counted once per click under their own key', async () => {
+    const redis = makeFakeRedis();
+    redis.sets.set(dayKey('2026-12-06', true), new Set(Array.from({ length: TEST_DAILY_CAP }, (_, i) => 'T' + i)));
+    const res = await save(redis, body({ t: 1 }));
+    assert.equal(res.statusCode, 503);
+    await save(redis, body({ t: 1, n: 2 }));
+    assert.equal(redis.sets.get(cappedKey('2026-12-06', true)).size, 1);
+    assert.ok(!redis.sets.has(cappedKey('2026-12-06', false)));
+    assert.equal(redis.hashes.size, 0);
+    assert.equal((await save(redis, body({ c: 'REALCLICK' }))).statusCode, 200); // real records unaffected
+    assert.equal(TEST_DAILY_CAP, 200);
+  });
+
   test('rejects malformed, oversized and unexpected input (400), nothing written', async () => {
     const redis = makeFakeRedis();
     const bad = [
@@ -252,6 +265,9 @@ describe('/api/ref-report lookup', () => {
     assert.deepEqual(Object.keys(res.body.records[0]).sort(),
       ['allClickIds', 'arrivedUtc', 'attempt', 'bot', 'clickId', 'landingPath', 'lang', 'ref', 'savedUtc', 'savedWitaDate', 'test', 'type']);
     assert.deepEqual(res.body.cappedByDay, { '2026-12-06': 3 });
+    assert.deepEqual(res.body.cappedTestByDay, {});
+    redis.sets.set(cappedKey('2026-12-06', true), new Set(['gclid:t1', 'gclid:t2']));
+    assert.deepEqual((await lookup(redis, { days: '7' })).body.cappedTestByDay, { '2026-12-06': 2 });
     const withTests = await lookup(redis, { days: '7', tests: '1' });
     assert.equal(withTests.body.count, 2);
     assert.ok(withTests.body.records.some((r) => r.test === 1 && r.clickId === 'TEST-REF-CHECK'));

@@ -587,7 +587,7 @@
   }
 </script>
 
-<!-- wa-opener v2: adds how the visitor found us to pre-filled WhatsApp lines, and a short ref for Google ad visitors (saved in the background to /api/r). No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
+<!-- wa-opener v2: adds how the visitor found us to pre-filled WhatsApp lines, and a short code for Google ad visitors (saved in the background to /api/r). No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
 <script>
 (function () {
   try {
@@ -648,14 +648,15 @@
     var EN = { ad: 'I saw your ad', maps: 'I found you on Google Maps', instagram: 'I found you on Instagram', threads: 'I found you on Threads', facebook: 'I found you on Facebook', pinterest: 'I found you on Pinterest', google: 'I found you on Google' };
     var ID = { ad: 'saya lihat iklannya', maps: 'saya tahu dari Google Maps', instagram: 'saya tahu dari Instagram', threads: 'saya tahu dari Threads', facebook: 'saya tahu dari Facebook', pinterest: 'saya tahu dari Pinterest', google: 'saya tahu dari Google' };
     if (!EN[use]) return;
-    var tag = ref ? ' (ref ' + ref + ')' : '';
+    // Ad visitors with a ref: the v1 line, then the code as its own sentence.
+    function withCode(s, code) { return /[.!?]$/.test(s) ? s + code : s + '.' + code; }
     var GE = 'Hi Lollygagss Studio, ', GI = 'Halo Lollygagss Studio, ';
     var links = document.querySelectorAll('a[href^="https://wa.me/"]'), next = [];
     for (var j = 0; j < links.length; j++) {
       var u = new URL(links[j].href), t = u.searchParams.get('text'), n = '';
       if (!t) continue;
-      if (t.indexOf(GE) === 0) n = GE + EN[use] + tag + ' and ' + t.slice(GE.length);
-      else if (t.indexOf(GI) === 0) n = GI + ID[use] + tag + ' dan ' + t.slice(GI.length).replace(/^saya /, '');
+      if (t.indexOf(GE) === 0) { n = GE + EN[use] + ' and ' + t.slice(GE.length); if (ref) n = withCode(n, ' My code is ' + ref + '.'); }
+      else if (t.indexOf(GI) === 0) { n = GI + ID[use] + ' dan ' + t.slice(GI.length).replace(/^saya /, ''); if (ref) n = withCode(n, ' Kode saya ' + ref + '.'); }
       if (n) next.push([links[j], u.origin + u.pathname + '?text=' + encodeURIComponent(n).replace(/'/g, '%27')]);
     }
     for (var m = 0; m < next.length; m++) next[m][0].href = next[m][1];

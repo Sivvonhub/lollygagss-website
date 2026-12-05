@@ -18,6 +18,7 @@
 //   wref:capped:<WITA date> HyperLogLog of clicks ("<type>:<click id>")
 //                          refused by the daily cap: page retries are not
 //                          counted twice, and it never grows past ~12 KB
+//   wref:cappedtest:<WITA date> the same for test records (cap 200 a day)
 // Every key expires after 100 days, so each record outlives Google's 90-day
 // window for offline conversion uploads.
 //
@@ -40,6 +41,7 @@ export const CLICK_TYPES = ['gclid', 'gbraid', 'wbraid']; // precedence order
 export const CLICK_ID_RE = /^[A-Za-z0-9_-]{1,512}$/;
 export const TTL_SECONDS = 100 * 24 * 60 * 60;
 export const DAILY_CAP = 2000; // new non-test records per WITA day
+export const TEST_DAILY_CAP = 200; // new test (bcn=test) records per WITA day
 export const MAX_ATTEMPTS = 5;
 export const MAX_BODY = 4096; // three click IDs of up to 512 characters still fit
 export const REPORT_CHUNK = 200; // references per pipelined lookup request
@@ -50,7 +52,7 @@ const ALLOWED_KEYS = new Set(['r', 'k', 'c', 'ids', 'p', 'l', 't', 'a', 'n']);
 
 export const refKey = (r) => `${KEY_PREFIX}:${r}`;
 export const dayKey = (day, test) => `${KEY_PREFIX}:${test ? 'tday' : 'day'}:${day}`;
-export const cappedKey = (day) => `${KEY_PREFIX}:capped:${day}`;
+export const cappedKey = (day, test) => `${KEY_PREFIX}:${test ? 'cappedtest' : 'capped'}:${day}`;
 
 const DAY_MS = 86400000;
 
@@ -161,16 +163,15 @@ export function createRefHandler(redis, now = () => new Date()) {
         console.log(JSON.stringify({ evt: 'ref', r: rec.r, outcome: 'duplicate' }));
         return res.status(200).json({ ok: 1, dup: 1 });
       }
-      if (!rec.t) {
-        const count = Number(await redis.scard(dayKey(day, false))) || 0;
-        if (count >= DAILY_CAP) {
-          const p = redis.pipeline();
-          p.pfadd(cappedKey(day), field);
-          p.expire(cappedKey(day), TTL_SECONDS);
-          await p.exec();
-          console.log(JSON.stringify({ evt: 'ref', r: rec.r, outcome: 'capped' }));
-          return res.status(503).json({ ok: 0, error: 'daily cap' });
-        }
+      // Separate caps: 2,000 new real records and 200 new test records a day.
+      const count = Number(await redis.scard(dayKey(day, rec.t))) || 0;
+      if (count >= (rec.t ? TEST_DAILY_CAP : DAILY_CAP)) {
+        const p = redis.pipeline();
+        p.pfadd(cappedKey(day, rec.t), field);
+        p.expire(cappedKey(day, rec.t), TTL_SECONDS);
+        await p.exec();
+        console.log(JSON.stringify({ evt: 'ref', r: rec.r, outcome: 'capped', t: rec.t }));
+        return res.status(503).json({ ok: 0, error: 'daily cap' });
       }
       const stored = { ...rec, a: plausibleArrival(rec.a, stamp), bot: isBotUA(ua) ? 1 : 0, s: stamp.toISOString() };
       const p = redis.pipeline();
@@ -281,10 +282,14 @@ export function createRefReportHandler(redis, secret, now = () => new Date()) {
       records.sort((x, y) => (x.savedUtc < y.savedUtc ? 1 : -1));
 
       const cp = redis.pipeline();
-      for (const d of dates) cp.pfcount(cappedKey(d));
+      for (const d of dates) { cp.pfcount(cappedKey(d, 0)); cp.pfcount(cappedKey(d, 1)); }
       const cappedVals = await cp.exec();
-      const cappedByDay = {};
-      dates.forEach((d, i) => { const n = Number(cappedVals[i]) || 0; if (n) cappedByDay[d] = n; });
+      const cappedByDay = {}, cappedTestByDay = {};
+      dates.forEach((d, i) => {
+        const n = Number(cappedVals[2 * i]) || 0, nt = Number(cappedVals[2 * i + 1]) || 0;
+        if (n) cappedByDay[d] = n;
+        if (nt) cappedTestByDay[d] = nt;
+      });
 
       return res.status(200).json({
         timezone: 'Asia/Makassar',
@@ -295,6 +300,7 @@ export function createRefReportHandler(redis, secret, now = () => new Date()) {
         testsIncluded: withTests,
         count: records.length,
         cappedByDay,
+        cappedTestByDay,
         records,
       });
     } catch (err) {

@@ -150,8 +150,8 @@ describe('wa-opener v2: ad arrivals', () => {
     const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
     const r = refFor('gclid', 'TEST-REF-CHECK');
     assert.deepEqual(texts, [
-      `Hi Lollygagss Studio, I saw your ad (ref ${r}) and I'd like to book a nail appointment.`,
-      `Hi Lollygagss Studio, I saw your ad (ref ${r}) and I have a question.`,
+      `Hi Lollygagss Studio, I saw your ad and I'd like to book a nail appointment. My code is ${r}.`,
+      `Hi Lollygagss Studio, I saw your ad and I have a question. My code is ${r}.`,
     ]);
     assert.equal(b.calls.length, 1);
     const { url, opts, body } = b.calls[0];
@@ -169,13 +169,13 @@ describe('wa-opener v2: ad arrivals', () => {
     assert.equal(state(b).cur.ok, 1);
   });
 
-  test('Indonesian page: "saya lihat iklannya (ref …) dan …"', async () => {
+  test('Indonesian page: "saya lihat iklannya dan … Kode saya XXXXX."', async () => {
     const b = makeBrowser();
     const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK', path: '/id/salon-kuku-kerobokan', lang: 'id', lines: ID_LINES });
     const r = refFor('gclid', 'TEST-REF-CHECK');
     assert.deepEqual(texts, [
-      `Halo Lollygagss Studio, saya lihat iklannya (ref ${r}) dan mau booking perawatan kuku.`,
-      `Halo Lollygagss Studio, saya lihat iklannya (ref ${r}) dan mau tanya jadwal untuk perawatan kuku.`,
+      `Halo Lollygagss Studio, saya lihat iklannya dan mau booking perawatan kuku. Kode saya ${r}.`,
+      `Halo Lollygagss Studio, saya lihat iklannya dan mau tanya jadwal untuk perawatan kuku. Kode saya ${r}.`,
     ]);
     assert.equal(b.calls[0].body.l, 'id');
   });
@@ -184,7 +184,7 @@ describe('wa-opener v2: ad arrivals', () => {
     const b = makeBrowser();
     await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
     const texts = await runPage(b, { search: '', path: '/services' });
-    assert.match(texts[0], new RegExp(`I saw your ad \\(ref ${refFor('gclid', 'TEST-REF-CHECK')}\\) and`));
+    assert.match(texts[0], new RegExp(`^Hi Lollygagss Studio, I saw your ad and .* My code is ${refFor('gclid', 'TEST-REF-CHECK')}\\.$`));
     assert.equal(b.calls.length, 1);
   });
 
@@ -224,7 +224,7 @@ describe('wa-opener v2: ad arrivals', () => {
     const b = makeBrowser({ fetchPlan: [503, 503, 503] });
     await runPage(b, { search: '?gclid=FIRSTCLICK' });
     const texts = await runPage(b, { search: '?gclid=SECONDCLICK' });
-    assert.match(texts[0], new RegExp(`\\(ref ${refFor('gclid', 'SECONDCLICK')}\\)`));
+    assert.match(texts[0], new RegExp(`My code is ${refFor('gclid', 'SECONDCLICK')}\\.$`));
     const s = state(b);
     assert.equal(s.cur.c, 'SECONDCLICK');
     assert.equal(s.pend.length, 1);
@@ -238,7 +238,7 @@ describe('wa-opener v2: failures and retries (B4)', () => {
   test('failed save: links unchanged by it, retried after 4 s on the same page', async () => {
     const b = makeBrowser({ fetchPlan: ['network'] });
     const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
-    assert.match(texts[0], /\(ref [2-9A-Z]{5}\)/);
+    assert.match(texts[0], / My code is [2-9A-Z]{5}\.$/);
     assert.equal(b.timers.length, 1);
     assert.equal(b.timers[0].ms, 4000);
     assert.equal(state(b).cur.ok, 0);
@@ -344,7 +344,7 @@ describe('wa-opener v2: failures and retries (B4)', () => {
     const b = makeBrowser();
     b.storage.data.set('lg_wa_ref', '{not json');
     const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
-    assert.match(texts[0], new RegExp(`\\(ref ${refFor('gclid', 'TEST-REF-CHECK')}\\)`));
+    assert.match(texts[0], new RegExp(`My code is ${refFor('gclid', 'TEST-REF-CHECK')}\\.$`));
     assert.equal(state(b).cur.ok, 1);
   });
 
@@ -379,13 +379,25 @@ describe('wa-opener v2: everything else reads exactly as v1 (B3)', () => {
     }
   }
 
-  test('only the ref is added to the ad phrase: v2 text minus " (ref XXXXX)" equals v1', async () => {
+  test('only the code sentence is added: v2 text minus " My code is XXXXX." / " Kode saya XXXXX." equals v1', async () => {
     for (const [lang, lines] of [['en', EN_LINES], ['id', ID_LINES]]) {
       const opts = { search: '?gclid=TEST-REF-CHECK', lang, lines };
       const v2 = await runPage(makeBrowser(), opts);
       const v1 = await runPage(makeBrowser(), { ...opts, script: V1 });
-      assert.deepEqual(v2.map((t) => t.replace(/ \(ref [2-9A-Z]{5}\)/, '')), v1);
+      assert.deepEqual(v2.map((t) => t.replace(/ (My code is|Kode saya) [2-9A-Z]{5}\.$/, '')), v1);
     }
+  });
+
+  test('a request without ending punctuation gets a full stop before the code; ! and ? are kept', async () => {
+    const r = refFor('gclid', 'TEST-REF-CHECK');
+    const texts = await runPage(makeBrowser(), { search: '?gclid=TEST-REF-CHECK', lines: ['Hi Lollygagss Studio, I have a question', 'Hi Lollygagss Studio, can I book today?', 'Hi Lollygagss Studio, I want nails!'] });
+    assert.deepEqual(texts, [
+      `Hi Lollygagss Studio, I saw your ad and I have a question. My code is ${r}.`,
+      `Hi Lollygagss Studio, I saw your ad and can I book today? My code is ${r}.`,
+      `Hi Lollygagss Studio, I saw your ad and I want nails! My code is ${r}.`,
+    ]);
+    const id = await runPage(makeBrowser(), { search: '?gclid=TEST-REF-CHECK', lang: 'id', lines: ['Halo Lollygagss Studio, saya mau booking'] });
+    assert.deepEqual(id, [`Halo Lollygagss Studio, saya lihat iklannya dan mau booking. Kode saya ${r}.`]);
   });
 
   test('links that are not wa.me openers are left alone', async () => {
