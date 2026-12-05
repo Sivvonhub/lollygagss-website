@@ -980,7 +980,7 @@
       return 4294967296 * (2097151 & h2) + (h1 >>> 0);
     }
     function mkRef(s) { var h = h53(s), r = '', i; for (i = 0; i < 5; i++) { r += ABC.charAt(h % 23); h = Math.floor(h / 23); } return r; }
-    function load() { var o = JSON.parse(sessionStorage.getItem(RKEY) || 'null'); return (o && typeof o === 'object' && o.pend) ? o : { cur: null, pend: [] }; }
+    function load() { var o = null, s = sessionStorage.getItem(RKEY); try { o = JSON.parse(s || 'null'); } catch (e) {} return (o && typeof o === 'object' && o.pend && o.pend.filter) ? o : { cur: null, pend: [] }; }
     function keep(o) { var s = JSON.stringify(o); sessionStorage.setItem(RKEY, s); return sessionStorage.getItem(RKEY) === s; }
     if (use === 'ad' && typeof fetch === 'function') {
       try {
@@ -996,6 +996,7 @@
           var good = !!k && ids[k] === c;
           if (!(good && st.cur && st.cur.k === k && st.cur.c === c)) {
             if (st.cur && !st.cur.ok && st.cur.n < 5) { st.pend.push(st.cur); if (st.pend.length > 3) st.pend.shift(); }
+            st.pend = st.pend.filter(function (z) { return z && !(good && z.k === k && z.c === c); });
             st.cur = good ? { r: mkRef(k + ':' + c), k: k, c: c, ids: ids, p: location.pathname, l: document.documentElement.lang === 'id' ? 'id' : 'en', t: /[?&]bcn=test(&|$)/.test(q) ? 1 : 0, a: new Date().toISOString(), ok: 0, n: 0 } : null;
           }
           if (!keep(st)) st = null;
@@ -1023,7 +1024,7 @@
     // every later page of the visit, and on a back/forward-cache restore.
     // Up to 5 attempts per record. A 400 (rejected) is not retried.
     if (!st) return;
-    var again = false;
+    var again = false, busy = {};
     function mark(rec, ok, stop) {
       try {
         var o = load(), all = [o.cur].concat(o.pend), x;
@@ -1040,18 +1041,21 @@
         var o = load(), all = [o.cur].concat(o.pend), out = [];
         for (var y = 0; y < all.length; y++) {
           var rec = all[y];
-          if (!rec || rec.ok || rec.n >= 5) continue;
+          if (!rec || rec.ok || rec.n >= 5 || busy[rec.k + ':' + rec.c]) continue;
           rec.n++;
           out.push(rec);
         }
         if (!out.length || !keep(o)) return;
         out.forEach(function (rec) {
+          var id = rec.k + ':' + rec.c;
+          busy[id] = 1;
           var body = JSON.stringify({ r: rec.r, k: rec.k, c: rec.c, ids: rec.ids, p: rec.p, l: rec.l, t: rec.t, a: rec.a, n: rec.n });
           fetch('/api/r', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).then(function (res) {
+            busy[id] = 0;
             if (res.ok) mark(rec, true, false);
             else if (res.status === 400) mark(rec, false, true);
             else retry();
-          }, retry);
+          }, function () { busy[id] = 0; retry(); });
         });
       } catch (e) {}
     }

@@ -29,6 +29,11 @@ function makeFakeRedis() {
         expire(k, s) { ops.push(() => { ttl.set(k, s); return 1; }); return p; },
         sadd(k, m) { ops.push(() => { if (!sets.has(k)) sets.set(k, new Set()); sets.get(k).add(m); return 1; }); return p; },
         incr(k) { ops.push(() => { kv.set(k, (Number(kv.get(k)) || 0) + 1); return kv.get(k); }); return p; },
+        // Reads inside a pipeline. Upstash auto-deserialises, so an all-digit
+        // set member such as "23456" comes back as a number: mimic that.
+        smembers(k) { ops.push(() => [...(sets.get(k) || [])].map((m) => (/^\d+$/.test(m) ? Number(m) : m))); return p; },
+        hgetall(k) { ops.push(() => { const h = hashes.get(k); return h ? Object.fromEntries([...h].map(([f, v]) => [f, JSON.parse(v)])) : null; }); return p; },
+        scard(k) { ops.push(() => sets.get(k)?.size || 0); return p; },
         async exec() { log.push(['exec', ops.length]); return ops.map((f) => f()); },
       };
       return p;
@@ -121,12 +126,13 @@ describe('/api/r save', () => {
     assert.equal(redis.hashes.get(refKey(refFor('gclid', pair[0]))).size, 2);
   });
 
-  test('daily cap: non-test saves refused at 2,000 and counted; tests not capped', async () => {
+  test('daily cap: non-test saves refused at 2,000 and counted once per click; tests not capped', async () => {
     const redis = makeFakeRedis();
     redis.sets.set(dayKey('2026-12-06', false), new Set(Array.from({ length: DAILY_CAP }, (_, i) => 'X' + i)));
     const res = await save(redis, body());
     assert.equal(res.statusCode, 503);
-    assert.equal(redis.kv.get(cappedKey('2026-12-06')), 1);
+    await save(redis, body({ n: 2 })); // the page retries: still one refused click
+    assert.equal(redis.sets.get(cappedKey('2026-12-06')).size, 1);
     assert.equal(redis.hashes.size, 0);
     const resT = await save(redis, body({ t: 1 }));
     assert.equal(resT.statusCode, 200);
@@ -135,7 +141,7 @@ describe('/api/r save', () => {
   test('rejects malformed, oversized and unexpected input (400), nothing written', async () => {
     const redis = makeFakeRedis();
     const bad = [
-      { raw: '' }, { raw: 'not json' }, { raw: '[]' }, { raw: 'x'.repeat(2049) }, { raw: 42 },
+      { raw: '' }, { raw: 'not json' }, { raw: '[]' }, { raw: 'x'.repeat(4097) }, { raw: 42 }, { raw: { ...body() } },
       { b: body({ extra: 1 }) },
       { b: body({ k: 'fbclid' }) },
       { b: { ...body(), r: 'AAAAA' } },
@@ -161,6 +167,38 @@ describe('/api/r save', () => {
     }
     assert.equal(redis.hashes.size, 0);
     assert.equal(redis.log.length, 0);
+  });
+
+  test('a real record with three 512-character click IDs fits the body limit', async () => {
+    const redis = makeFakeRedis();
+    const g = 'g'.repeat(512), b = 'b'.repeat(512), w = 'w'.repeat(512);
+    const res = await save(redis, { ...body({ c: g }), ids: { gclid: g, gbraid: b, wbraid: w } });
+    assert.equal(res.statusCode, 200);
+  });
+
+  test('a Buffer body (text/plain read as bytes) is accepted', async () => {
+    const redis = makeFakeRedis();
+    const res = await save(redis, null, { raw: Buffer.from(JSON.stringify(body())) });
+    assert.equal(res.statusCode, 200);
+  });
+
+  test('implausible visitor clock: record saved, arrival time dropped', async () => {
+    for (const a of ['2099-12-31T23:59:59Z', '2020-01-01T00:00:00Z']) {
+      const redis = makeFakeRedis();
+      assert.equal((await save(redis, body({ a }))).statusCode, 200);
+      const stored = JSON.parse([...redis.hashes.values()][0].get('gclid:TEST-REF-CHECK'));
+      assert.equal(stored.a, null);
+      assert.equal(stored.s, NOW.toISOString());
+    }
+  });
+
+  test('a rejected save logs its well-formed ref, never the click ID', async () => {
+    const lines = [], orig = console.log;
+    console.log = (x) => lines.push(String(x));
+    try { await save(makeFakeRedis(), body({ l: 'fr' })); } finally { console.log = orig; }
+    const r = refFor('gclid', 'TEST-REF-CHECK');
+    assert.ok(lines.some((l) => l.includes(`"r":"${r}"`) && l.includes('"invalid"')));
+    assert.ok(!lines.some((l) => l.includes('TEST-REF-CHECK')));
   });
 
   test('unknown landing path is bucketed to /other by the beacon allow-list', () => {
@@ -203,7 +241,7 @@ describe('/api/ref-report lookup', () => {
     const redis = makeFakeRedis();
     await save(redis, body({ c: 'REALCLICK1' }));
     await save(redis, body({ c: 'TEST-REF-CHECK', t: 1 }));
-    redis.kv.set(cappedKey('2026-12-06'), '3');
+    redis.sets.set(cappedKey('2026-12-06'), new Set(['gclid:a', 'gclid:b', 'gclid:c']));
     const res = await lookup(redis, { days: '7' });
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.count, 1);
@@ -234,6 +272,21 @@ describe('/api/ref-report lookup', () => {
     const bad = await lookup(makeFakeRedis(), { ref: 'k7q2o' });
     assert.equal(bad.body.found, false);
     assert.equal(bad.body.validFormat, false);
+  });
+
+  test('days report is pipelined: a few round trips for many references, all-digit refs handled', async () => {
+    const redis = makeFakeRedis();
+    for (let i = 0; i < 450; i++) await save(redis, body({ c: 'BULK' + i }));
+    const digitRef = '23456';
+    redis.hashes.set(refKey(digitRef), new Map([['gclid:X', JSON.stringify({ r: digitRef, k: 'gclid', c: 'X', ids: { gclid: 'X' }, p: '/', l: 'en', t: 0, a: null, n: 1, bot: 0, s: NOW.toISOString() })]]));
+    redis.sets.get(dayKey('2026-12-06', false)).add(digitRef);
+    let calls = 0;
+    const counting = { ...redis, pipeline() { calls++; return redis.pipeline(); }, async hgetall() { throw new Error('not pipelined'); }, async smembers() { throw new Error('not pipelined'); } };
+    const res = await lookup(counting, { days: '90' });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.count, 451);
+    assert.ok(res.body.records.some((x) => x.ref === digitRef));
+    assert.ok(calls <= 5, `pipelines used: ${calls}`);
   });
 
   test('days is clamped to 1..100 and records older than the window are left out', async () => {

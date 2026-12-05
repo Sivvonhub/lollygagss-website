@@ -15,7 +15,8 @@
 //                          share a reference are both kept.
 //   wref:day:<WITA date>   set of references saved that day (non-test)
 //   wref:tday:<WITA date>  set of references saved that day (test, bcn=test)
-//   wref:capped:<WITA date> count of saves refused by the daily cap
+//   wref:capped:<WITA date> set of clicks ("<type>:<click id>") refused by
+//                          the daily cap, so page retries are not counted twice
 // Every key expires after 100 days, so each record outlives Google's 90-day
 // window for offline conversion uploads.
 //
@@ -39,7 +40,8 @@ export const CLICK_ID_RE = /^[A-Za-z0-9_-]{1,512}$/;
 export const TTL_SECONDS = 100 * 24 * 60 * 60;
 export const DAILY_CAP = 2000; // new non-test records per WITA day
 export const MAX_ATTEMPTS = 5;
-export const MAX_BODY = 2048;
+export const MAX_BODY = 4096; // three click IDs of up to 512 characters still fit
+export const REPORT_CHUNK = 200; // references per pipelined lookup request
 export const KEY_PREFIX = 'wref';
 
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
@@ -48,6 +50,8 @@ const ALLOWED_KEYS = new Set(['r', 'k', 'c', 'ids', 'p', 'l', 't', 'a', 'n']);
 export const refKey = (r) => `${KEY_PREFIX}:${r}`;
 export const dayKey = (day, test) => `${KEY_PREFIX}:${test ? 'tday' : 'day'}:${day}`;
 export const cappedKey = (day) => `${KEY_PREFIX}:capped:${day}`;
+
+const DAY_MS = 86400000;
 
 // cyrb53: a fast 53-bit string hash. Not for security; it only has to spread
 // click IDs evenly and give the same answer here and in the page. The inline
@@ -103,6 +107,14 @@ export function validateSave(o) {
   return { ok: true, rec: { r, k, c, ids: cleanIds, p: bucketPath(p), l, t, a, n } };
 }
 
+// The arrival time comes from the visitor's clock. A value more than a day
+// ahead of the server or older than the record's lifetime is not trusted:
+// the record is still saved, with a: null (the saved time s is always set).
+export function plausibleArrival(a, now) {
+  const t = Date.parse(a), n = now.getTime();
+  return t <= n + DAY_MS && t >= n - TTL_SECONDS * 1000 ? a : null;
+}
+
 function parseBody(raw) {
   let body = raw;
   if (Buffer.isBuffer(body)) body = body.toString('utf8');
@@ -125,9 +137,13 @@ export function createRefHandler(redis, now = () => new Date()) {
     res.setHeader('Cache-Control', 'no-store, max-age=0');
     if (req.method !== 'POST') return res.status(405).end();
 
-    const v = validateSave(parseBody(req.body));
+    const parsed = parseBody(req.body);
+    const v = validateSave(parsed);
     if (!v.ok) {
-      console.log(JSON.stringify({ evt: 'ref', outcome: 'invalid', error: v.error }));
+      // Log the reference (never the click ID) when it is well formed, so a
+      // ref that was refused as invalid can be found in the function logs.
+      const r = parsed && typeof parsed.r === 'string' && REF_RE.test(parsed.r) ? parsed.r : undefined;
+      console.log(JSON.stringify({ evt: 'ref', r, outcome: 'invalid', error: v.error }));
       return res.status(400).json({ ok: 0, error: v.error });
     }
     if (!redis) return res.status(503).json({ ok: 0, error: 'storage not configured' });
@@ -148,14 +164,14 @@ export function createRefHandler(redis, now = () => new Date()) {
         const count = Number(await redis.scard(dayKey(day, false))) || 0;
         if (count >= DAILY_CAP) {
           const p = redis.pipeline();
-          p.incr(cappedKey(day));
+          p.sadd(cappedKey(day), field);
           p.expire(cappedKey(day), TTL_SECONDS);
           await p.exec();
           console.log(JSON.stringify({ evt: 'ref', r: rec.r, outcome: 'capped' }));
           return res.status(503).json({ ok: 0, error: 'daily cap' });
         }
       }
-      const stored = { ...rec, bot: isBotUA(ua) ? 1 : 0, s: stamp.toISOString() };
+      const stored = { ...rec, a: plausibleArrival(rec.a, stamp), bot: isBotUA(ua) ? 1 : 0, s: stamp.toISOString() };
       const p = redis.pipeline();
       p.hsetnx(key, field, JSON.stringify(stored));
       p.expire(key, TTL_SECONDS);
@@ -219,7 +235,7 @@ export function createRefReportHandler(redis, secret, now = () => new Date()) {
           .sort((x, y) => (x.savedUtc < y.savedUtc ? 1 : -1));
         return res.status(200).json(records.length
           ? { ref, found: true, records }
-          : { ref, found: false, validFormat: true, note: 'Not saved: the save never reached the server (or was refused by the daily cap, see cappedByDay in the days report).' });
+          : { ref, found: false, validFormat: true, note: 'Not saved: the save never reached the server, was refused by the daily cap (see cappedByDay in the days report) or was rejected as invalid (logged as evt ref, outcome invalid, in the /api/r function logs).' });
       }
 
       let days = parseInt(query.days, 10);
@@ -232,27 +248,40 @@ export function createRefReportHandler(redis, secret, now = () => new Date()) {
       for (let i = days - 1; i >= 0; i--) dates.push(makassarDateKey(new Date(nowDate.getTime() - i * 86400000)));
       const fromUtc = new Date(`${dates[0]}T00:00:00+08:00`).toISOString();
 
-      const refs = new Set();
+      // Pipelined: one request for the day sets, then one per 200 references,
+      // so a 90-day report stays a handful of Upstash round trips.
+      const dp = redis.pipeline();
       for (const d of dates) {
-        for (const r of (await redis.smembers(dayKey(d, false))) || []) refs.add(r);
-        if (withTests) for (const r of (await redis.smembers(dayKey(d, true))) || []) refs.add(r);
+        dp.smembers(dayKey(d, false));
+        if (withTests) dp.smembers(dayKey(d, true));
       }
+      const refs = new Set();
+      for (const members of await dp.exec()) for (const r of members || []) refs.add(String(r));
+
       const seen = new Set();
       const records = [];
-      for (const r of refs) {
-        const all = (await redis.hgetall(refKey(r))) || {};
-        for (const [field, v] of Object.entries(all)) {
-          const rec = asRecord(v);
-          if (!rec || seen.has(field)) continue;
-          seen.add(field);
-          if (rec.t && !withTests) continue;
-          if (!rec.s || rec.s < fromUtc) continue;
-          records.push(present(rec));
+      const list = [...refs];
+      for (let i = 0; i < list.length; i += REPORT_CHUNK) {
+        const hp = redis.pipeline();
+        const chunk = list.slice(i, i + REPORT_CHUNK);
+        for (const r of chunk) hp.hgetall(refKey(r));
+        const hashes = await hp.exec();
+        for (const all of hashes) {
+          for (const [field, v] of Object.entries(all || {})) {
+            const rec = asRecord(v);
+            if (!rec || seen.has(field)) continue;
+            seen.add(field);
+            if (rec.t && !withTests) continue;
+            if (!rec.s || rec.s < fromUtc) continue;
+            records.push(present(rec));
+          }
         }
       }
       records.sort((x, y) => (x.savedUtc < y.savedUtc ? 1 : -1));
 
-      const cappedVals = await redis.mget(...dates.map(cappedKey));
+      const cp = redis.pipeline();
+      for (const d of dates) cp.scard(cappedKey(d));
+      const cappedVals = await cp.exec();
       const cappedByDay = {};
       dates.forEach((d, i) => { const n = Number(cappedVals[i]) || 0; if (n) cappedByDay[d] = n; });
 

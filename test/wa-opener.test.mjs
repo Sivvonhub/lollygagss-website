@@ -59,8 +59,11 @@ function makeBrowser({ storage = makeStorage(), fetchPlan = [], noFetch = false 
   return { storage, fetchPlan, noFetch, calls: [], timers: [], listeners: {} };
 }
 
-async function runPage(browser, { script = V2, search = '', path = '/nail-salon-kerobokan', lang = 'en', referrer = '', lines = EN_LINES } = {}) {
-  const links = lines.map((l) => ({ href: hrefFor(l) }));
+async function runPage(browser, { script = V2, search = '', path = '/nail-salon-kerobokan', lang = 'en', referrer = '', lines = EN_LINES, ctxOver = {}, order = null } = {}) {
+  const links = lines.map((l) => {
+    let h = hrefFor(l);
+    return { get href() { return h; }, set href(v) { if (order) order.push('assign'); h = v; } };
+  });
   const ctx = {
     location: { search, pathname: path },
     document: {
@@ -72,12 +75,15 @@ async function runPage(browser, { script = V2, search = '', path = '/nail-salon-
     window: { addEventListener: (type, fn) => { (browser.listeners[type] ||= []).push(fn); } },
     setTimeout: (fn, ms) => { browser.timers.push({ fn, ms }); },
     URL, URLSearchParams, JSON, Math, Date, encodeURIComponent, Promise,
+    ...ctxOver,
   };
   if (!browser.noFetch) {
     ctx.fetch = (url, opts) => {
       browser.calls.push({ url, opts, body: JSON.parse(opts.body) });
+      if (order) order.push('fetch');
       const step = browser.fetchPlan.length ? browser.fetchPlan.shift() : 200;
       if (step === 'network') return Promise.reject(new Error('offline'));
+      if (step === 'hang') return new Promise(() => {});
       return Promise.resolve({ ok: step >= 200 && step < 300, status: step });
     };
   }
@@ -109,6 +115,26 @@ describe('wa-opener v2: the block itself', () => {
       await runPage(b, { search: `?${k}=${c}` });
       assert.equal(state(b).cur.r, refFor(k, c));
     }
+  });
+
+  test('hash parity on 20,000 random click IDs', () => {
+    const page = new vm.Script(V2.slice(V2.indexOf('function h53'), V2.indexOf('function load')) + ';mkRef', {});
+    const ctxRefs = vm.createContext({ Math, ABC: ALPHABET });
+    vm.runInContext('var ABC = "' + ALPHABET + '";', ctxRefs);
+    const mkRef = page.runInContext(ctxRefs);
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+    for (let i = 0; i < 20000; i++) {
+      let c = ''; const len = 1 + Math.floor(Math.random() * 120);
+      for (let j = 0; j < len; j++) c += chars[Math.floor(Math.random() * chars.length)];
+      const k = ['gclid', 'gbraid', 'wbraid'][i % 3];
+      assert.equal(mkRef(k + ':' + c), refFor(k, c), c);
+    }
+  });
+
+  test('links are rewritten before the save is sent', async () => {
+    const order = [];
+    await runPage(makeBrowser(), { search: '?gclid=TEST-REF-CHECK', order });
+    assert.deepEqual(order, ['assign', 'assign', 'fetch']);
   });
 
   test('refs use only the agreed alphabet (no 0 O 1 I L, vowels, S Z B G)', () => {
@@ -267,6 +293,50 @@ describe('wa-opener v2: failures and retries (B4)', () => {
       assert.match(texts[0], /^Hi Lollygagss Studio, I saw your ad and /, search);
       assert.equal(b.calls.length, 0, search);
     }
+  });
+
+  test('old browsers (no Math.imul, no URLSearchParams): v1 text, nothing sent', async () => {
+    const noImul = Object.create(Math); Object.defineProperty(noImul, 'imul', { value: undefined });
+    for (const ctxOver of [{ Math: noImul }, { URLSearchParams: undefined }]) {
+      const b = makeBrowser();
+      const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK', ctxOver });
+      assert.match(texts[0], /^Hi Lollygagss Studio, I saw your ad and /);
+      assert.equal(b.calls.length, 0);
+      assert.equal(b.storage.data.get('lg_wa_src'), 'ad');
+    }
+  });
+
+  test('at most 3 unsaved earlier clicks are kept', async () => {
+    const b = makeBrowser({ fetchPlan: Array(40).fill(503) });
+    for (const c of ['A1CLICK', 'A2CLICK', 'A3CLICK', 'A4CLICK', 'A5CLICK']) await runPage(b, { search: '?gclid=' + c });
+    assert.deepEqual(state(b).pend.map((x) => x.c), ['A2CLICK', 'A3CLICK', 'A4CLICK']);
+    assert.equal(state(b).cur.c, 'A5CLICK');
+  });
+
+  test('returning to an earlier ad URL does not queue the same click twice', async () => {
+    const b = makeBrowser({ fetchPlan: Array(40).fill(503) });
+    await runPage(b, { search: '?gclid=FIRSTCLICK' });
+    await runPage(b, { search: '?gclid=SECONDCLICK' });
+    await runPage(b, { search: '?gclid=FIRSTCLICK' });
+    const s = state(b);
+    assert.equal(s.cur.c, 'FIRSTCLICK');
+    assert.deepEqual(s.pend.map((x) => x.c), ['SECONDCLICK']);
+  });
+
+  test('a save still in flight is not sent again on the same page', async () => {
+    const b = makeBrowser({ fetchPlan: ['hang'] });
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    b.listeners.pageshow.at(-1)({ persisted: true });
+    await settle();
+    assert.equal(b.calls.length, 1);
+  });
+
+  test('corrupt stored state is replaced on the next ad arrival', async () => {
+    const b = makeBrowser();
+    b.storage.data.set('lg_wa_ref', '{not json');
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    assert.match(texts[0], new RegExp(`\\(ref ${refFor('gclid', 'TEST-REF-CHECK')}\\)`));
+    assert.equal(state(b).cur.ok, 1);
   });
 
   test('corrupt stored state does not break the links', async () => {
