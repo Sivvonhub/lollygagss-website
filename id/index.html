@@ -919,6 +919,13 @@
       .hero-bg-inner { animation:none; }
       .reveal, .reveal-left, .reveal-right, .reveal-stagger > * { opacity:1 !important; transform:none !important; transition:none; }
     }
+      /* Accessibility (Dec 2026): darker text where the light rose or grey fell
+       below 4.5:1 on white, and a 44 px tap area for the menu button. */
+    .btn-book-row { color:var(--rose-dark); border-color:var(--rose-dark); }
+    .btn-white { color:var(--rose-dark); }
+    .currency-bar > span, .lang-btn, .svc-table th { color:var(--gray-dark); }
+    .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+    .journal-card-link { display:inline-block; padding:8px 0; }
   </style>
 </head>
 <body>
@@ -954,7 +961,7 @@
       <a class="lang-btn" href="/" style="text-decoration:none;display:inline-block;">EN</a>
       <span class="lang-btn active" style="display:inline-block;">ID</span>
     </div>
-    <select class="currency-select" onchange="setCurrency(this.value)">
+    <select class="currency-select" aria-label="Mata uang" onchange="setCurrency(this.value)">
       <option value="IDR">IDR</option>
       <option value="AUD">AUD</option>
       <option value="USD">USD</option>
@@ -963,7 +970,7 @@
     </select>
     <a class="btn-book-nav" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Pesan</a>
   </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Buka menu">
+  <button class="nav-hamburger" id="hamburger" aria-label="Buka menu" aria-controls="mobileMenu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -1390,12 +1397,12 @@
   </div>
   <div class="footer-btm">
     <p>© 2026 Lollygagss Studio. Bali, Indonesia.</p>
-    <p style="cursor:pointer;color:var(--rose-light);" onclick="window.open('https://www.instagram.com/lollygagss_studio/','_blank')">♥ @lollygagss_studio</p>
+    <p><a href="https://www.instagram.com/lollygagss_studio/" target="_blank" rel="noopener" style="color:var(--rose-light);text-decoration:none;">♥ @lollygagss_studio</a></p>
   </div>
 </footer>
 
 <!-- ══ FLOATING WHATSAPP ══ -->
-<a class="wa-float"
+<a class="wa-float" aria-label="WhatsApp" rel="noopener"
    href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20booking."
    target="_blank" title="Chat di WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
@@ -1786,6 +1793,16 @@
       mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mm.classList.remove('open'); }); });
     }
   })();
+</script>
+<!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
+<script>
+(function () {
+  var hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+  if (!hb || !mm) return;
+  function sync() { hb.setAttribute('aria-expanded', mm.classList.contains('open') ? 'true' : 'false'); }
+  hb.addEventListener('click', function () { setTimeout(sync, 0); });
+  mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(sync, 0); }); });
+})();
 </script>
 <!-- wa-opener v1: adds how the visitor found us to pre-filled WhatsApp lines. No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
 <script>

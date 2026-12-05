@@ -1086,6 +1086,14 @@
       .reviews-grid { min-height:473px; }
     }
 
+      /* Accessibility (Dec 2026): darker text where the light rose or grey fell
+       below 4.5:1 on white, and a 44 px tap area for the menu button. */
+    .btn-book-row { color:var(--rose-dark); border-color:var(--rose-dark); }
+    .btn-white { color:var(--rose-dark); }
+    .currency-bar > span, .lang-btn, .svc-table th { color:var(--gray-dark); }
+    .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+    .journal-card-link { display:inline-block; padding:8px 0; }
+    .currency-bar > .fx-note { font-family:'Jost',sans-serif; font-size:11px; color:var(--gray-dark); letter-spacing:.3px; text-transform:none; flex-basis:100%; }
   </style>
 </head>
 <body>
@@ -1121,7 +1129,7 @@
       <span class="lang-btn active" style="display:inline-block;">EN</span>
       <a class="lang-btn" href="/id/services" style="text-decoration:none;display:inline-block;">ID</a>
     </div>
-    <select class="currency-select" onchange="setCurrency(this.value)">
+    <select class="currency-select" aria-label="Currency" onchange="setCurrency(this.value)">
       <option value="IDR">IDR</option>
       <option value="AUD">AUD</option>
       <option value="USD">USD</option>
@@ -1130,7 +1138,7 @@
     </select>
     <a class="btn-book-nav" data-en="Book Now" data-id="Pesan" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Book Now</a>
   </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -1171,6 +1179,7 @@
       <button class="pill"        onclick="setCurrencyPill(this,'EUR')">EUR</button>
       <button class="pill"        onclick="setCurrencyPill(this,'GBP')">GBP</button>
     </div>
+    <span class="fx-note" id="fxNote" role="status" hidden></span>
     <div class="svc-jump" role="navigation" aria-label="Jump to section">
       <a href="#nail-services" data-en="Manicure" data-id="Manikur">Manicure</a>
       <a href="#pedicures" data-en="Pedicure" data-id="Pedikur">Pedicure</a>
@@ -1728,7 +1737,7 @@
   </div>
   <div class="footer-btm">
     <p>© 2026 Lollygagss Studio. Bali, Indonesia.</p>
-    <p style="cursor:pointer;color:var(--rose-light);" onclick="window.open('https://www.instagram.com/lollygagss_studio/','_blank')">♥ @lollygagss_studio</p>
+    <p><a href="https://www.instagram.com/lollygagss_studio/" target="_blank" rel="noopener" style="color:var(--rose-light);text-decoration:none;">♥ @lollygagss_studio</a></p>
   </div>
 </footer>
 
@@ -1742,7 +1751,7 @@
   <a class="mbb-book" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener" data-en="Book Now" data-id="Pesan Sekarang">Book Now</a>
 </div>
 
-<a class="wa-float"
+<a class="wa-float" aria-label="WhatsApp" rel="noopener"
    href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20make%20a%20booking."
    target="_blank" title="Chat on WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
@@ -1762,6 +1771,7 @@
   // ── CURRENCY ──
   let cur = 'IDR';
   // Fallback rates (IDR base), refreshed 2026-07-23. Updated via live fetch below.
+  let ratesLive = false; // true once live rates have loaded (or a fresh cached copy)
   const RATES = { IDR:1, AUD:0.0000800, USD:0.0000560, EUR:0.0000490, GBP:0.0000420 };
   const SYM   = { IDR:'Rp ', AUD:'A$\u00a0', USD:'US$\u00a0', EUR:'€\u00a0', GBP:'£\u00a0' };
   const DEC   = { IDR:0, AUD:2, USD:2, EUR:2, GBP:2 };
@@ -1777,6 +1787,7 @@
       ['AUD','USD','EUR','GBP'].forEach(c => {
         if (rates[c]) RATES[c] = rates[c];
       });
+      ratesLive = true;
       if (cur !== 'IDR') updatePrices(cur);
     }
     var cached = null;
@@ -1819,6 +1830,15 @@
   }
 
   function setCurrency(currency) {
+    var fx = document.getElementById('fxNote');
+    if (currency !== 'IDR' && !ratesLive) {
+      // Never show prices on stale fallback rates.
+      currency = 'IDR';
+      if (fx) { fx.textContent = 'Live exchange rates are not available right now, so prices are shown in rupiah.'; fx.hidden = false; }
+    } else if (fx) {
+      fx.textContent = 'Approximate. You pay in rupiah: cash, QRIS or Indonesian bank transfer.';
+      fx.hidden = currency === 'IDR';
+    }
     cur = currency;
     updatePrices(currency);
     // Sync pills and select
@@ -2003,6 +2023,16 @@
     });
   })();
 
+</script>
+<!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
+<script>
+(function () {
+  var hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+  if (!hb || !mm) return;
+  function sync() { hb.setAttribute('aria-expanded', mm.classList.contains('open') ? 'true' : 'false'); }
+  hb.addEventListener('click', function () { setTimeout(sync, 0); });
+  mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(sync, 0); }); });
+})();
 </script>
 <!-- wa-opener v1: adds how the visitor found us to pre-filled WhatsApp lines. No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
 <script>
