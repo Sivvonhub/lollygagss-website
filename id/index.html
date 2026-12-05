@@ -1543,7 +1543,7 @@
   // even if the live API is briefly unavailable. Live data replaces these on load.
   const FALLBACK_REVIEWS = {
     rating: 5.0,
-    user_ratings_total: 68,
+    user_ratings_total: 0, // never hard-code: the live count comes from /api/reviews
     reviews: [
       {
         rating: 5,
@@ -1595,7 +1595,7 @@
         '<div class="reviews-big-score">' + rating.toFixed(1) + '</div>' +
         '<div class="reviews-stars-col">' +
           '<div class="reviews-stars">' + starsHTML(rating, 18) + '</div>' +
-          '<div class="reviews-count">' + total + ' ulasan Google</div>' +
+          '<div class="reviews-count">' + (total ? total + ' ulasan Google' : 'Ulasan Google') + '</div>' +
           '<a class="reviews-google-link" href="' + MAPS_LINK + '" target="_blank">Lihat di Google →</a>' +
         '</div>' +
       '</div>';

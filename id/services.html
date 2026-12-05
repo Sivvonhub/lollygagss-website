@@ -1641,7 +1641,7 @@
 
     var FALLBACK = {
       rating: 5.0,
-      user_ratings_total: 68,
+      user_ratings_total: 0, // never hard-code: the live count comes from /api/reviews
       reviews: [
         {
           rating: 5,
@@ -1688,11 +1688,12 @@
     function renderHeroBadge(rating, total) {
       var el = document.getElementById('reviews-hero-badge');
       if (!el) return;
+      var n = total ? total + ' ' : '';
       el.innerHTML =
         '<span class="hero-rating-stars">' + starsHTML(rating, 16) + '</span>' +
         '<span class="hero-rating-score">' + rating.toFixed(1) + '</span>' +
         '<a class="hero-rating-link" href="' + MAPS_LINK + '" target="_blank" rel="noopener">' +
-           total + ' ulasan Google →</a>';
+           (n ? n + 'ulasan Google →' : 'Ulasan Google →') + '</a>';
     }
 
     function renderSummary(rating, total) {
@@ -1703,7 +1704,7 @@
           '<div class="reviews-big-score">' + rating.toFixed(1) + '</div>' +
           '<div class="reviews-stars-col">' +
             '<div class="reviews-stars">' + starsHTML(rating, 18) + '</div>' +
-            '<div class="reviews-count">' + total + ' ulasan Google</div>' +
+            '<div class="reviews-count">' + (total ? total + ' ulasan Google' : 'Ulasan Google') + '</div>' +
             '<a class="reviews-google-link" href="' + MAPS_LINK + '" target="_blank">Lihat di Google →</a>' +
           '</div>' +
         '</div>';
