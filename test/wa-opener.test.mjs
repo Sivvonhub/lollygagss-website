@@ -1,0 +1,317 @@
+// Tests for the inline "wa-opener v2" block (job B5). The block is read from
+// the real HTML files and run in node:vm with a fake page: location,
+// document (links, referrer, lang), sessionStorage, fetch, setTimeout and
+// window.addEventListener. The v1 block (test/fixtures/wa-opener-v1.txt,
+// copied from main at 1732db8) is run the same way to prove that everything
+// other than the ad reference reads exactly as before.
+
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { refFor, ALPHABET, REF_RE } from '../api/_ref-shared.js';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+
+function htmlFiles(dir = ROOT) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    if (name === 'node_modules' || name.startsWith('.') || name === 'test' || name === 'scripts') continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...htmlFiles(p));
+    else if (name.endsWith('.html')) out.push(relative(ROOT, p));
+  }
+  return out.sort();
+}
+
+function scriptOf(block) {
+  const m = block.match(/<script>([\s\S]*?)<\/script>/);
+  return m[1];
+}
+function blockOf(html, version) {
+  const s = html.indexOf(`<!-- wa-opener ${version}`);
+  if (s < 0) return null;
+  return html.slice(s, html.indexOf('</script>', s) + 9);
+}
+
+const V2_FILES = htmlFiles().filter((f) => readFileSync(join(ROOT, f), 'utf8').includes('<!-- wa-opener v2'));
+const V2 = scriptOf(blockOf(readFileSync(join(ROOT, 'index.html'), 'utf8'), 'v2'));
+const V1 = scriptOf(readFileSync(join(ROOT, 'test/fixtures/wa-opener-v1.txt'), 'utf8'));
+
+const WA = 'https://wa.me/6285121950351?text=';
+const EN_LINES = ["Hi Lollygagss Studio, I'd like to book a nail appointment.", 'Hi Lollygagss Studio, I have a question.'];
+const ID_LINES = ['Halo Lollygagss Studio, saya mau booking perawatan kuku.', 'Halo Lollygagss Studio, saya mau tanya jadwal untuk perawatan kuku.'];
+const hrefFor = (line) => WA + encodeURIComponent(line).replace(/'/g, '%27');
+const textOf = (href) => new URL(href).searchParams.get('text');
+
+function makeStorage({ blocked = false } = {}) {
+  const data = new Map();
+  return {
+    data,
+    getItem(k) { if (blocked) throw new Error('blocked'); return data.has(k) ? data.get(k) : null; },
+    setItem(k, v) { if (blocked) throw new Error('blocked'); data.set(k, String(v)); },
+  };
+}
+
+// fetchPlan: array of statuses (or 'network') consumed in order; default 200.
+function makeBrowser({ storage = makeStorage(), fetchPlan = [], noFetch = false } = {}) {
+  return { storage, fetchPlan, noFetch, calls: [], timers: [], listeners: {} };
+}
+
+async function runPage(browser, { script = V2, search = '', path = '/nail-salon-kerobokan', lang = 'en', referrer = '', lines = EN_LINES } = {}) {
+  const links = lines.map((l) => ({ href: hrefFor(l) }));
+  const ctx = {
+    location: { search, pathname: path },
+    document: {
+      referrer,
+      documentElement: { lang },
+      querySelectorAll: (sel) => (sel === 'a[href^="https://wa.me/"]' ? links : []),
+    },
+    sessionStorage: browser.storage,
+    window: { addEventListener: (type, fn) => { (browser.listeners[type] ||= []).push(fn); } },
+    setTimeout: (fn, ms) => { browser.timers.push({ fn, ms }); },
+    URL, URLSearchParams, JSON, Math, Date, encodeURIComponent, Promise,
+  };
+  if (!browser.noFetch) {
+    ctx.fetch = (url, opts) => {
+      browser.calls.push({ url, opts, body: JSON.parse(opts.body) });
+      const step = browser.fetchPlan.length ? browser.fetchPlan.shift() : 200;
+      if (step === 'network') return Promise.reject(new Error('offline'));
+      return Promise.resolve({ ok: step >= 200 && step < 300, status: step });
+    };
+  }
+  vm.runInNewContext(script, ctx);
+  await new Promise((r) => setImmediate(r));
+  await new Promise((r) => setImmediate(r));
+  return links.map((l) => textOf(l.href));
+}
+
+async function settle() { await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r)); }
+const state = (b) => JSON.parse(b.storage.data.get('lg_wa_ref'));
+
+describe('wa-opener v2: the block itself', () => {
+  test('identical block in all 19 pages that carry it, none still on v1', () => {
+    assert.equal(V2_FILES.length, 19);
+    const blocks = new Set(V2_FILES.map((f) => blockOf(readFileSync(join(ROOT, f), 'utf8'), 'v2')));
+    assert.equal(blocks.size, 1);
+    for (const f of htmlFiles()) assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('<!-- wa-opener v1'), f);
+  });
+
+  test('no click listener added (D1)', () => {
+    assert.ok(!/addEventListener\(\s*['"]click/.test(V2));
+    assert.ok(!/onclick/.test(V2));
+  });
+
+  test('page and server work out the same ref from a click ID', async () => {
+    for (const [k, c] of [['gclid', 'TEST-REF-CHECK'], ['gclid', 'Cj0KCQiA_abc-123'], ['gbraid', '0AAAAAxyz'], ['wbraid', 'CjkKCQ_zz']]) {
+      const b = makeBrowser();
+      await runPage(b, { search: `?${k}=${c}` });
+      assert.equal(state(b).cur.r, refFor(k, c));
+    }
+  });
+
+  test('refs use only the agreed alphabet (no 0 O 1 I L, vowels, S Z B G)', () => {
+    assert.equal(ALPHABET, '23456789CDFHJKMNPQRTVWX');
+    for (const ch of '0O1ILAEUYSZBG') assert.ok(!ALPHABET.includes(ch), ch);
+    for (let i = 0; i < 2000; i++) assert.match(refFor('gclid', 'id' + i), REF_RE);
+  });
+});
+
+describe('wa-opener v2: ad arrivals', () => {
+  test('ad arrival creates a ref, shows it in English, saves the record', async () => {
+    const b = makeBrowser();
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    const r = refFor('gclid', 'TEST-REF-CHECK');
+    assert.deepEqual(texts, [
+      `Hi Lollygagss Studio, I saw your ad (ref ${r}) and I'd like to book a nail appointment.`,
+      `Hi Lollygagss Studio, I saw your ad (ref ${r}) and I have a question.`,
+    ]);
+    assert.equal(b.calls.length, 1);
+    const { url, opts, body } = b.calls[0];
+    assert.equal(url, '/api/r');
+    assert.equal(opts.method, 'POST');
+    assert.equal(opts.keepalive, true);
+    assert.deepEqual(Object.keys(body).sort(), ['a', 'c', 'ids', 'k', 'l', 'n', 'p', 'r', 't']);
+    assert.equal(body.r, r);
+    assert.equal(body.c, 'TEST-REF-CHECK');
+    assert.equal(body.k, 'gclid');
+    assert.equal(body.p, '/nail-salon-kerobokan');
+    assert.equal(body.l, 'en');
+    assert.equal(body.t, 0);
+    assert.equal(body.n, 1);
+    assert.equal(state(b).cur.ok, 1);
+  });
+
+  test('Indonesian page: "saya lihat iklannya (ref …) dan …"', async () => {
+    const b = makeBrowser();
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK', path: '/id/salon-kuku-kerobokan', lang: 'id', lines: ID_LINES });
+    const r = refFor('gclid', 'TEST-REF-CHECK');
+    assert.deepEqual(texts, [
+      `Halo Lollygagss Studio, saya lihat iklannya (ref ${r}) dan mau booking perawatan kuku.`,
+      `Halo Lollygagss Studio, saya lihat iklannya (ref ${r}) dan mau tanya jadwal untuk perawatan kuku.`,
+    ]);
+    assert.equal(b.calls[0].body.l, 'id');
+  });
+
+  test('ref survives a second page; a saved record is not sent again', async () => {
+    const b = makeBrowser();
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    const texts = await runPage(b, { search: '', path: '/services' });
+    assert.match(texts[0], new RegExp(`I saw your ad \\(ref ${refFor('gclid', 'TEST-REF-CHECK')}\\) and`));
+    assert.equal(b.calls.length, 1);
+  });
+
+  test('click ID kept exactly as received (URL-decoded once by URLSearchParams)', async () => {
+    const b = makeBrowser();
+    await runPage(b, { search: '?utm_source=x&gclid=Cj0KCQiA-AbC_123&utm_medium=cpc' });
+    assert.equal(b.calls[0].body.c, 'Cj0KCQiA-AbC_123');
+  });
+
+  test('bcn=test arrival is flagged t=1 (same regex as the beacon)', async () => {
+    const b = makeBrowser();
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK&bcn=test' });
+    assert.equal(b.calls[0].body.t, 1);
+    const b2 = makeBrowser();
+    await runPage(b2, { search: '?gclid=TEST-REF-CHECK&bcn=testing' });
+    assert.equal(b2.calls[0].body.t, 0);
+  });
+
+  test('precedence gclid > gbraid > wbraid, all IDs kept', async () => {
+    const b = makeBrowser();
+    await runPage(b, { search: '?wbraid=WWW111&gbraid=GGG222&gclid=CCC333' });
+    assert.equal(b.calls[0].body.k, 'gclid');
+    assert.deepEqual(b.calls[0].body.ids, { gclid: 'CCC333', gbraid: 'GGG222', wbraid: 'WWW111' });
+    const b2 = makeBrowser();
+    await runPage(b2, { search: '?wbraid=WWW111&gbraid=GGG222' });
+    assert.equal(b2.calls[0].body.k, 'gbraid');
+  });
+
+  test('reloading the landing page keeps the same ref and does not resend', async () => {
+    const b = makeBrowser();
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    assert.equal(b.calls.length, 1);
+  });
+
+  test('second ad click: new ref, the first unsaved record stays queued', async () => {
+    const b = makeBrowser({ fetchPlan: [503, 503, 503] });
+    await runPage(b, { search: '?gclid=FIRSTCLICK' });
+    const texts = await runPage(b, { search: '?gclid=SECONDCLICK' });
+    assert.match(texts[0], new RegExp(`\\(ref ${refFor('gclid', 'SECONDCLICK')}\\)`));
+    const s = state(b);
+    assert.equal(s.cur.c, 'SECONDCLICK');
+    assert.equal(s.pend.length, 1);
+    assert.equal(s.pend[0].c, 'FIRSTCLICK');
+    const sent = b.calls.map((x) => x.body.c);
+    assert.ok(sent.includes('FIRSTCLICK') && sent.includes('SECONDCLICK'));
+  });
+});
+
+describe('wa-opener v2: failures and retries (B4)', () => {
+  test('failed save: links unchanged by it, retried after 4 s on the same page', async () => {
+    const b = makeBrowser({ fetchPlan: ['network'] });
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    assert.match(texts[0], /\(ref [2-9A-Z]{5}\)/);
+    assert.equal(b.timers.length, 1);
+    assert.equal(b.timers[0].ms, 4000);
+    assert.equal(state(b).cur.ok, 0);
+    b.timers[0].fn();
+    await settle();
+    assert.equal(b.calls.length, 2);
+    assert.equal(b.calls[1].body.n, 2);
+    assert.equal(state(b).cur.ok, 1);
+  });
+
+  test('unsaved record is retried on a later page and on a bfcache restore, max 5 attempts', async () => {
+    const b = makeBrowser({ fetchPlan: [503, 503, 503, 503, 503, 503, 503] });
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' }); // attempt 1
+    b.timers.shift().fn(); await settle(); // attempt 2 (same page)
+    await runPage(b, { path: '/services' }); // attempt 3 (later page)
+    b.listeners.pageshow.at(-1)({ persisted: false }); await settle(); // not a restore: nothing
+    assert.equal(b.calls.length, 3);
+    b.listeners.pageshow.at(-1)({ persisted: true }); await settle(); // attempt 4
+    await runPage(b, { path: '/' }); // attempt 5
+    await runPage(b, { path: '/journal' }); // none left
+    assert.deepEqual(b.calls.map((c) => c.body.n), [1, 2, 3, 4, 5]);
+    assert.equal(state(b).cur.ok, 0);
+  });
+
+  test('a 400 (rejected) is not retried', async () => {
+    const b = makeBrowser({ fetchPlan: [400] });
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    assert.equal(b.timers.length, 0);
+    await runPage(b, { path: '/services' });
+    assert.equal(b.calls.length, 1);
+  });
+
+  test('sessionStorage blocked: no ref, v1 text exactly, nothing sent', async () => {
+    const opts = { search: '?gclid=TEST-REF-CHECK' };
+    const b2 = makeBrowser({ storage: makeStorage({ blocked: true }) });
+    const b1 = makeBrowser({ storage: makeStorage({ blocked: true }) });
+    assert.deepEqual(await runPage(b2, opts), await runPage(b1, { ...opts, script: V1 }));
+    assert.equal(b2.calls.length, 0);
+    assert.match((await runPage(makeBrowser({ storage: makeStorage({ blocked: true }) }), opts))[0], /I saw your ad and/);
+  });
+
+  test('no fetch: no ref, v1 text', async () => {
+    const b = makeBrowser({ noFetch: true });
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' });
+    assert.match(texts[0], /^Hi Lollygagss Studio, I saw your ad and /);
+  });
+
+  test('odd or empty click ID: no ref, v1 text, nothing sent', async () => {
+    for (const search of ['?gclid=', '?gclid=a%20b', '?gclid=' + 'x'.repeat(513), '?gclid=%3Cscript%3E']) {
+      const b = makeBrowser();
+      const texts = await runPage(b, { search });
+      assert.match(texts[0], /^Hi Lollygagss Studio, I saw your ad and /, search);
+      assert.equal(b.calls.length, 0, search);
+    }
+  });
+
+  test('corrupt stored state does not break the links', async () => {
+    const b = makeBrowser();
+    b.storage.data.set('lg_wa_src', 'ad');
+    b.storage.data.set('lg_wa_ref', '{not json');
+    const texts = await runPage(b, { path: '/services' });
+    assert.match(texts[0], /^Hi Lollygagss Studio, I saw your ad and /);
+  });
+});
+
+describe('wa-opener v2: everything else reads exactly as v1 (B3)', () => {
+  const cases = [
+    { name: 'no source', search: '' },
+    { name: 'Google Maps', search: '?utm_source=google&utm_medium=gbp_post' },
+    { name: 'Instagram', search: '?utm_source=ig' },
+    { name: 'Facebook referrer', referrer: 'https://m.facebook.com/' },
+    { name: 'Threads', search: '?utm_source=threads' },
+    { name: 'Pinterest', referrer: 'https://www.pinterest.com.au/' },
+    { name: 'Google search', referrer: 'https://www.google.co.id/' },
+  ];
+  for (const c of cases) {
+    for (const lang of ['en', 'id']) {
+      test(`${c.name} (${lang})`, async () => {
+        const opts = { search: c.search || '', referrer: c.referrer || '', lang, lines: lang === 'id' ? ID_LINES : EN_LINES };
+        const b2 = makeBrowser(), b1 = makeBrowser();
+        assert.deepEqual(await runPage(b2, opts), await runPage(b1, { ...opts, script: V1 }));
+        assert.equal(b2.calls.length, 0);
+        assert.equal(b2.storage.data.get('lg_wa_src'), b1.storage.data.get('lg_wa_src'));
+      });
+    }
+  }
+
+  test('only the ref is added to the ad phrase: v2 text minus " (ref XXXXX)" equals v1', async () => {
+    for (const [lang, lines] of [['en', EN_LINES], ['id', ID_LINES]]) {
+      const opts = { search: '?gclid=TEST-REF-CHECK', lang, lines };
+      const v2 = await runPage(makeBrowser(), opts);
+      const v1 = await runPage(makeBrowser(), { ...opts, script: V1 });
+      assert.deepEqual(v2.map((t) => t.replace(/ \(ref [2-9A-Z]{5}\)/, '')), v1);
+    }
+  });
+
+  test('links that are not wa.me openers are left alone', async () => {
+    const b = makeBrowser();
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK', lines: ['Something else entirely.'] });
+    assert.deepEqual(texts, ['Something else entirely.']);
+  });
+});
