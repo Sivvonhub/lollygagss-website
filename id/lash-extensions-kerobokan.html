@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.className+=' js';</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Server-side arrival beacon: fires immediately during head parse, ahead of gtag -->
   <script>
@@ -36,7 +40,9 @@
   <!-- Open Graph (social sharing) -->
   <meta property="og:title" content="Eyelash Extension di Kerobokan, Bali | Lollygagss Studio">
   <meta property="og:description" content="Extension bulu mata Classic dan Volume di Kerobokan Kelod, Kuta Utara. Dua teknisi, buka 7 hari.">
-  <!-- og:image pending, do not uncomment -->
+  <meta property="og:image" content="https://lollygagss.id/images/services/lash-extensions-volume-kerobokan.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1600">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lollygagss.id/id/lash-extensions-kerobokan">
   <meta property="og:locale" content="id_ID">
@@ -83,6 +89,8 @@
     "image": "https://lollygagss.id/images/gallery/lollygagss-studio-storefront-kerobokan.jpg",
     "priceRange": "Rp 60.000 to Rp 450.000",
     "telephone": "+6285121950351",
+  "paymentAccepted": "Cash, QRIS, Bank transfer (Indonesian banks)",
+  "currenciesAccepted": "IDR",
     "email": "hello@lollygagss.id",
     "founder": { "@type": "Person", "name": "Lina Zahirah Dimes" },
     "address": {
@@ -160,7 +168,7 @@
       {
         "@type": "Question",
         "name": "Apakah saya harus memilih set sebelum datang?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Banyak klien memutuskan di kursi. Lina memetakan set sesuai bentuk mata dan bulu mata asli Anda lewat konsultasi singkat, jadi Anda bisa datang dengan screenshot gaya yang disukai atau tanpa rencana sama sekali."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Tidak. Banyak klien memutuskan di kursi. Technician Anda memetakan set sesuai bentuk mata dan bulu mata asli Anda lewat konsultasi singkat, jadi Anda bisa datang dengan screenshot gaya yang disukai atau tanpa rencana sama sekali."}
       }
     ]
   }
@@ -413,7 +421,7 @@
 
     [data-idr] { transition:opacity .18s ease; }
     [data-idr].price-flash { opacity:0; }
-    .reveal { opacity:0; transform:translateY(24px); transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+    .js .reveal { opacity:0; transform:translateY(24px); transition:opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
     .reveal.visible { opacity:1; transform:none; }
     @media(prefers-reduced-motion:reduce) { .reveal { opacity:1 !important; transform:none !important; transition:none; } }
 
@@ -451,6 +459,16 @@
       .wa-float { display:none; }
       body { padding-bottom:50px; }
     }
+    /* Accessibility (Dec 2026): darker text where the light rose or grey fell
+       below 4.5:1 on white, bigger tap areas on mobile. */
+    .btn-book-row { color:var(--rose-dark); border-color:var(--rose-dark); }
+    .btn-white { color:var(--rose-dark); }
+    .lang-btn, .svc-table th, .review-card cite, .rating-strip-count { color:var(--gray-dark); }
+    .rating-strip-src, .review-card cite a { color:var(--rose-dark) !important; }
+    .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+    .lp-secondary-link { display:inline-block; padding:12px 0; }
+    .journal-card-link { display:inline-block; padding:8px 0; }
+    .fx-note { font-family:'Jost',sans-serif; font-size:11px; color:var(--gray-dark); margin-top:10px; }
   </style>
 </head>
 <body>
@@ -481,7 +499,7 @@
       <a class="lang-btn" href="/lash-extensions-kerobokan" style="text-decoration:none;display:inline-block;">EN</a>
       <span class="lang-btn active" style="display:inline-block;">ID</span>
     </div>
-    <select class="currency-select" onchange="setCurrency(this.value)">
+    <select class="currency-select" aria-label="Mata uang" onchange="setCurrency(this.value)">
       <option value="IDR">IDR</option>
       <option value="AUD">AUD</option>
       <option value="USD">USD</option>
@@ -490,7 +508,7 @@
     </select>
     <a class="btn-book-nav" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Pesan</a>
   </div>
-  <button class="nav-hamburger" id="hamburger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+  <button class="nav-hamburger" id="hamburger" aria-label="Buka menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="nav-mobile-menu" id="mobileMenu">
@@ -517,10 +535,10 @@
     </div>
     <p class="lp-descriptor">Classic Rp 250.000, Volume Rp 350.000. Isi ulang mulai Rp 150.000.</p>
     <div class="lp-cta-row">
-      <a class="btn-primary" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&oiid=sv%3A27387368&share=true&pId=2869775" target="_blank" rel="noopener">Buat Janji Eyelash</a>
+      <a class="btn-primary" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Buat Janji Eyelash</a>
     </div>
     <a class="lp-secondary-link" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20tanya%20tentang%20lash%20extension." target="_blank" rel="noopener">Tanya Lina di WhatsApp</a>
-    <p class="section-intro">Saya Lina. Saya pemilik studio ini dan ada di studio setiap hari, jadi Anda bisa memilih technician yang sama untuk set pertama dan setiap isi ulang setelahnya. Dengan begitu, orang yang merancang bentuk bulu mata Anda adalah orang yang sama yang Anda temui saat isi ulang dua sampai tiga minggu kemudian.</p>
+    <p class="section-intro">Saya Lina. Saya pemilik studio ini dan ada di studio setiap hari. Ely dan saya sama-sama mengerjakan lash, dan Anda bisa memilih technician yang sama untuk set pertama dan setiap isi ulang setelahnya. Dengan begitu, orang yang merancang bentuk bulu mata Anda adalah orang yang sama yang Anda temui saat isi ulang dua sampai tiga minggu kemudian.</p>
     <p class="section-intro">Satu set penuh memakan waktu dua sampai dua setengah jam tergantung jenis set-nya. Anda berbaring dengan mata tertutup selama proses berlangsung, jadi tidak perlu membawa apa pun. Santai saja.</p>
   </div>
 <picture>
@@ -578,7 +596,8 @@
       </tr>
     </tbody>
   </table>
-  <p class="svc-note">Bingung mana yang cocok dengan bentuk mata Anda? Kirim foto lewat WhatsApp dan saya akan jawab jujur, termasuk kalau jawabannya Classic.</p>
+  <p class="fx-note" id="fxNote" role="status" hidden></p>
+  <p class="svc-note">Bingung mana yang cocok dengan bentuk mata Anda? Kirim foto lewat WhatsApp dan kami akan jawab jujur, termasuk kalau jawabannya Classic.</p>
 </div>
 
 <!-- HARGA EYELASH EXTENSION DI KEROBOKAN -->
@@ -642,8 +661,8 @@
   <p class="section-label">03</p>
   <h2 class="section-title">Pindah dari Technician Lain</h2>
   <div class="switcher-callout">
-    <p>Kalau Anda sudah memakai extension dan ingin pindah, kirim foto lewat WhatsApp dulu. Tergantung kondisi dan cara pemasangannya, saya mungkin bisa langsung isi ulang, atau lebih baik dilepas dan mulai dari awal. Saya lebih suka memberi tahu sebelum Anda datang daripada sesudahnya.</p>
-    <p>Kalau Anda pernah mendapat hasil yang kurang baik di tempat lain, lem yang perih, mata yang sakit, atau bulu mata yang rontok di minggu pertama, Anda tidak sendirian. Banyak klien lash saya datang setelah pengalaman seperti itu di tempat lain. Ceritakan apa yang terjadi dan saya akan menyesuaikan, entah itu patch test, ganti jenis lem, atau sekadar mengerjakan lebih pelan.</p>
+    <p>Kalau Anda sudah memakai extension dan ingin pindah, kirim foto lewat WhatsApp dulu. Tergantung kondisi dan cara pemasangannya, kami mungkin bisa langsung isi ulang, atau lebih baik dilepas dan mulai dari awal. Kami lebih suka memberi tahu sebelum Anda datang daripada sesudahnya.</p>
+    <p>Kalau Anda pernah mendapat hasil yang kurang baik di tempat lain, lem yang perih, mata yang sakit, atau bulu mata yang rontok di minggu pertama, Anda tidak sendirian. Banyak klien lash saya datang setelah pengalaman seperti itu di tempat lain. Ceritakan apa yang terjadi dan kami akan menyesuaikan, entah itu patch test, ganti jenis lem, atau sekadar mengerjakan lebih pelan.</p>
   </div>
 </div>
 
@@ -652,7 +671,7 @@
   <h2 class="section-title">Kenapa Klien Memilih Lollygagss untuk Eyelash Extension</h2>
   <p class="section-intro">Lollygagss Studio berada di Jl. Persada II, masuk sedikit dari Teuku Umar Barat di Kerobokan Kelod. Jalannya kecil dan tenang, bukan jalan utama yang ramai, dan untuk perawatan lash itu lebih penting dari yang Anda kira. Satu set penuh memakan waktu dua sampai dua setengah jam dengan mata tertutup, dan bedanya satu ruangan yang tenang dengan tirai depan tertutup dengan salon berisi lima kursi sekaligus adalah bedanya tidur siang dengan ujian ketahanan.</p>
   <p class="section-intro">Eyelash extension menuntut kepercayaan lebih dibanding perawatan kecantikan lain. Mata Anda tertutup selama beberapa jam sementara seseorang bekerja beberapa milimeter dari mata Anda, dan Anda baru bisa melihat hasilnya setelah selesai. Justru karena itu, ditangani technician yang sama setiap kali sangat berarti. Saya pemilik Lollygagss dan ada di studio setiap hari, dan Anda bisa memilih technician yang sama setiap kunjungan, jadi orang yang memetakan set Anda sebelumnya, mengenal bulu mata asli Anda, dan ingat apa yang cocok, adalah orang yang mengerjakan isi ulang Anda.</p>
-  <p class="section-intro">Saya menerima satu klien dalam satu waktu di ruangan yang tenang dan bersih. Khusus untuk lash, pengerjaan yang tidak terburu-buru sangat terlihat hasilnya. Isolasi yang benar pada setiap helai bulu mata asli adalah pembeda antara set yang tumbuh nyaman dengan set yang kusut, menarik, dan merusak bulu mata asli Anda, dan justru ketelitian itulah yang pertama dipangkas salon yang ramai. Bagian itu tidak akan saya kompromikan.</p>
+  <p class="section-intro">Masing-masing dari kami menerima satu klien dalam satu waktu di ruangan yang tenang dan bersih. Khusus untuk lash, pengerjaan yang tidak terburu-buru sangat terlihat hasilnya. Isolasi yang benar pada setiap helai bulu mata asli adalah pembeda antara set yang tumbuh nyaman dengan set yang kusut, menarik, dan merusak bulu mata asli Anda, dan justru ketelitian itulah yang pertama dipangkas salon yang ramai. Bagian itu tidak akan kami kompromikan.</p>
   <div class="rating-strip" aria-label="Google rating">
     <span class="rating-strip-stars">★★★★★</span>
     <span class="rating-strip-score">5.0 di Google</span>
@@ -689,7 +708,7 @@
       <div>Sekitar 15 menit, dengan parkir lebih mudah dibanding daerah pantai.</div>
     </div>
   </div>
-  <p class="section-intro">Kalau Anda tidak ingin bepergian, saya juga menyediakan home service untuk klien yang tinggal di sekitar. Kalau Anda menginap di vila sekitar Seminyak atau Kerobokan dan lebih suka perawatan lash datang ke tempat Anda, hubungi saya lewat WhatsApp untuk cek ketersediaan.</p>
+  <p class="section-intro">Kalau Anda tidak ingin bepergian, kami juga menyediakan home service dalam radius 10 km dari studio. Kalau Anda menginap di sekitar dan lebih suka perawatan lash datang ke tempat Anda, hubungi kami lewat WhatsApp untuk cek ketersediaan.</p>
 </div>
 
 <!-- PERSIAPAN SEBELUM DATANG -->
@@ -700,7 +719,7 @@
     <li>Datang dengan bulu mata bersih tanpa riasan mata, terutama maskara. Membersihkannya memakan waktu janji Anda, dan sisa maskara merusak daya tahan set.</li>
     <li>Kalau sudah ada gaya yang diinginkan, screenshot adalah cara paling mudah untuk menunjukkannya. Kalau belum, kita petakan set yang sesuai bentuk mata Anda di kursi.</li>
     <li>Rencanakan isi ulang setiap dua sampai tiga minggu, jangan menunggu set menipis.</li>
-    <li>Beri tahu kalau mata Anda sensitif atau pernah bereaksi terhadap lem lash, supaya saya bisa patch test atau menyesuaikan produk sebelum mulai.</li>
+    <li>Beri tahu kalau mata Anda sensitif atau pernah bereaksi terhadap lem lash, supaya kami bisa patch test atau menyesuaikan produk sebelum mulai.</li>
   </ul>
 </div>
 
@@ -731,7 +750,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q">Apakah saya harus memilih set sebelum datang?</div>
-      <div class="faq-a">Tidak. Banyak klien memutuskan di kursi. Lina memetakan set sesuai bentuk mata dan bulu mata asli Anda lewat konsultasi singkat, jadi Anda bisa datang dengan screenshot gaya yang disukai atau tanpa rencana sama sekali.</div>
+      <div class="faq-a">Tidak. Banyak klien memutuskan di kursi. Technician Anda memetakan set sesuai bentuk mata dan bulu mata asli Anda lewat konsultasi singkat, jadi Anda bisa datang dengan screenshot gaya yang disukai atau tanpa rencana sama sekali.</div>
     </div>
   </div>
 </div>
@@ -804,7 +823,7 @@
   <a class="mbb-book" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Pesan</a>
 </div>
 
-<a class="wa-float" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20booking%20lash%20extension." target="_blank" title="Chat via WhatsApp" aria-label="Chat dengan Lollygagss Studio di WhatsApp">
+<a class="wa-float" rel="noopener" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20booking%20lash%20extension." target="_blank" title="Chat via WhatsApp" aria-label="Chat dengan Lollygagss Studio di WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="white" aria-hidden="true" focusable="false">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
@@ -813,6 +832,7 @@
 <script>
   // CURRENCY
   let cur = 'IDR';
+  let ratesLive = false; // true once live rates have loaded (or a fresh cached copy)
   const RATES = { IDR:1, AUD:0.0000800, USD:0.0000560, EUR:0.0000490, GBP:0.0000420 };
   const SYM = { IDR:'Rp ', AUD:'A$ ', USD:'US$ ', EUR:'€ ', GBP:'£ ' };
   const DEC = { IDR:0, AUD:2, USD:2, EUR:2, GBP:2 };
@@ -821,6 +841,7 @@
     var TTL_MS = 24 * 60 * 60 * 1000;
     function applyRates(rates) {
       ['AUD','USD','EUR','GBP'].forEach(c => { if (rates[c]) RATES[c] = rates[c]; });
+      ratesLive = true;
       if (cur !== 'IDR') updatePrices(cur);
     }
     var cached = null;
@@ -852,6 +873,15 @@
     });
   }
   function setCurrency(currency) {
+    var fx = document.getElementById('fxNote');
+    if (currency !== 'IDR' && !ratesLive) {
+      // Never show prices on stale fallback rates.
+      currency = 'IDR';
+      if (fx) { fx.textContent = 'Kurs terkini sedang tidak tersedia, jadi harga ditampilkan dalam rupiah.'; fx.hidden = false; }
+    } else if (fx) {
+      fx.textContent = 'Perkiraan. Pembayaran dalam rupiah: tunai, QRIS atau transfer bank Indonesia.';
+      fx.hidden = currency === 'IDR';
+    }
     cur = currency;
     updatePrices(currency);
     document.querySelector('.currency-select').value = currency;
@@ -905,6 +935,16 @@
     if (!d || !d.user_ratings_total) return;
     els.forEach(function (el) { el.textContent = d.user_ratings_total + el.getAttribute('data-suffix'); el.hidden = false; });
   }).catch(function () {});
+})();
+</script>
+<!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
+<script>
+(function () {
+  var hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+  if (!hb || !mm) return;
+  function sync() { hb.setAttribute('aria-expanded', mm.classList.contains('open') ? 'true' : 'false'); }
+  hb.addEventListener('click', function () { setTimeout(sync, 0); });
+  mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(sync, 0); }); });
 })();
 </script>
 <!-- wa-opener v1: adds how the visitor found us to pre-filled WhatsApp lines. No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
