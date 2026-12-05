@@ -875,8 +875,8 @@
           }
           var good = !!k && ids[k] === c;
           if (!(good && st.cur && st.cur.k === k && st.cur.c === c)) {
-            if (st.cur && !st.cur.ok && st.cur.n < 5) { st.pend.push(st.cur); if (st.pend.length > 3) st.pend.shift(); }
             st.pend = st.pend.filter(function (z) { return z && !(good && z.k === k && z.c === c); });
+            if (st.cur && !st.cur.ok && st.cur.n < 5) { st.pend.push(st.cur); if (st.pend.length > 3) st.pend.shift(); }
             st.cur = good ? { r: mkRef(k + ':' + c), k: k, c: c, ids: ids, p: location.pathname, l: document.documentElement.lang === 'id' ? 'id' : 'en', t: /[?&]bcn=test(&|$)/.test(q) ? 1 : 0, a: new Date().toISOString(), ok: 0, n: 0 } : null;
           }
           if (!keep(st)) st = null;

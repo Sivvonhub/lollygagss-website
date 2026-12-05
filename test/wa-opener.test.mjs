@@ -323,6 +323,15 @@ describe('wa-opener v2: failures and retries (B4)', () => {
     assert.deepEqual(s.pend.map((x) => x.c), ['SECONDCLICK']);
   });
 
+  test('returning to a queued click with a full queue keeps every other unsaved click', async () => {
+    const b = makeBrowser({ fetchPlan: Array(60).fill(503) });
+    for (const c of ['BCLICK', 'CCLICK', 'DCLICK', 'ECLICK']) await runPage(b, { search: '?gclid=' + c });
+    assert.deepEqual(state(b).pend.map((x) => x.c), ['BCLICK', 'CCLICK', 'DCLICK']);
+    await runPage(b, { search: '?gclid=CCLICK' });
+    assert.equal(state(b).cur.c, 'CCLICK');
+    assert.deepEqual(state(b).pend.map((x) => x.c), ['BCLICK', 'DCLICK', 'ECLICK']);
+  });
+
   test('a save still in flight is not sent again on the same page', async () => {
     const b = makeBrowser({ fetchPlan: ['hang'] });
     await runPage(b, { search: '?gclid=TEST-REF-CHECK' });

@@ -15,8 +15,9 @@
 //                          share a reference are both kept.
 //   wref:day:<WITA date>   set of references saved that day (non-test)
 //   wref:tday:<WITA date>  set of references saved that day (test, bcn=test)
-//   wref:capped:<WITA date> set of clicks ("<type>:<click id>") refused by
-//                          the daily cap, so page retries are not counted twice
+//   wref:capped:<WITA date> HyperLogLog of clicks ("<type>:<click id>")
+//                          refused by the daily cap: page retries are not
+//                          counted twice, and it never grows past ~12 KB
 // Every key expires after 100 days, so each record outlives Google's 90-day
 // window for offline conversion uploads.
 //
@@ -164,7 +165,7 @@ export function createRefHandler(redis, now = () => new Date()) {
         const count = Number(await redis.scard(dayKey(day, false))) || 0;
         if (count >= DAILY_CAP) {
           const p = redis.pipeline();
-          p.sadd(cappedKey(day), field);
+          p.pfadd(cappedKey(day), field);
           p.expire(cappedKey(day), TTL_SECONDS);
           await p.exec();
           console.log(JSON.stringify({ evt: 'ref', r: rec.r, outcome: 'capped' }));
@@ -280,7 +281,7 @@ export function createRefReportHandler(redis, secret, now = () => new Date()) {
       records.sort((x, y) => (x.savedUtc < y.savedUtc ? 1 : -1));
 
       const cp = redis.pipeline();
-      for (const d of dates) cp.scard(cappedKey(d));
+      for (const d of dates) cp.pfcount(cappedKey(d));
       const cappedVals = await cp.exec();
       const cappedByDay = {};
       dates.forEach((d, i) => { const n = Number(cappedVals[i]) || 0; if (n) cappedByDay[d] = n; });

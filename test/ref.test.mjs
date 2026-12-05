@@ -34,6 +34,9 @@ function makeFakeRedis() {
         smembers(k) { ops.push(() => [...(sets.get(k) || [])].map((m) => (/^\d+$/.test(m) ? Number(m) : m))); return p; },
         hgetall(k) { ops.push(() => { const h = hashes.get(k); return h ? Object.fromEntries([...h].map(([f, v]) => [f, JSON.parse(v)])) : null; }); return p; },
         scard(k) { ops.push(() => sets.get(k)?.size || 0); return p; },
+        // HyperLogLog stand-in: an exact set is fine for counting in tests.
+        pfadd(k, m) { ops.push(() => { if (!sets.has(k)) sets.set(k, new Set()); sets.get(k).add(m); return 1; }); return p; },
+        pfcount(k) { ops.push(() => sets.get(k)?.size || 0); return p; },
         async exec() { log.push(['exec', ops.length]); return ops.map((f) => f()); },
       };
       return p;
