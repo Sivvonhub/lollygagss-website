@@ -1,3 +1,11 @@
+v2.54 - 5 December 2026
+
+WhatsApp wording on journal/lash-classic-volume-style-bali.html (line 1008, the "not sure which set" button): the request "I'd like to ask about which lash set would suit me." becomes "I'd like to know which lash set would suit me.", so an ad visitor's line reads "Hi Lollygagss Studio, I saw your ad and I'd like to know which lash set would suit me. My code is H5FHV." Only that link's text= changed; the greeting, the wa.me number, the wa-opener v2 block and everything else on the page are unchanged (guard script and a text=-blanked byte compare against main). The other 68 wa.me links were checked as they read after each source phrase and are not changed here. Site total stays 69 wa.me links in 20 files.
+
+Not changed: wa-opener v2, /api/r, /api/ref-report, the arrival beacon, GA4 and Google Ads tags, book_click, Fresha links, page addresses, titles, descriptions, canonicals, schema, visible copy, vercel.json.
+
+sitemap.xml - Not changed.
+
 v2.53 - 5 December 2026
 
 WhatsApp click reference for Google ad visitors (job B5). A visitor who arrives with gclid, gbraid or wbraid now gets a 5-character code at the end of the WhatsApp opening line, after the v1 wording, for example "Hi Lollygagss Studio, I saw your ad and I'd like to book a nail appointment. My code is K7Q2X." or "Halo Lollygagss Studio, saya lihat iklannya dan mau booking manikur BIAB. Kode saya K7Q2X." (a full stop is added first if a request has no ending punctuation). The code is worked out from the click ID (same click, same reference) using 23 characters with no look-alikes: 23456789CDFHJKMNPQRTVWX (no 0 O 1 I L, no vowels, no S Z B G). It is kept in sessionStorage (lg_wa_ref) for the visit, beside the existing lg_wa_src.
