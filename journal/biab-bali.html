@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.className+=' js';</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Server-side arrival beacon: fires immediately during head parse, ahead of gtag -->
   <script>
@@ -40,8 +44,8 @@
 
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BIAB Nails in Bali: Do They Last in the Heat? - Lollygagss">
-  <meta name="twitter:description" content="Does BIAB survive Bali's heat, pool and salt water? Lina at Lollygagss, Kerobokan on how it lasts and where to book near Seminyak and Canggu.">
+  <meta name="twitter:title" content="What Is BIAB? Gel Nails in Bali from Rp 325k — Lollygagss">
+  <meta name="twitter:description" content="What BIAB does, how it lasts in Bali's humidity, and what Rp 325k includes. By Lina, owner of Lollygagss Studio, Kerobokan, ten minutes from Seminyak.">
   <meta name="twitter:image" content="https://lollygagss.id/images/journal/biab-nails-bali-kerobokan.jpg">
 
   <!-- Article structured data -->
@@ -57,7 +61,7 @@
     },
     "publisher": { "@id": "https://lollygagss.id/#studio" },
     "datePublished": "2026-05-25",
-    "dateModified": "2026-07-12",
+    "dateModified": "2026-12-05",
     "mainEntityOfPage": "https://lollygagss.id/journal/biab-bali",
     "image": "https://lollygagss.id/images/journal/biab-nails-bali-kerobokan.jpg"
   }
@@ -75,6 +79,8 @@
     "image": "https://lollygagss.id/images/gallery/lollygagss-studio-storefront-kerobokan.jpg",
     "priceRange": "Rp 60.000 to Rp 450.000",
     "telephone": "+6285121950351",
+  "paymentAccepted": "Cash, QRIS, Bank transfer (Indonesian banks)",
+  "currenciesAccepted": "IDR",
     "email": "hello@lollygagss.id",
     "founder": { "@type": "Person", "name": "Lina Zahirah Dimes" },
     "address": {
@@ -759,9 +765,9 @@
     }
 
     /* ── SCROLL REVEALS (motion polish) ── */
-    .reveal { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
     .reveal.visible { opacity:1; transform:none; }
-    .reveal-stagger > * { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal-stagger > * { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
     .reveal-stagger.visible > * { opacity:1; transform:none; }
     .reveal-stagger.visible > *:nth-child(2) { transition-delay:calc(var(--stagger-step)*1); }
     .reveal-stagger.visible > *:nth-child(3) { transition-delay:calc(var(--stagger-step)*2); }
@@ -769,6 +775,13 @@
     @media(prefers-reduced-motion:reduce) {
       .reveal, .reveal-stagger > * { opacity:1 !important; transform:none !important; transition:none; }
     }
+      /* Accessibility (Dec 2026): darker text where the light rose or grey fell
+       below 4.5:1 on white, and a 44 px tap area for the menu button. */
+    .btn-book-row { color:var(--rose-dark); border-color:var(--rose-dark); }
+    .btn-white { color:var(--rose-dark); }
+    .currency-bar > span, .lang-btn, .svc-table th { color:var(--gray-dark); }
+    .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+    .journal-card-link { display:inline-block; padding:8px 0; }
   </style>
 </head>
 <body>
@@ -807,7 +820,7 @@
     <a class="btn-book-nav" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Book Now</a>
   </div>
 
-  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -826,7 +839,7 @@
 <!-- ── SPLIT HERO ── -->
 <div class="split-hero">
   <div class="split-hero-img">
-    <img src="/images/journal/biab-nails-bali-kerobokan.jpg"
+    <img width="1200" height="1600" src="/images/journal/biab-nails-bali-kerobokan.jpg"
          alt="BIAB manicure with pink gel nails at Lollygagss Studio, Kerobokan Bali">
   </div>
   <div class="split-hero-text">
@@ -843,7 +856,7 @@
         By <span>Lina Zahirah Dimes</span>
       </div>
       <div class="article-meta-item">
-        Studio <span>Teuku Umar, Kerobokan</span>
+        Studio <span>Jl. Persada II, Kerobokan</span>
       </div>
       <div class="article-meta-item">
         Published <span>May 2026</span>
@@ -926,7 +939,7 @@
   </p>
 
   <!-- Comparison table -->
-  <div class="comparison-block" role="table" aria-label="Comparing BIAB, Gel Manicure, and Extensions">
+  <div class="comparison-block" role="table" aria-label="Comparing BIAB and Gel Manicure">
     <div class="comparison-header" role="row">
       <div role="columnheader"></div>
       <div role="columnheader">BIAB Manicure</div>
@@ -958,8 +971,8 @@
       <div role="cell"><span class="tick">✓ Yes</span></div>
     </div>
     <div class="comparison-row" role="row">
-      <div role="cell">Maintenance appointment</div>
-      <div role="cell">Maintenance appointment</div>
+      <div role="cell">At your next visit</div>
+      <div role="cell">Rebalance (filed back and refilled)</div>
       <div role="cell">Full removal & redo</div>
     </div>
   </div>
@@ -986,7 +999,7 @@
       </div>
     </div>
     <div class="service-buttons">
-      <a class="btn-primary" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank">Book BIAB via Fresha</a>
+      <a class="btn-primary" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&oiid=sv%3A27443614&share=true&pId=2869775" target="_blank" rel="noopener">Book BIAB via Fresha</a>
       <a class="btn-wa" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20BIAB%20Manicure." target="_blank">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Message on WhatsApp
@@ -997,7 +1010,7 @@
   <h2>How long does BIAB last in Bali?</h2>
 
   <p>
-    Most BIAB clients at our studio come back every three to four weeks for a fresh set, which keeps the structure balanced as the nail grows and avoids the lifting you sometimes see with gel manicures left too long.
+    Most BIAB clients at our studio come back every three to four weeks for a rebalance, which keeps the structure balanced as the nail grows and avoids the lifting you sometimes see with gel manicures left too long.
   </p>
 
   <p>
@@ -1040,7 +1053,7 @@
   </p>
 
   <p>
-    We also offer home service for clients who prefer it. If you are staying in a villa in Seminyak or Canggu and would rather not travel, message us on WhatsApp to check availability for your dates.
+    We also offer home service for clients who prefer it. If you are staying within 10 km of the studio and would rather not travel, message us on WhatsApp to check availability for your dates.
   </p>
 
   <p>
@@ -1063,7 +1076,7 @@
 <div class="closing-cta reveal">
   <p class="section-label">Ready to book?</p>
   <h2>Come and try <em>BIAB</em> at Lollygagss</h2>
-  <p>Nail and lash studio in Kerobokan, Bali. Home service available across Seminyak, Canggu, and beyond.</p>
+  <p>Nail and lash studio in Kerobokan, Bali. Home service available within 10 km of the studio, minimum spend Rp 400.000.</p>
   <div class="closing-cta-buttons">
     <a class="btn-white" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank">Book Online via Fresha</a>
     <a class="btn-wa" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20BIAB%20appointment." target="_blank">
@@ -1141,7 +1154,7 @@
   <a class="mbb-book" href="https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855&share=true" target="_blank" rel="noopener">Book Now</a>
 </div>
 
-<a class="wa-float" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20BIAB%20manicure." target="_blank" title="Chat on WhatsApp">
+<a class="wa-float" aria-label="WhatsApp" rel="noopener" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20BIAB%20manicure." target="_blank" title="Chat on WhatsApp">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
   </svg>
@@ -1193,6 +1206,16 @@
   })();
 </script>
 
+<!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
+<script>
+(function () {
+  var hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+  if (!hb || !mm) return;
+  function sync() { hb.setAttribute('aria-expanded', mm.classList.contains('open') ? 'true' : 'false'); }
+  hb.addEventListener('click', function () { setTimeout(sync, 0); });
+  mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(sync, 0); }); });
+})();
+</script>
 <!-- wa-opener v1: adds how the visitor found us to pre-filled WhatsApp lines. No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
 <script>
 (function () {

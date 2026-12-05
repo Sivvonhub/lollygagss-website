@@ -1,5 +1,6 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/fb", "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=bali-tourist-info", "permanent": false },
     { "source": "/lash-fb", "destination": "/lash-extensions-kerobokan?utm_source=facebook&utm_medium=social&utm_campaign=lash-extensions-kerobokan", "permanent": false },
