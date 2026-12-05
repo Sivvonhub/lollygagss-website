@@ -1,3 +1,33 @@
+v2.53 - 5 December 2026
+
+WhatsApp click reference for Google ad visitors (job B5). A visitor who arrives with gclid, gbraid or wbraid now gets a 5-character code at the end of the WhatsApp opening line, after the v1 wording, for example "Hi Lollygagss Studio, I saw your ad and I'd like to book a nail appointment. My code is K7Q2X." or "Halo Lollygagss Studio, saya lihat iklannya dan mau booking manikur BIAB. Kode saya K7Q2X." (a full stop is added first if a request has no ending punctuation). The code is worked out from the click ID (same click, same reference) using 23 characters with no look-alikes: 23456789CDFHJKMNPQRTVWX (no 0 O 1 I L, no vowels, no S Z B G). It is kept in sessionStorage (lg_wa_ref) for the visit, beside the existing lg_wa_src.
+
+Inline script now marked "wa-opener v2" on the same 19 pages. Every other opener (Google Maps, Instagram, Threads, Facebook, Pinterest, Google, no source) reads exactly as v1. If sessionStorage is blocked, fetch is missing or the click ID is unusual, there is no reference and the line is the v1 "I saw your ad and ...". Links stay plain wa.me links, are rewritten before any network call and never wait on one; no click listener added.
+
+Save: the page posts the record in the background to the new /api/r (api/r.js, api/_ref-shared.js): reference, click ID exactly as received and its type (gclid before gbraid before wbraid; all IDs on the URL kept), landing path (bucketed by the beacon's allow-list), page language, arrival time (visitor's clock) and saved time (server, UTC), attempt number, test flag (bcn=test) and bot flag. No IP, user agent, country or referrer stored. Same Upstash Redis as the beacon under a separate wref: prefix, 100-day expiry. Unsaved records are retried once after 4 s, on every later page of the visit and on a back/forward restore, up to 5 attempts. Daily caps per WITA day: 2,000 new non-test records and, separately, 200 new test records; refusals are counted once per click (HyperLogLog) and shown as cappedByDay and cappedTestByDay.
+
+Lookup: /api/ref-report with the same Authorization: Bearer HIT_REPORT_SECRET as /api/hit-report (404 without it). ?days=N (max 100) lists records, tests excluded unless tests=1, with refusals by each cap per day; ?ref=K7Q2X (any case) returns every record for that reference, or found:false if it was never saved.
+
+Tests: test/wa-opener.test.mjs (runs the real inline block against v1 in test/fixtures/wa-opener-v1.txt) and test/ref.test.mjs. scripts/check-b5-guards.mjs proves nothing else in the HTML changed. .vercelignore now also keeps scripts/ and REVIEW-*.md off the site. Review notes: REVIEW-B5.md.
+
+Not changed: the arrival beacon (/api/a, /api/hit, hitm: keys, /api/hit-report and its tests), GA4 and Google Ads tags, book_click, Fresha links, page addresses, titles, descriptions, canonicals, schema, visible copy, vercel.json, package.json, 404.html.
+
+sitemap.xml - Not changed.
+
+v2.52 - 5 December 2026
+
+Website audit fixes, December 2026 (PR 68 to PR 71). Recorded after the event; the details are in each PR and its commits.
+
+PR 68, non-ad pages: retired Fresha service IDs on the gel/BIAB article fixed (now 27443583 and 27443614); hard-coded review counts removed, the live count from /api/reviews fills in. Favicon and touch icons, with link tags on the 11 non-ad pages. .vercelignore added (changelog, test/, WEBSITE-AUDIT-*.md). Lash pages: durations (2h to 2h 30m), infill two to three weeks, room description. Payment wording on the nail salon FAQ (Indonesian bank transfer, no cards). Content visible with JavaScript off (.reveal gated on a js class). New branded noindex 404.html (with a WhatsApp link; no wa-opener). Removal discounts on services, paymentAccepted and currenciesAccepted in LocalBusiness schema, and a Service/OfferCatalog on services generated from the price table. Accessibility and contrast fixes; services converter says prices are approximate and refuses to convert on fallback rates. width/height on 32 images, clearer titles, pedicures on the homepage, vercel.json trailingSlash false, sitemap lastmod 2026-12-05. Services and id/services banners gain a WhatsApp button (two new wa.me links). The polka-dot photo with The Gel Bottle stays (owner's decision).
+
+PR 69, the eight ad landing pages: Ely now does lashes too (lash pages no longer read as Lina only; hero Book button opens the Fresha menu). The PR 68 changes applied to the ad pages (icons, no-JS visibility, accessibility, og:image, schema payment fields, converter). Nail salon description: 10 to 15 minutes from Seminyak; titles shortened; lash photo in the nail salon pair's lashes section; removal discounts on the BIAB and nail salon pairs.
+
+PR 70: Nail Art Basic becomes Effects (Cat Eye or Glitter), Rp 75.000 fixed, 30m (same Fresha ID 27844050), across services, the nail art pair and mentions elsewhere; priceRange Rp 75.000 to Rp 450.000 on all 18 pages. 704 unused data-en/data-id attribute pairs removed from the English pages.
+
+PR 71: 1200 x 630 landscape share images (images/og/) for the eight ad pages; darker text on links.html.
+
+Not changed in PR 68 to PR 71: the wa-opener v1 script, the arrival beacon, GA4 and Google Ads tags, book_click. Site total after PR 71: 69 wa.me links in 20 files (19 with wa-opener).
+
 v2.51 - 29 November 2026
 
 Sticky mobile Book / WhatsApp bar added to the two lash journal articles, journal/lash-classic-volume-style-bali.html and journal/lash-extensions-bali-humidity.html, so they match journal/biab-bali.html and every other page. The bar HTML and CSS are copied unchanged from biab-bali.html: hidden by default; at max-width 768px the bar is fixed to the bottom, the floating green WhatsApp button is hidden and the body gets 50px bottom padding so the footer is not covered. Desktop is unchanged (no bar, floating button shown).
