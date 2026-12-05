@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.className+=' js';</script>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -424,9 +425,9 @@
     @media(max-width:600px) { .mid-cta { padding:44px 24px; } .closing-cta { padding:64px 24px; } .related { padding:52px 24px; } .related-grid { grid-template-columns:1fr; } footer { padding:40px 24px 24px; } .footer-inner { flex-direction:column; } }
 
     /* ── SCROLL REVEALS (motion polish) ── */
-    .reveal { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
     .reveal.visible { opacity:1; transform:none; }
-    .reveal-stagger > * { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal-stagger > * { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
     .reveal-stagger.visible > * { opacity:1; transform:none; }
     .reveal-stagger.visible > *:nth-child(2) { transition-delay:calc(var(--stagger-step)*1); }
     .reveal-stagger.visible > *:nth-child(3) { transition-delay:calc(var(--stagger-step)*2); }

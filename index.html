@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.className+=' js';</script>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -315,7 +316,7 @@
     .nav-mobile-menu a.active { color:var(--rose); }
 
     /* ── PAGES ── */
-    .page { display:none; padding-top:var(--nav-h); }
+    .js .page { display:none; padding-top:var(--nav-h); }
     .page.active { display:block; }
 
     /* ── BUTTONS ── */
@@ -848,11 +849,11 @@
     .page.active { animation:pageIn .45s ease both; }
 
     /* Scroll reveals */
-    .reveal      { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
-    .reveal-left { opacity:0; transform:translateX(calc(-1 * var(--reveal-shift))); transition:opacity var(--dur-reveal-slow) var(--ease-out), transform var(--dur-reveal-slow) var(--ease-out); }
-    .reveal-right{ opacity:0; transform:translateX(var(--reveal-shift));  transition:opacity var(--dur-reveal-slow) var(--ease-out) .12s, transform var(--dur-reveal-slow) var(--ease-out) .12s; }
+    .js .reveal      { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal-left { opacity:0; transform:translateX(calc(-1 * var(--reveal-shift))); transition:opacity var(--dur-reveal-slow) var(--ease-out), transform var(--dur-reveal-slow) var(--ease-out); }
+    .js .reveal-right{ opacity:0; transform:translateX(var(--reveal-shift));  transition:opacity var(--dur-reveal-slow) var(--ease-out) .12s, transform var(--dur-reveal-slow) var(--ease-out) .12s; }
     .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity:1; transform:none; }
-    .reveal-stagger > * { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal-stagger > * { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
     .reveal-stagger.visible > * { opacity:1; transform:none; }
     .reveal-stagger.visible > *:nth-child(2) { transition-delay:calc(var(--stagger-step)*1); }
     .reveal-stagger.visible > *:nth-child(3) { transition-delay:calc(var(--stagger-step)*2); }

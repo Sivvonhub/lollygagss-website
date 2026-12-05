@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.className+=' js';</script>
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -305,7 +306,7 @@
     .nav-mobile-menu a.active { color:var(--rose); }
 
     /* ── PAGES ── */
-    .page { display:none; padding-top:var(--nav-h); }
+    .js .page { display:none; padding-top:var(--nav-h); }
     .page.active { display:block; }
 
     /* ── BUTTONS ── */
@@ -710,7 +711,7 @@
     [data-idr] { transition:opacity .18s ease; }
     [data-idr].price-flash { opacity:0; }
     /* Scroll reveals */
-    .reveal { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+    .js .reveal { opacity:0; transform:translateY(var(--reveal-shift)); transition:opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
     .reveal.visible { opacity:1; transform:none; }
     /* Magnetic WhatsApp */
     .wa-float { transition:transform .18s ease, box-shadow .2s ease; }
