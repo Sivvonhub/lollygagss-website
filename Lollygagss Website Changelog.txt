@@ -1,18 +1,18 @@
 v2.58 - 7 December 2026
 
-Nail art photo, home service area and home service minimum, EN and ID twins.
+Nail art photo and home service area, EN and ID twins.
 
 Nail art page (nail-art-kerobokan.html and id/nail-art-kerobokan.html): the photo slot left in v2.56 is filled with /images/gallery/cat-eye-gel-nails-bali.jpg (900 x 921, lazy loaded) at the top of section 03 (Bringing a Reference / Membawa Referensi), centred and shown at its own proportions instead of cropped to 3:4. Alt: "Burgundy cat eye gel nails at Lollygagss Studio, Kerobokan Bali" / "Kuku gel cat eye burgundy di Lollygagss Studio, Kerobokan Bali". The hidden photo-options comment is removed.
 
-Home service area: now "across Kerobokan, Seminyak, Umalas, Berawa and Canggu, and anywhere within 10 km of the studio" / "di Kerobokan, Seminyak, Umalas, Berawa dan Canggu, dan di mana saja dalam radius 10 km dari studio". Changed on the homepage Our Story (EN and ID), the nail art, nail salon / salon kuku, lash and BIAB pages (EN and ID), the services home service section (EN and ID), journal/biab-bali (body and closing line), and the closing lines of journal/lash-extensions-bali-humidity and journal/lash-classic-volume-style-bali (previously "across Seminyak, Kerobokan, and nearby").
+Home service area: now "across Kerobokan, Seminyak, Umalas, Berawa and Canggu, and anywhere within 10 km of the studio" / "di Kerobokan, Seminyak, Umalas, Berawa dan Canggu, dan di mana saja dalam radius 10 km dari studio". Changed on the homepage Our Story (EN and ID); the nail art, nail salon / salon kuku, lash and BIAB pages (EN and ID); a new intro line under the Home Service heading on the services pages (EN and ID); journal/biab-bali (body and closing line); and the closing lines of journal/lash-extensions-bali-humidity and journal/lash-classic-volume-style-bali (previously "across Seminyak, Kerobokan, and nearby").
 
-Home service minimum: the minimum is now stated as Rp 400.000 in services with travel added on top (Rp 100.000 within 5 km, Rp 200.000 for 5 to 10 km), plus the below-minimum option: add a second service, or the difference is charged to make up the minimum. Full wording on the nail art, nail salon / salon kuku, lash and BIAB pages (EN and ID), the services pages (new intro line under the Home Service heading) and journal/biab-bali. Short form ("Minimum Rp 400.000 in services, plus travel." / "Minimal layanan Rp 400.000, ditambah biaya transport.") in the two services table rows and the three journal closing lines. Lash and BIAB pages previously gave no minimum; they now do. No page had a home service FAQ, so no FAQ or FAQ schema was added.
+Home service minimum: unchanged. A proposed rewording ("in services, plus travel" and a below-minimum option) was drafted and then removed before merge; that decision is parked. Every existing minimum and travel fee sentence is word for word as before, the services table rows are unchanged, and the lash and BIAB pages still state no minimum.
 
-llms.txt: home service line updated to the same area and minimum wording.
+llms.txt: unchanged in this release.
 
 sync-dates: lastmod 2026-12-07 for the 15 changed pages; dateModified 2026-12-07 on the three changed journal articles (visible "Updated December 2026" unchanged). 87 tests pass.
 
-Not changed: wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, prices, travel fees, Fresha links, WhatsApp links, titles, descriptions, canonicals, JSON-LD (other than dateModified), vercel.json. Guard script: wa.me, Fresha, tag, title, description, canonical and JSON-LD counts identical to main; only page text hashes differ.
+Not changed: wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, prices, travel fees, minimum spend wording, Fresha links, WhatsApp links, titles, descriptions, canonicals, JSON-LD (other than dateModified), llms.txt, vercel.json. Guard script: wa.me, Fresha, tag, title, description, canonical and JSON-LD counts identical to main; only page text hashes differ.
 
 v2.57 - 7 December 2026
 
