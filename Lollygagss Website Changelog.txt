@@ -1,3 +1,15 @@
+v2.59 - 7 December 2026
+
+llms.txt price list and home service pedicures.
+
+llms.txt (kept, by decision): the short starting-price list is replaced with every service on /services, grouped (manicures, dry pedicures, wet pedicures, extensions, nail art, removals, lashes), each price read from services.html. Intro line now "Prices below are taken from the services page; the services page is the source of truth if they differ." Home service line gains the area ("across Kerobokan, Seminyak, Umalas, Berawa and Canggu, and anywhere within 10 km of the studio") and "Pedicures at home are dry pedicures only (Express Pedicure and Express Gel Pedicure)." Minimum and travel fee wording unchanged. No courses or other services not on the live site.
+
+Home service pedicures: "Pedicures at home are dry pedicures only (Express Pedicure and Express Gel Pedicure). Wet pedicures are done in the studio." / "Pedikur di rumah hanya pedikur kering (Express Pedicure dan Express Gel Pedicure). Pedikur basah dilakukan di studio." added to the Home Service intro on services.html and id/services.html, and to the home service paragraph on the nail art and nail salon / salon kuku pages (EN and ID), the other pages that say what home service includes. Placed after the travel fee sentence; minimum and fee wording unchanged.
+
+87 tests pass. sitemap lastmod for the six pages was already 2026-12-07.
+
+Not changed: prices, minimum spend, travel fees, wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, Fresha and WhatsApp links, titles, descriptions, canonicals, JSON-LD, vercel.json. Guard script: all counts identical to main; only the six page text hashes differ.
+
 v2.58 - 7 December 2026
 
 Nail art photo and home service area, EN and ID twins.
