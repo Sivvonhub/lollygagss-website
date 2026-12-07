@@ -1,3 +1,14 @@
+v2.56 - 7 December 2026
+
+Nail art page (nail-art-kerobokan.html and id/nail-art-kerobokan.html), before the FAQ:
+
+Home Service section (04): leads with the Rp 400.000 minimum spend; nails and lashes, nail art included, at home or villa within 10 km of the studio; travel fee Rp 100.000 within 5 km, Rp 200.000 for 5 to 10 km (same fees as /services). WhatsApp button "Hi Lollygagss Studio, I'd like to ask about home service." / "Halo Lollygagss Studio, saya mau tanya tentang layanan ke rumah." (same text as the nail salon pair, plain wa.me link handled by the existing wa-opener v2) and a link to /services#home-service. Site total becomes 71 wa.me links in 20 files.
+
+Reviews block ("What Clients Say" / "Kata Klien"): the same Google rating strip and review card as the BIAB and lash pages, with the review count filled in live from /api/reviews (no number shown if it fails; never hard-coded). CSS for the strip and card copied unchanged from the BIAB page; live count script copied unchanged.
+
+Photo slot: an HTML comment before the Home Service section lists four nail art photos already in /images for the owner to choose from. No photo added.
+
+Not changed: wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, Fresha links, titles, descriptions, canonicals, schema, vercel.json.
 v2.55 - 7 December 2026
 
 Small fixes left over from the December 2026 audit.

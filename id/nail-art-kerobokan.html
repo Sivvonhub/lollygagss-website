@@ -412,6 +412,20 @@
       .wa-float { display:none; }
       body { padding-bottom:50px; }
     }
+    /* Google rating strip, same as the BIAB and lash pages */
+    .rating-strip { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:36px 0; padding:18px 24px; background:var(--cream); border:1px solid var(--gray-light); }
+    .rating-strip-stars { color:var(--rose); font-size:18px; letter-spacing:3px; }
+    .rating-strip-score { font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--black); font-weight:500; }
+    .rating-strip-count { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gray); }
+    .rating-strip-src { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--rose); margin-left:auto; }
+    @media(max-width:600px) { .rating-strip-src { margin-left:0; width:100%; } }
+
+    /* Review card, same as the BIAB and lash pages */
+    .review-card { margin:40px 0; border:1px solid var(--gray-light); background:var(--white); padding:32px 36px; }
+    .review-card-stars { color:var(--rose); font-size:15px; letter-spacing:3px; margin-bottom:14px; }
+    .review-card p { font-family:'Cormorant Garamond',serif; font-size:clamp(19px,2vw,23px); font-weight:300; font-style:italic; color:var(--black); line-height:1.6; margin:0 0 16px; }
+    .review-card cite { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gray); font-style:normal; }
+
     /* Accessibility (Dec 2026): darker text where the light rose or grey fell
        below 4.5:1 on white, bigger tap areas on mobile. */
     .btn-book-row { color:var(--rose-dark); border-color:var(--rose-dark); }
@@ -588,6 +602,40 @@
   <p class="section-label">03</p>
   <h2 class="section-title">Membawa Referensi</h2>
   <p class="section-intro">Screenshot dari Pinterest dan Instagram sangat boleh, dan kebanyakan desain memang mulai dari situ. Kirim fotonya dulu lewat WhatsApp supaya saya bisa siapkan warna dan pastikan tingkatnya sebelum Anda datang. Saya juga akan jujur kalau sebuah desain kurang cocok dengan panjang atau bentuk kuku Anda, dan apa yang saya sarankan supaya hasilnya bagus.</p>
+</div>
+
+<!-- PHOTO SLOT (nail art page, Dec 2026): Simon to choose. Candidates already in /images and not yet on this page:
+     /images/gallery/cat-eye-gel-nails-bali.jpg (900x921, burgundy cat eye, Effects tier)
+     /images/gallery/polka-dot-gel-nail-art-bali.jpg (1200x1600, black polka dots with one pink nail, Simple tier)
+     /images/gallery/green-gold-gel-nails-kerobokan.jpg (1200x1200, green and gold nails, client's face in shot)
+     /images/journal/gel-biab-extensions-bali.jpg (1200x1600, polka dots holding The Gel Bottle, used on the gel/BIAB article)
+     Use class="lp-section-img" with width/height, alt text in this page's language, loading="lazy" decoding="async". -->
+
+<!-- LAYANAN KE RUMAH -->
+<div class="svc-section reveal">
+  <p class="section-label">04</p>
+  <h2 class="section-title">Layanan ke Rumah</h2>
+  <p class="section-intro">Minimal belanja Rp 400.000, dan kami datang ke rumah atau villa Anda dalam radius 10 km dari studio untuk perawatan kuku dan bulu mata, termasuk nail art. Biaya transport Rp 100.000 dalam radius 5 km dari studio, Rp 200.000 untuk 5 sampai 10 km. Kirim referensi desain dan lokasi Anda lewat WhatsApp, nanti kami konfirmasi ketersediaannya.</p>
+  <div class="lp-cta-row">
+    <a class="btn-primary" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20tanya%20tentang%20layanan%20ke%20rumah." target="_blank" rel="noopener">Tanya layanan ke rumah via WhatsApp</a>
+  </div>
+  <a class="journal-card-link" href="/id/services#home-service">Lihat detail layanan ke rumah</a>
+</div>
+
+<!-- ULASAN -->
+<div class="svc-section reveal">
+  <h2 class="section-title">Kata Klien</h2>
+  <div class="rating-strip" aria-label="Rating Google">
+    <span class="rating-strip-stars">★★★★★</span>
+    <span class="rating-strip-score">5.0 di Google</span>
+    <span class="rating-strip-count" data-live-review-count data-suffix=" ulasan" hidden></span>
+    <span class="rating-strip-src">Lollygagss Studio, Kerobokan</span>
+  </div>
+  <div class="review-card">
+    <div class="review-card-stars">★★★★★</div>
+    <p>"The nail art is absolutely beautiful and neatly done, just like I wanted. The owner is also super kind and pays great attention to detail."</p>
+    <cite>Dwi Madame · <a href="https://www.google.com/maps/place/?q=place_id:ChIJHTK4hLlH0i0RMqbSXuaV1XY" target="_blank" rel="noopener" style="color:var(--rose);text-decoration:none;">Lihat di Google →</a></cite>
+  </div>
 </div>
 
 <!-- FAQ -->
@@ -785,6 +833,17 @@
   })();
 </script>
 
+<!-- Live Google review count for the rating strip: shows no number if /api/reviews fails, so it can never go stale. -->
+<script>
+(function () {
+  var els = document.querySelectorAll('[data-live-review-count]');
+  if (!els.length || !window.fetch) return;
+  fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.user_ratings_total) return;
+    els.forEach(function (el) { el.textContent = d.user_ratings_total + el.getAttribute('data-suffix'); el.hidden = false; });
+  }).catch(function () {});
+})();
+</script>
 <!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
 <script>
 (function () {

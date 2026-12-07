@@ -412,6 +412,20 @@
       .wa-float { display:none; }
       body { padding-bottom:50px; }
     }
+    /* Google rating strip, same as the BIAB and lash pages */
+    .rating-strip { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:36px 0; padding:18px 24px; background:var(--cream); border:1px solid var(--gray-light); }
+    .rating-strip-stars { color:var(--rose); font-size:18px; letter-spacing:3px; }
+    .rating-strip-score { font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--black); font-weight:500; }
+    .rating-strip-count { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--gray); }
+    .rating-strip-src { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--rose); margin-left:auto; }
+    @media(max-width:600px) { .rating-strip-src { margin-left:0; width:100%; } }
+
+    /* Review card, same as the BIAB and lash pages */
+    .review-card { margin:40px 0; border:1px solid var(--gray-light); background:var(--white); padding:32px 36px; }
+    .review-card-stars { color:var(--rose); font-size:15px; letter-spacing:3px; margin-bottom:14px; }
+    .review-card p { font-family:'Cormorant Garamond',serif; font-size:clamp(19px,2vw,23px); font-weight:300; font-style:italic; color:var(--black); line-height:1.6; margin:0 0 16px; }
+    .review-card cite { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gray); font-style:normal; }
+
     /* Accessibility (Dec 2026): darker text where the light rose or grey fell
        below 4.5:1 on white, bigger tap areas on mobile. */
     .btn-book-row { color:var(--rose-dark); border-color:var(--rose-dark); }
@@ -588,6 +602,40 @@
   <p class="section-label">03</p>
   <h2 class="section-title">Bringing a Reference</h2>
   <p class="section-intro">Screenshots from Pinterest and Instagram are welcome and most designs start that way. Send the photo ahead on WhatsApp so I can prepare the colours and quote the tier before you arrive. I will also tell you honestly if a design will not translate well to your nail length or shape, and what I would change so it does.</p>
+</div>
+
+<!-- PHOTO SLOT (nail art page, Dec 2026): Simon to choose. Candidates already in /images and not yet on this page:
+     /images/gallery/cat-eye-gel-nails-bali.jpg (900x921, burgundy cat eye, Effects tier)
+     /images/gallery/polka-dot-gel-nail-art-bali.jpg (1200x1600, black polka dots with one pink nail, Simple tier)
+     /images/gallery/green-gold-gel-nails-kerobokan.jpg (1200x1200, green and gold nails, client's face in shot)
+     /images/journal/gel-biab-extensions-bali.jpg (1200x1600, polka dots holding The Gel Bottle, used on the gel/BIAB article)
+     Use class="lp-section-img" with width/height, alt text in this page's language, loading="lazy" decoding="async". -->
+
+<!-- HOME SERVICE -->
+<div class="svc-section reveal">
+  <p class="section-label">04</p>
+  <h2 class="section-title">Home Service</h2>
+  <p class="section-intro">Minimum spend Rp 400.000, and we bring nails and lashes, nail art included, to your home or villa within 10 km of the studio. Travel fee Rp 100.000 within 5 km of the studio, Rp 200.000 for 5 to 10 km. Send your design reference and location on WhatsApp and we will confirm availability.</p>
+  <div class="lp-cta-row">
+    <a class="btn-primary" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20ask%20about%20home%20service." target="_blank" rel="noopener">Ask about home service on WhatsApp</a>
+  </div>
+  <a class="journal-card-link" href="/services#home-service">See home service details</a>
+</div>
+
+<!-- REVIEWS -->
+<div class="svc-section reveal">
+  <h2 class="section-title">What Clients Say</h2>
+  <div class="rating-strip" aria-label="Google rating">
+    <span class="rating-strip-stars">★★★★★</span>
+    <span class="rating-strip-score">5.0 on Google</span>
+    <span class="rating-strip-count" data-live-review-count data-suffix=" reviews" hidden></span>
+    <span class="rating-strip-src">Lollygagss Studio, Kerobokan</span>
+  </div>
+  <div class="review-card">
+    <div class="review-card-stars">★★★★★</div>
+    <p>"The nail art is absolutely beautiful and neatly done, just like I wanted. The owner is also super kind and pays great attention to detail."</p>
+    <cite>Dwi Madame · <a href="https://www.google.com/maps/place/?q=place_id:ChIJHTK4hLlH0i0RMqbSXuaV1XY" target="_blank" rel="noopener" style="color:var(--rose);text-decoration:none;">View on Google →</a></cite>
+  </div>
 </div>
 
 <!-- FAQ -->
@@ -785,6 +833,17 @@
   })();
 </script>
 
+<!-- Live Google review count for the rating strip: shows no number if /api/reviews fails, so it can never go stale. -->
+<script>
+(function () {
+  var els = document.querySelectorAll('[data-live-review-count]');
+  if (!els.length || !window.fetch) return;
+  fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.user_ratings_total) return;
+    els.forEach(function (el) { el.textContent = d.user_ratings_total + el.getAttribute('data-suffix'); el.hidden = false; });
+  }).catch(function () {});
+})();
+</script>
 <!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
 <script>
 (function () {
