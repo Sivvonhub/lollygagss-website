@@ -138,23 +138,12 @@ describe('createHandler (alias parity + write completion)', () => {
     assert.deepEqual(redis.incrCalls, ['hitm:2026-08-01:/', 'hitm:2026-08-01:/:bot']);
   });
 
-  test('api/a and api/hit run the identical handler and produce identical writes for identical input', async () => {
-    // api/a.js and api/hit.js both do `export { default } from './_hit-handler.js'`,
-    // so they share this exact handler — this test pins that the alias can
-    // never silently diverge (e.g. from someone editing one file but not
-    // the other) by exercising it twice, once per "route", the way the
-    // production acceptance test did.
-    const redisForA = makeFakeRedis();
-    const redisForHitAlias = makeFakeRedis();
-    const handlerForA = createHandler(redisForA);
-    const handlerForHitAlias = createHandler(redisForHitAlias);
-
-    const query = { p: '/', g: '0', ect: '', vw: '390' };
-    await handlerForA(makeReq(query, 'curl/8.5.0'), makeRes());
-    await handlerForHitAlias(makeReq(query, 'curl/8.5.0'), makeRes());
-
-    assert.deepEqual(redisForA.incrCalls, redisForHitAlias.incrCalls);
-    assert.deepEqual(redisForHitAlias.incrCalls, ['hitm:2026-08-01:/', 'hitm:2026-08-01:/:bot']);
+  test('api/a.js is the beacon route and serves the shared handler', async () => {
+    // The old /api/hit alias (api/hit.js) was removed in December 2026; no
+    // page has called it since the August 2026 rename to /api/a.
+    const route = await import('../api/a.js');
+    assert.equal(typeof route.default, 'function');
+    await assert.rejects(import('../api/hit.js'));
   });
 
   test('reproduces the exact production acceptance-test sequence correctly', async () => {
@@ -165,7 +154,8 @@ describe('createHandler (alias parity + write completion)', () => {
     await handler(makeReq({ p: '/', g: '0', ect: '', vw: '390' }, 'curl/8.5.0'), makeRes());
     assert.deepEqual(redis.incrCalls, ['hitm:2026-08-01:/', 'hitm:2026-08-01:/:bot']);
 
-    // Request 2: POST /api/hit?p=%2F&g=0&ect=&vw=390 (curl, via the alias)
+    // Request 2: POST /api/hit?p=%2F&g=0&ect=&vw=390 (curl, via the alias
+    // api/hit.js, since removed; the handler is the one /api/a runs)
     redis.incrCalls.length = 0;
     await handler(makeReq({ p: '/', g: '0', ect: '', vw: '390' }, 'curl/8.5.0'), makeRes());
     assert.deepEqual(redis.incrCalls, ['hitm:2026-08-01:/', 'hitm:2026-08-01:/:bot']);

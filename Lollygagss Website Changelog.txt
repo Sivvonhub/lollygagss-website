@@ -9,6 +9,21 @@ Reviews block ("What Clients Say" / "Kata Klien"): the same Google rating strip 
 Photo slot: an HTML comment before the Home Service section lists four nail art photos already in /images for the owner to choose from. No photo added.
 
 Not changed: wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, Fresha links, titles, descriptions, canonicals, schema, vercel.json.
+v2.55 - 7 December 2026
+
+Small fixes left over from the December 2026 audit.
+
+og:image:alt added to the eight ad landing pages (EN and ID), describing each 1200 x 630 share image in the page's language: black, white and silver chrome 3D nail art (nail art pair), polka-dot nails with one pink nail (BIAB pair), volume lash close-up (lash pair) and the painted glass shopfront (nail salon / salon kuku pair).
+
+api/hit.js removed. It was the August 2026 back-compat alias for the arrival beacon and only re-exported api/_hit-handler.js; all 19 pages beacon to /api/a and nothing in the repo called /api/hit. test/hit-handler.test.mjs: the "api/a and api/hit identical" test is replaced by one that checks api/a.js serves the handler and api/hit.js is gone. Comments in api/a.js, api/_hit-handler.js and api/_hit-shared.js updated. 79 tests pass.
+
+links.html: "Our Services" button (.btn-rose) background #C4796F (white text 3.33:1, fails WCAG AA) becomes new --rose-btn #A65F56 (4.78:1). Hover stays --rose-dark #8F4E46 (6.28:1), which is darker than the new resting colour.
+
+id/salon-kuku-kerobokan.html, home service WhatsApp button: "saya ingin bertanya tentang layanan ke rumah." becomes "saya mau tanya tentang layanan ke rumah.", matching the other ID pages. The EN twin ("I'd like to ask about home service.") already matches the other EN pages and is unchanged.
+
+Homepage (EN and ID): "dry and wet pedicures" / "pedikur kering dan basah" in the Our Story paragraph now links to /services#pedicures and /id/services#pedicures. Last three unused data-en/data-id attributes removed from the reviews JavaScript on index.html and services.html.
+
+Not changed: wa-opener v2, /api/a, /api/r, /api/ref-report, /api/hit-report, GA4 and Google Ads tags, book_click, Fresha links, titles, descriptions, canonicals, schema, vercel.json.
 
 sitemap.xml - Not changed.
 
