@@ -1,3 +1,23 @@
+v2.57 - 7 December 2026
+
+AI discoverability and freshness fixes from the Ahrefs site audit of 4 December (AI Discoverability score 93 to 89).
+
+Journal articles: "dateModified": "2026-12-05" added to the Article markup of gel-biab-extensions-bali, lash-classic-volume-style-bali and lash-extensions-bali-humidity (biab-bali already had it). All four had content edits on 5 December. A visible "Updated December 2026" item added beside "Published" in each article's meta row.
+
+sitemap.xml: lastmod now reflects each page's last change instead of one date for all. The 11 pages edited in v2.55 and v2.56 read 2026-12-07; the other 7 stay 2026-12-05.
+
+Schema: "Organization" added to the studio's @type on all 18 pages, so it reads ["BeautySalon", "NailSalon", "Organization"]. Ahrefs looks for an item typed Organization with sameAs links on the home page; the sameAs list is unchanged.
+
+llms.txt added at the site root: studio summary, address, hours, contact, booking link, home service rules, starting prices from the services page, and links to the service pages and journal articles.
+
+IndexNow: key file 090a67cacf5d9c8c6e38483071e11078.txt at the site root. scripts/indexnow-submit.mjs submits URLs (--all, --changed BASE HEAD, or a list). .github/workflows/indexnow.yml runs it after each successful Vercel production deploy for the pages that changed, or for every sitemap page when run by hand.
+
+scripts/sync-dates.mjs: run before committing a page change. Bumps sitemap lastmod, and on articles dateModified and the Updated line, only for pages whose visible text changed against origin/main. scripts/site-pages.mjs holds the shared helpers. CLAUDE.md added with these rules. .vercelignore now also keeps .github/ and CLAUDE.md off the live site.
+
+Tests: test/discoverability.test.mjs (8 tests) checks sitemap dates, article dates against sitemap and the visible line, the Organization type, llms.txt links and the key file. 87 tests pass.
+
+Not changed: wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, Fresha links, WhatsApp links, titles, descriptions, canonicals, visible copy other than the Updated line, vercel.json. Guard script: only the lines above differ.
+
 v2.56 - 7 December 2026
 
 Nail art page (nail-art-kerobokan.html and id/nail-art-kerobokan.html), before the FAQ:

@@ -1,0 +1,63 @@
+// Freshness and AI discoverability guards: article dates, sitemap dates,
+// the Organization type, llms.txt and the IndexNow key file.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileToUrl, readSitemap, INDEXNOW_KEY } from '../scripts/site-pages.mjs';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+process.chdir(ROOT);
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+  'August', 'September', 'October', 'November', 'December'];
+const htmlFiles = execFileSync('git', ['ls-files', '*.html'], { encoding: 'utf8' })
+  .split('\n').filter(Boolean);
+const { entries } = readSitemap();
+const lastmod = Object.fromEntries(entries.map((e) => [e.loc, e.lastmod]));
+
+test('every sitemap URL has a lastmod date and a file behind it', () => {
+  const urls = new Set(htmlFiles.map(fileToUrl));
+  for (const e of entries) {
+    assert.match(e.lastmod ?? '', /^\d{4}-\d{2}-\d{2}$/, `${e.loc} lastmod`);
+    assert.ok(urls.has(e.loc), `${e.loc} has no HTML file`);
+  }
+});
+
+for (const file of htmlFiles.filter((f) => f.startsWith('journal/'))) {
+  test(`${file}: dateModified present, matches sitemap and the visible Updated line`, () => {
+    const html = readFileSync(file, 'utf8');
+    const pub = /"datePublished"\s*:\s*"([^"]+)"/.exec(html)?.[1];
+    const mod = /"dateModified"\s*:\s*"([^"]+)"/.exec(html)?.[1];
+    assert.ok(pub, 'datePublished missing');
+    assert.ok(mod, 'dateModified missing');
+    assert.ok(mod >= pub, 'dateModified is before datePublished');
+    assert.equal(lastmod[fileToUrl(file)], mod, 'sitemap lastmod differs from dateModified');
+    const shown = /Updated <span>([^<]+)<\/span>/.exec(html)?.[1];
+    assert.equal(shown, `${MONTHS[Number(mod.slice(5, 7)) - 1]} ${mod.slice(0, 4)}`, 'visible Updated line');
+  });
+}
+
+test('the studio is typed as an Organization on every page that describes it', () => {
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    if (!html.includes('"@id": "https://lollygagss.id/#studio"')) continue;
+    if (!/"@type"\s*:\s*\["BeautySalon", "NailSalon"/.test(html)) continue;
+    assert.ok(html.includes('"@type": ["BeautySalon", "NailSalon", "Organization"]'), file);
+  }
+});
+
+test('llms.txt exists with a title and links only to sitemap pages or known outside sites', () => {
+  const txt = readFileSync('llms.txt', 'utf8');
+  assert.match(txt, /^# Lollygagss Studio\n/);
+  const sitemapUrls = new Set(entries.map((e) => e.loc));
+  for (const [, url] of txt.matchAll(/\]\((https:\/\/lollygagss\.id[^)]*)\)/g)) {
+    assert.ok(sitemapUrls.has(url), `llms.txt links to ${url}, not in the sitemap`);
+  }
+});
+
+test('IndexNow key file is at the site root and holds the key', () => {
+  const path = `${INDEXNOW_KEY}.txt`;
+  assert.ok(existsSync(path));
+  assert.equal(readFileSync(path, 'utf8').trim(), INDEXNOW_KEY);
+});
