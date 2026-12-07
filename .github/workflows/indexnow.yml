@@ -1,0 +1,32 @@
+# Submits changed pages to IndexNow once Vercel reports a successful production deploy.
+# Run it by hand from the Actions tab ("Run workflow") to submit every sitemap URL.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Submit changed pages
+        if: github.event_name == 'deployment_status'
+        run: node scripts/indexnow-submit.mjs --changed HEAD^1 HEAD
+      - name: Submit every sitemap page
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/indexnow-submit.mjs --all

@@ -3,3 +3,5 @@ test/
 WEBSITE-AUDIT-*.md
 scripts/
 REVIEW-*.md
+.github/
+CLAUDE.md
