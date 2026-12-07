@@ -3,10 +3,8 @@
 // Server-side arrival beacon: fires via navigator.sendBeacon() as the first
 // thing in <head>, independent of whether gtag.js ever loads or fires.
 //
-// Shared by api/a.js (the current path) and api/hit.js (a temporary alias
-// kept for edge-cached HTML still pointing at the old path — see the TODO
-// in hit.js). Both import createHandler and the shared `redis` client below,
-// so a fix here applies identically to both routes with nothing to drift.
+// Served by api/a.js. (The old /api/hit alias, api/hit.js, was removed in
+// December 2026.)
 //
 // NOTE (Node runtime deprecation): this function may log a DEP0169 warning
 // (`url.parse()` is deprecated) in Vercel's runtime output. That warning
@@ -99,7 +97,7 @@ async function recordHit(redisClient, { path, paid, bot, test, ect }) {
 
 // Takes the Redis client as a parameter (rather than closing over the
 // module-level singleton) so tests can pass a fake client and exercise the
-// exact same code api/a.js and api/hit.js run in production.
+// exact same code api/a.js runs in production.
 export function createHandler(redisClient) {
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store, max-age=0');
