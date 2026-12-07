@@ -1,6 +1,6 @@
 
-// api/_hit-shared.js — shared by api/_hit-handler.js (write, used by both
-// api/a.js and its api/hit.js alias) and api/hit-report.js (read). Vercel
+// api/_hit-shared.js — shared by api/_hit-handler.js (write, used by
+// api/a.js) and api/hit-report.js (read). Vercel
 // excludes any path segment starting with "_" from routing, so this file is
 // not itself an endpoint.
 //
