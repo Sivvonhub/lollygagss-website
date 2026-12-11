@@ -17,13 +17,13 @@ jobs:
        github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.deployment.sha || github.sha }}
           fetch-depth: 2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
       - name: Submit changed pages
         if: github.event_name == 'deployment_status'
         run: node scripts/indexnow-submit.mjs --changed HEAD^1 HEAD

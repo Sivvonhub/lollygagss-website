@@ -1,3 +1,13 @@
+v2.61 - 11 December 2026
+
+IndexNow workflow moved off Node 20.
+
+.github/workflows/indexnow.yml: actions/checkout@v4 to @v6 and actions/setup-node@v4 to @v6 (both run on Node 24; v4 ran on Node 20, which GitHub runners were already forcing onto Node 24 with a deprecation warning). The script's node-version goes from 20 (end of life April 2026) to 24. The punycode DeprecationWarning in the v2.60 run came from setup-node v4 itself, not from our script. fetch-depth 2, the ref, the triggers and both submit steps are unchanged.
+
+No page changed, so sync-dates moved no dates and the next deploy submits nothing new to IndexNow. 88 tests pass.
+
+Not changed: every page, llms.txt, sitemap, the IndexNow key file and script, vercel.json.
+
 v2.60 - 11 December 2026
 
 Invalid inLanguage removed from the services Service markup, with a test so it cannot return.
