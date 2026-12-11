@@ -1,3 +1,21 @@
+v2.62 - 12 December 2026
+
+Pedicure landing pages (EN and ID), callus and heel care in the wet pedicures, and two new pedicure prices.
+
+New prices (times unchanged): Classic Pedicure Rp 200.000 to Rp 225.000, Gel Pedicure Rp 275.000 to Rp 300.000. Changed in the table cell, data-idr and JSON-LD Offer on services.html, id/services.html, nail-salon-kerobokan.html and id/salon-kuku-kerobokan.html, and in llms.txt. Express Pedicure (Rp 150.000) and Express Gel Pedicure (Rp 225.000) unchanged. Home Service Extended keeps Rp 200.000. Fresha links unchanged; Fresha prices to be changed by the owner before merge.
+
+Callus and heel care added to the Classic Pedicure and Gel Pedicure descriptions (EN and ID) on the same four pages; the services wet sub-heading and Pedicures intro line, and the nail salon / salon kuku group note, now mention it (EN and ID); llms.txt wet heading reads "Pedicures, wet (foot soak, callus and heel care, foot and calf massage)". No JSON-LD Offer carries a description, so none changed.
+
+New pages: /pedicure-kerobokan and /id/pedicure-kerobokan, built from the nail art pair. Hero (from Rp 150.000, 30m to 1h 45m, Book a Pedicure to the general Fresha booking page), the four pedicures (tables copied from services.html / id/services.html with their Book links), dry or wet, gel on toes (Gel Removal Rp 75.000, 30 minutes), clean tools, hands and feet together, home service (paragraph from the nail salon pair), the live Google rating strip only (no fixed review card), ten FAQs matched word for word by the FAQPage JSON-LD, and the template's closing banner. JSON-LD: the studio node unchanged, a Service "Pedicure" with an OfferCatalog of the four pedicures at the services prices, and the FAQPage. Self-canonical on each page with the en / id / x-default hreflang pair. Share image: the studio shopfront image the nail salon pair uses. No photo on either page: a commented photo slot in the hero says where pedicure photos go when the owner supplies them; the hero is one column until then (lp-hero-solo). Mobile bar and floating WhatsApp: "Hi Lollygagss Studio, I'd like to book a pedicure." / "Halo Lollygagss Studio, saya mau pesan pedicure." Footer hours written "09:00 to 19:00" / "09.00 sampai 19.00" and the ID logo label "Lollygagss Studio, beranda" on these two pages only. .pedi-grid CSS copied unchanged from services.html.
+
+Links: services and id/services link line under the Pedicures heading; the homepage pedicure link (EN and ID) now points at the new pages; a sentence with a link at the end of the nail salon / salon kuku pedicure group note; sitemap.xml gains both URLs (priority 0.9 / 0.8, hreflang links); llms.txt gains the page under Services and booking.
+
+api/_hit-shared.js: /pedicure-kerobokan and /id/pedicure-kerobokan added to the page list, as its comment asks when pages are added, so beacon arrivals on the new pages are not bucketed as /other. The page-side beacon snippet and how it records are unchanged.
+
+Totals: pages with wa-opener v2 19 to 21 (test/wa-opener.test.mjs updated); wa.me links 71 to 77 (three per new page). sync-dates: lastmod 2026-12-12 for the four changed pages and the two new ones. 88 tests pass. Guard script: every count on existing pages identical to main; only the text hashes of services, id/services, nail-salon-kerobokan, id/salon-kuku-kerobokan, index and id/index differ.
+
+Not changed: the arrival beacon snippet, GA4 and Google Ads tags (no AW tag on the new pages), wa-opener v2, book_click, existing titles and meta descriptions, vercel.json, durations, any other price, Fresha links.
+
 v2.61 - 11 December 2026
 
 IndexNow workflow moved off Node 20.
