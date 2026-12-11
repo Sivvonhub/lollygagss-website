@@ -1,3 +1,17 @@
+v2.60 - 11 December 2026
+
+Invalid inLanguage removed from the services Service markup, with a test so it cannot return.
+
+services.html and id/services.html: deleted the single line "inLanguage": "en", / "inLanguage": "id", from the Service block (the price list with its OfferCatalog, added in 39c7396 on 5 December). It is the same fix ab61e1b made on seven ID pages in August (v2.30): schema.org allows inLanguage on CreativeWork types such as Article, not on Service (an Intangible), so the property was out of domain and Google ignored it. The line after the provider object is now "hasOfferCatalog", so no comma is left dangling. No script generates this block (39c7396 wrote it straight into the HTML), so there was nothing else to change. Page language is still declared by <html lang>, hreflang and the canonical, all untouched.
+
+Before the change, a parse of all 44 ld+json blocks in the 20 HTML files found inLanguage only in these two blocks; the journal Article nodes do not use it.
+
+Test: test/discoverability.test.mjs gains one test. Every ld+json block on every HTML page in git must parse, and no node whose @type is not Article may use inLanguage. Checked against main's services.html, where it fails as expected. 88 tests pass.
+
+sync-dates: markup only, no visible content change, so no dates moved.
+
+Not changed: titles, descriptions, prices, the BeautySalon/NailSalon/Organization block, every other Service and OfferCatalog property, GA4 and Google Ads tags, book_click, wa-opener v2, the arrival beacon, Fresha and WhatsApp links, llms.txt, sitemap, vercel.json. Guard script: all counts identical to main; only the two services page hashes differ.
+
 v2.59 - 7 December 2026
 
 llms.txt price list, home service pedicures, removal discounts withdrawn.

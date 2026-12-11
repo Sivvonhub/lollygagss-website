@@ -61,3 +61,31 @@ test('IndexNow key file is at the site root and holds the key', () => {
   assert.ok(existsSync(path));
   assert.equal(readFileSync(path, 'utf8').trim(), INDEXNOW_KEY);
 });
+
+// schema.org allows inLanguage on CreativeWork types (Article here), not on
+// LocalBusiness or Service nodes. Removed from the ID pages in ab61e1b and the
+// services Service blocks in v2.60; this keeps it from coming back.
+test('every ld+json block parses and only Article nodes use inLanguage', () => {
+  const isArticle = (t) => (Array.isArray(t) ? t : [t]).includes('Article');
+  const walk = (node, where, file) => {
+    if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${where}[${i}]`, file));
+    if (!node || typeof node !== 'object') return;
+    if ('inLanguage' in node) {
+      assert.ok(isArticle(node['@type']),
+        `${file} ${where}: inLanguage on @type ${JSON.stringify(node['@type'])}`);
+    }
+    for (const [k, v] of Object.entries(node)) walk(v, `${where}.${k}`, file);
+  };
+  let blocks = 0;
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8');
+    const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    for (const [, body] of html.matchAll(re)) {
+      blocks += 1;
+      let data;
+      assert.doesNotThrow(() => { data = JSON.parse(body); }, `${file}: ld+json block ${blocks} does not parse`);
+      walk(data, '$', file);
+    }
+  }
+  assert.ok(blocks > 0, 'no ld+json blocks found');
+});
