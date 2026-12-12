@@ -1,3 +1,13 @@
+v2.63 - 12 December 2026
+
+ID copy: kutek to gel polish, Lina's proofread.
+
+Eight Indonesian service descriptions: "Tanpa rendam, tanpa kutek." now reads "Tanpa rendam, tanpa gel polish." and "Tanpa kutek." now reads "Tanpa gel polish.". id/pedicure-kerobokan.html lines 576 and 610; id/services.html lines 1252, 1311 and 1345; id/salon-kuku-kerobokan.html lines 555, 588 and 606. A case-insensitive search of the whole repo (pages, JSON-LD, llms.txt, sitemap, scripts and tests) found "kutek" on these eight lines only, so nothing else changed. No JSON-LD Offer carries a description, and llms.txt is in English.
+
+sync-dates: the three pages already had lastmod 2026-12-12 from v2.62, so no date moved. 88 tests pass.
+
+Not changed: every English page, llms.txt, sitemap, prices, durations, Fresha links, tracking.
+
 v2.62 - 12 December 2026
 
 Pedicure landing pages (EN and ID), callus and heel care in the wet pedicures, and two new pedicure prices.
