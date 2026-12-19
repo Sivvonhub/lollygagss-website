@@ -1,3 +1,15 @@
+v2.64 - 19 December 2026
+
+Removed Ahrefs Web Analytics script: duplicate of GA4 and the beacon, on 3 of 20 pages only.
+
+index.html, id/index.html and links.html: deleted the "<!-- Ahrefs Analytics -->" comment and the analytics.ahrefs.com/analytics.js script tag (data-key Pf1jyIpNtnvFwT/PbiQGEA), with the blank line after them. None of the three pages had an Ahrefs preconnect or dns-prefetch, and vercel.json has no Content-Security-Policy, so nothing else needed removing. A search of the whole repo (pages, api, scripts, tests, workflows, vercel.json, llms.txt, sitemap) found the script on these three pages only.
+
+Kept: the ahrefs-site-verification meta tag on index.html and id/index.html, which Ahrefs Webmaster Tools and Site Audit rely on.
+
+sync-dates: markup-only change, so no date moved. 88 tests pass.
+
+Not changed: GA4 (G-62J9EXMBRP), Google Ads tags, Clarity, the arrival beacon, wa-opener v2, book_click, titles, meta descriptions, dates, llms.txt, sitemap, vercel.json.
+
 v2.63 - 12 December 2026
 
 ID copy: kutek to gel polish, Lina's proofread.
