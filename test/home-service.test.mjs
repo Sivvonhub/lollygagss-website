@@ -146,3 +146,13 @@ for (const P of PAGES) {
     assert.ok(!/—/.test(text), 'no em dash in the copy');
   });
 }
+
+// The live rating strip and review grid start hidden. .rating-strip { display:flex } would override
+// the hidden attribute and leave an empty bar while /api/reviews loads or after it fails.
+for (const file of ['home-service-bali.html', 'id/home-service-bali.html']) {
+  test(`${file}: hidden rating strip and review grid are not displayed`, () => {
+    const css = [...readFileSync(ROOT + file, 'utf8').matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    assert.match(css, /\.rating-strip\[hidden\]\s*,\s*\.hs-reviews\[hidden\]\s*\{\s*display\s*:\s*none\s*;?\s*\}/,
+      'needs: .rating-strip[hidden], .hs-reviews[hidden] { display:none; }');
+  });
+}

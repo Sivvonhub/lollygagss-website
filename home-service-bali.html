@@ -461,6 +461,8 @@
     .hs-review-text { font-family:'Cormorant Garamond',serif; font-size:18px; line-height:1.6; color:var(--gray-dark); white-space:pre-line; overflow-wrap:anywhere; }
     .hs-review-link { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--rose-dark); }
     h3.faq-q { margin:0 0 10px; }
+    /* hidden must win over .rating-strip { display:flex } so nothing shows before or without live reviews */
+    .rating-strip[hidden], .hs-reviews[hidden] { display:none; }
     @media(max-width:768px) {
       .hs-figure-block { padding:0 24px; }
       .hs-examples, .hs-reviews { grid-template-columns:1fr; gap:12px; }
