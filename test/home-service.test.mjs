@@ -1,9 +1,9 @@
 // Home service pages (PR #85): every price and time shown must equal the same
-// service on services.html / id/services.html, the example totals must add up,
+// service on services.html / id/services.html, the receipts must add up,
 // and the FAQPage JSON-LD must equal the visible questions and answers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const read = (f) => readFileSync(ROOT + f, 'utf8');
@@ -38,26 +38,30 @@ const PAGES = [
   {
     lang: 'en', file: 'home-service-bali.html', services: 'services.html',
     alias: { 'BIAB Manicure': 'BIAB Manicure (Builder Overlay)' },
-    nailArt: /^Nail Art:/, nailArtRow: 'Nail art', from: 'from ', to: ' to ',
+    nailArt: /^Nail Art:/, nailArtRow: 'Nail art, added to any gel service', from: 'from ', to: ' to ',
+    notes: [', dry', ', on sets we applied'],
     travel: ['Home Service (within 5 km)', 'Home Service Extended (5–10 km)', 'Home Service Extended (10–15 km)'],
-    examples: [['Gel Manicure', 'Express Gel Pedicure'], ['Classic Lashes', 'Gel Manicure'],
-      ['Gel Manicure', 'Express Gel Pedicure', 'Gel Manicure', 'Express Gel Pedicure']],
+    travelLine: /^Travel fee/, plural: { 'Gel Manicures': 'Gel Manicure', 'Express Gel Pedicures': 'Express Gel Pedicure' },
+    removed: ['Example Visits', 'Prices at Home', 'Rp 445.000', 'Plus travel', 'When We Visit', 'Where We Go'],
     pricePhrase: (n) => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' is Rp ([\\d.]+)', 'g'),
     timePhrase: (n) => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' (?:takes? )?about (\\d+) hours?(?: (\\d+) minutes)?', 'g'),
-    firstVisit: /4 km away,? is Rp ([\d.]+) in total/, group: /7 km away[^.]*pay Rp ([\d.]+) in total/,
   },
   {
     lang: 'id', file: 'id/home-service-bali.html', services: 'id/services.html',
     alias: { 'Manikur BIAB': 'Manikur BIAB (Builder Overlay)' },
-    nailArt: /^Seni Kuku:/, nailArtRow: 'Nail art', from: 'mulai ', to: ' sampai ',
+    nailArt: /^Seni Kuku:/, nailArtRow: 'Nail art, ditambahkan ke layanan gel apa pun', from: 'mulai ', to: ' sampai ',
+    notes: [', kering', ', untuk set yang kami pasang'],
     travel: ['Layanan ke Rumah (dalam 5 km)', 'Layanan ke Rumah Jarak Jauh (5–10 km)', 'Layanan ke Rumah Jarak Jauh (10–15 km)'],
-    examples: [['Manikur Gel', 'Express Gel Pedicure'], ['Bulu Mata Classic', 'Manikur Gel'],
-      ['Manikur Gel', 'Express Gel Pedicure', 'Manikur Gel', 'Express Gel Pedicure']],
+    travelLine: /^Biaya transport/, plural: {},
+    removed: ['Contoh Kunjungan', 'Harga di Rumah', 'Rp 445.000', 'Ditambah biaya transport', 'Jam Kunjungan', 'Area Layanan'],
     pricePhrase: (n) => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' Rp ([\\d.]+)', 'g'),
     timePhrase: (n) => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' sekitar (\\d+) jam(?: (\\d+) menit)?', 'g'),
-    firstVisit: /jarak 4 km,? totalnya Rp ([\d.]+)/, group: /jarak 7 km[^.]*totalnya Rp ([\d.]+)/,
   },
 ];
+
+// Every element carrying data-idr must show that same amount as "Rp n.nnn".
+const idrSpans = (s) => [...s.matchAll(/data-idr="(\d+)">Rp ([\d.]+)</g)].map((m) => [+m[1], rpToInt(m[2])]);
+const between = (s, a, b) => { const i = s.indexOf(a); assert.ok(i >= 0, `marker ${a}`); return s.slice(i, s.indexOf(b, i)); };
 
 for (const P of PAGES) {
   const html = read(P.file);
@@ -67,15 +71,19 @@ for (const P of PAGES) {
     assert.ok(r, `${P.file}: "${n}" not found on ${P.services}`);
     return r;
   };
-  const text = decode(html.slice(html.indexOf('<main>'), html.indexOf('</main>')));
+  const main = html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
+  const text = decode(main);
+  const fee = P.travel.map((n) => rows[n].price);
 
-  test(`${P.file}: price list rows equal ${P.services}`, () => {
-    const list = html.slice(html.indexOf('<ul class="hs-prices">'), html.indexOf('</ul>', html.indexOf('<ul class="hs-prices">')));
-    const items = [...list.matchAll(/hs-prices-name">([^<]+)<\/span><span class="hs-prices-dur">([^<]+)<\/span><\/span><span class="hs-prices-amt">([^<]*)<span data-idr="(\d+)">Rp ([\d.]+)<\/span>/g)];
-    assert.equal(items.length, (list.match(/<li>/g) || []).length, 'every row parsed');
-    assert.ok(items.length >= 10);
-    for (const [, rawName, dur, pre, idr, shown] of items) {
+  test(`${P.file}: menu card rows equal ${P.services}`, () => {
+    const menu = between(main, '<div class="hs-menu">', '<p class="hs-under">');
+    const items = [...menu.matchAll(/<span class="hs-row-name">([^<]+)<\/span><span class="hs-row-time">([^<]+)<\/span><\/p><p class="hs-row-price">([^<]*)<span data-idr="(\d+)">Rp ([\d.]+)<\/span><\/p>/g)];
+    assert.equal(items.length, (menu.match(/class="hs-row"/g) || []).length, 'every row parsed');
+    assert.equal(items.length, 13, 'thirteen menu rows');
+    for (const [, rawName, rawTime, pre, idr, shown] of items) {
       const name = decode(rawName);
+      let dur = rawTime;
+      for (const n of P.notes) dur = dur.replace(n, '');
       assert.equal(+idr, rpToInt(shown), `${name}: data-idr matches the shown price`);
       if (name === P.nailArtRow) {
         const art = Object.entries(rows).filter(([k]) => P.nailArt.test(k)).map(([, v]) => v);
@@ -94,32 +102,55 @@ for (const P of PAGES) {
     }
   });
 
-  test(`${P.file}: example visits and totals add up`, () => {
-    const cards = [...html.matchAll(/<div class="hs-example">[\s\S]*?<p class="hs-price"><span data-idr="(\d+)">Rp ([\d.]+)<\/span><\/p>/g)];
+  test(`${P.file}: band cards show the travel fees and minimums`, () => {
+    const cards = [...main.matchAll(/<div class="hs-band hs-band-(\d)">([\s\S]*?)<\/div>/g)];
     assert.equal(cards.length, 3);
-    P.examples.forEach((parts, i) => {
-      const sum = parts.reduce((s, n) => s + row(n).price, 0);
-      assert.equal(+cards[i][1], sum, `example ${i + 1}`);
-      assert.equal(rpToInt(cards[i][2]), sum, `example ${i + 1} shown`);
+    cards.forEach(([, n, body], i) => {
+      assert.equal(+n, i + 1);
+      const f = /<p class="hs-band-fee"><span data-idr="(\d+)">Rp ([\d.]+)<\/span><\/p>/.exec(body);
+      assert.ok(f, `band ${n} fee`);
+      assert.equal(+f[1], fee[i], `band ${n} fee equals ${P.travel[i]}`);
+      assert.equal(rpToInt(f[2]), fee[i]);
+      const min = /<p class="hs-band-min">[^<]*<span data-idr="(\d+)">Rp ([\d.]+)<\/span>/.exec(body);
+      assert.ok(min, `band ${n} minimum`);
+      assert.equal(+min[1], i < 2 ? 400000 : 600000, `band ${n} minimum`);
+      assert.equal(rpToInt(min[2]), +min[1]);
     });
-    const fee = P.travel.map((n) => rows[n].price);
-    const first = +cards[0][1] + fee[0], group = +cards[2][1] + fee[1];
-    const m1 = [...text.matchAll(new RegExp(P.firstVisit.source, 'g'))];
-    assert.ok(m1.length >= 2, 'first visit total shown under the cards and in the FAQ');
-    m1.forEach((m) => assert.equal(rpToInt(m[1]), first, 'first visit total (4 km)'));
-    const m2 = P.group.exec(text);
-    assert.ok(m2, 'group example in the FAQ');
-    assert.equal(rpToInt(m2[1]), group, 'group total (7 km)');
   });
 
-  test(`${P.file}: travel fees and every priced or timed service in the text`, () => {
-    const fee = P.travel.map((n) => rows[n].price);
-    const cardFees = [...html.matchAll(/<div class="hs-band hs-band-\d">[\s\S]*?data-idr="(\d+)"/g)].map((m) => +m[1]);
-    assert.deepEqual(cardFees, fee, 'band card fees');
-    const bandList = [...html.slice(html.indexOf('id="pricing"')).matchAll(/<li>[^\n]*?data-idr="(\d+)"[^\n]*?data-idr="(\d+)"/g)].slice(0, 3);
-    assert.deepEqual(bandList.map((m) => +m[2]), fee, 'pricing bands travel fees');
+  test(`${P.file}: receipts add up and each line equals ${P.services}`, () => {
+    const receipts = [...main.matchAll(/<div class="hs-receipt">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+    assert.equal(receipts.length, 2);
+    const feeIdx = [0, 1]; // 4 km is within 5 km; 7 km is 5 to 10 km
+    receipts.forEach((r, i) => {
+      const lines = [...r.matchAll(/<span class="hs-receipt-name">([^<]+)<\/span><span class="hs-receipt-amt"><span data-idr="(\d+)">Rp ([\d.]+)<\/span><\/span>/g)]
+        .map((m) => ({ name: decode(m[1]), idr: +m[2], shown: rpToInt(m[3]) }));
+      assert.equal(lines.length, 3, `receipt ${i + 1}: three lines`);
+      for (const l of lines) {
+        assert.equal(l.idr, l.shown, `${l.name}: data-idr matches`);
+        if (P.travelLine.test(l.name)) { assert.equal(l.idr, fee[feeIdx[i]], `receipt ${i + 1} travel fee`); continue; }
+        const m = /^(\d+) (.+)$/.exec(l.name);
+        const qty = m ? +m[1] : 1;
+        const svc = m ? (P.plural[m[2]] || m[2]) : l.name;
+        assert.equal(l.idr, qty * row(svc).price, `${l.name}: ${qty} x ${svc}`);
+      }
+      const t = /<p class="hs-receipt-total">[\s\S]*?<span data-idr="(\d+)">Rp ([\d.]+)<\/span>/.exec(r);
+      assert.ok(t, `receipt ${i + 1} total`);
+      const sum = lines.reduce((s, l) => s + l.idr, 0);
+      assert.equal(+t[1], sum, `receipt ${i + 1}: lines add up to the total`);
+      assert.equal(rpToInt(t[2]), sum);
+    });
+  });
+
+  test(`${P.file}: every data-idr shows its own amount, and prices in running text match`, () => {
+    const spans = idrSpans(main);
+    assert.equal(spans.length, 28, 'hero 1, menu 13, band cards 6, receipts 8');
+    for (const [idr, shown] of spans) assert.equal(idr, shown);
+    // Running text only: the menu, band and receipt markup is checked above.
+    const prose = decode(main.replace(/<div class="hs-menu">[\s\S]*?<p class="hs-under">/, '<p class="hs-under">')
+      .replace(/<div class="hs-bands">[\s\S]*?<p class="hs-under">/, '<p class="hs-under">'));
     // Longest names first, then masked, so "Gel Pedicure" never matches inside "Express Gel Pedicure".
-    let checked = 0, work = text;
+    let checked = 0, work = prose;
     for (const name of Object.keys(rows).sort((a, b) => b.length - a.length)) {
       for (const m of work.matchAll(P.pricePhrase(name))) { assert.equal(rpToInt(m[1]), rows[name].price, `${name} price in text`); checked++; }
       for (const m of work.matchAll(P.timePhrase(name))) {
@@ -127,23 +158,38 @@ for (const P of PAGES) {
       }
       work = work.split(name).join('#'.repeat(name.length));
     }
-    assert.ok(checked >= 8, `prices and times in the text were found (${checked})`);
+    assert.ok(checked >= 6, `prices and times in the text were found (${checked})`);
   });
 
-  test(`${P.file}: FAQPage JSON-LD equals the visible FAQ`, () => {
+  test(`${P.file}: FAQPage JSON-LD equals the visible FAQ (details markup, 18 items)`, () => {
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const faq = blocks.find((b) => b['@type'] === 'FAQPage');
     assert.ok(faq, 'FAQPage block');
-    const visible = [...html.matchAll(/<h3 class="faq-q">([\s\S]*?)<\/h3>\s*<div class="faq-a">([\s\S]*?)<\/div>/g)]
-      .map((m) => [decode(m[1]), decode(m[2])]);
-    assert.equal(visible.length, (html.match(/class="faq-item"/g) || []).length, 'every FAQ item parsed');
+    const visible = [...html.matchAll(/<details class="faq-item"( open)?>\s*<summary><h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)]
+      .map((m) => [decode(m[2]), decode(m[3])]);
+    assert.equal(visible.length, 18, 'eighteen questions');
+    assert.equal((html.match(/class="faq-item"/g) || []).length, 18, 'every FAQ item parsed');
+    assert.equal((html.match(/<details class="faq-item" open>/g) || []).length, 1, 'only the first question is open');
+    assert.ok(/<details class="faq-item" open>/.test(html.slice(0, html.indexOf('<details class="faq-item">'))), 'the open one is first');
+    assert.equal(faq.mainEntity.length, 18);
     assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), visible);
+  });
+
+  test(`${P.file}: removed sections stay removed`, () => {
+    for (const s of P.removed) assert.ok(!text.includes(s), `"${s}" is not on the page`);
+    assert.ok(!/Rp 420\.000|Rp 840\.000/.test(text), 'old example totals gone');
   });
 
   test(`${P.file}: no typed rating or review`, () => {
     assert.ok(!/5\.0 (on|di) Google/.test(html), 'no typed 5.0');
     assert.ok(!/"(Review|AggregateRating)"/.test(html), 'no Review or AggregateRating JSON-LD');
     assert.ok(!/—/.test(text), 'no em dash in the copy');
+  });
+
+  test(`${P.file}: every home service image it uses exists`, () => {
+    for (const m of html.matchAll(/\/images\/[^\s"',)]+\.(?:jpg|webp|avif)/g)) {
+      assert.ok(existsSync(ROOT + m[0].slice(1)), `${m[0]} exists`);
+    }
   });
 }
 
