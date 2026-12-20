@@ -37,6 +37,10 @@ export default async function handler(req, res) {
       author_name:       r.authorAttribution?.displayName  || 'Guest',
       profile_photo_url: (r.authorAttribution?.photoUri || '').replace(/=s\d+-/, '=s90-'),
       relative_time:     r.relativePublishTimeDescription   || '',
+      original_text:     r.originalText?.text || r.text?.text || '',
+      publish_time:      r.publishTime                      || '',
+      author_url:        r.authorAttribution?.uri           || '',
+      maps_url:          r.googleMapsUri                    || '',
     }));
 
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=3600');
