@@ -28,11 +28,14 @@ export function readSitemap(path = 'sitemap.xml') {
   return { xml, entries };
 }
 
-// Visible text only: drop scripts, styles, comments and tags, collapse spaces.
+// Visible text only: drop scripts, styles, comments, inline <svg> drawings
+// (their <text> is part of a picture, such as the old drawn logo, not reading
+// text) and tags, collapse spaces.
 // Used to tell a real content change from a tracking or markup-only change.
 export function visibleText(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<svg[\s>][\s\S]*?<\/svg>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')

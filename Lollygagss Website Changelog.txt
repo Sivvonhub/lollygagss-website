@@ -1,3 +1,21 @@
+v2.67 - 21 December 2026
+
+Booking links point straight to Fresha's current booking page (English or Indonesian by page), no redirects. <main> landmark on 10 pages. X cards on 12 landing pages. Real logo image in the header and footer on every page. No visible text or dates changed.
+
+Booking links: the old fresha.com/book-now links redirected twice before the booking page loaded. 195 links in 26 files now use https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking on lang="en" pages (root pages, journal, links.html, 404.html) and https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking on lang="id" pages. 88 general links (?menu=true&share=true&dppub=true, including the two without share=true in links.html and vercel.json) and 107 service links (?menu=true&share=true&<param>&pId=2869775&dppub=true). The 22 service IDs are unchanged; 19 use offerItems=sv%3A<ID> and 3 use offerItemId=s%3A<ID> (25981382 Hard Gel Extensions, 26423237 Classic Pedicure, 26423238 Gel Pedicure). /book in vercel.json and the llms.txt Book online link go to the English general link; /book stays "permanent": false. The en-GB profile URL in the JSON-LD sameAs is unchanged, and older entries in this changelog keep their old links as history.
+
+<main id="main">: index, services, journal, their Indonesian versions and the four journal articles, around the content between the navigation and the footer. No class or style changed; screenshots at 390px and 1280px are pixel-identical. Every sitemap page now has exactly one <main>.
+
+X cards: twitter:card summary_large_image with twitter:title, twitter:description and twitter:image copied exactly from og:title, og:description and og:image, on the five landing pages, the home service page and their Indonesian versions.
+
+Logo: images/brand/lollygagss-studio-logo-64, -128 and -192 (.webp and .png, transparent, trimmed with about 4% clear space, no EXIF) replace the drawn svg logo in .nav-logo on 22 pages, .footer-brand on 18 pages and the logo on links.html. Header: <picture> with 1x/2x/3x srcset, 56px tall from 769px, 46px at 768px and narrower, alt="" (the link keeps its aria-label, href and onclick); the nav stays 72px tall. The logo is wider than the old circle, so the centred nav links sit about 11px further right at 1280px. Footer: the logo 40px wide inside a solid white 50px circle (.footer-logo-badge); footer layout unchanged. links.html: 88px tall, 1x/2x. Unchanged: the hs-pedi-logo mark on the home service pages, 404.html, the favicon and app icons.
+
+scripts/site-pages.mjs: visibleText now ignores text inside <svg> elements, so swapping the drawn logo (whose <text> held L, S, Lollygagss and STUDIO) is a markup-only change and sync-dates leaves the dates alone.
+
+Tests: test/booking-links.test.mjs (no fresha.com/book-now or unprefixed /a/ link outside this changelog; every booking link starts with the en-GB base on English pages and the id base on Indonesian pages; every query is the general link or a service link with one of the 22 params; no cartId; both services pages link all 22; /book). test/page-structure.test.mjs (every sitemap page has exactly one <main> and a twitter:card whose title, description and image equal Open Graph; no old svg logo in .nav-logo, .footer-brand or the links.html logo; every logo image referenced exists). test/site-pages.test.mjs (visibleText ignores <svg> text and still sees real text changes). 164 tests pass. scripts/check-b5-guards.mjs unchanged: its Fresha count is 238 on main and on this branch, and titles, descriptions, canonicals, JSON-LD, GA4, Google Ads, book_click and wa.me counts match main.
+
+Not changed: visible text, prices, titles, descriptions, canonical, hreflang, structured data, wa-opener v2, GA4, Google Ads, the arrival beacon, the book_click listener, sitemap dates, the nail art hero Book button (still the Detailed tier).
+
 v2.66 - 20 December 2026
 
 Home service landing pages (EN and ID) and the new home service rules site-wide.
