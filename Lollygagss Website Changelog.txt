@@ -1,3 +1,19 @@
+v2.65 - 20 December 2026
+
+Services FAQ (EN and ID) with FAQPage structured data, and a "|" title separator on the two services pages.
+
+services.html and id/services.html: a six-question FAQ section between the Home Service section and the Book banner, using the nail salon pages' markup (div.faq-section.reveal > div.faq-inner, label "FAQ", heading "Questions" / "Pertanyaan", one div.faq-item with div.faq-q and div.faq-a per question). The .faq-* rules and the 768px mobile padding rule were copied unchanged from nail-salon-kerobokan.html into each page's style block. Questions cover the cheapest manicure and pedicure, nail art pricing, removal, appointment times, lash infills and payment. Every price and time was checked against the page's own table rows; nothing in the tables changed.
+
+FAQPage ld+json: a third block on each page, the same shape as the nail salon pages, after the two existing blocks (left as they were). Each name and answer text equals the visible question and answer; the "&" in the removal answer is &amp; in the HTML and a plain & in the JSON-LD.
+
+Titles: in <title>, og:title and twitter:title only, the long dash before "Lollygagss" is now "|". The bare "&" the titles already used is kept.
+
+Test: test/discoverability.test.mjs gains one test per page: one FAQPage block with six questions, each name and answer text equal to the visible .faq-q and .faq-a text (entities decoded). Fails on main as expected. 90 tests pass.
+
+sync-dates: lastmod 2026-12-20 for /services and /id/services only. Guard script: on both services pages titleHash, jsonLdBlocks (2 to 3) and restSha256 changed, as expected; every other count and every other page identical to main. No horizontal overflow at 360px, 768px or desktop width.
+
+Not changed: prices, durations, tables, Fresha links, WhatsApp links, wa-opener v2, the arrival beacon, GA4 and Google Ads tags, book_click, meta descriptions, canonical and hreflang tags, the two existing ld+json blocks, navigation, footers, every other page, llms.txt, robots.txt, vercel.json.
+
 v2.64 - 19 December 2026
 
 Removed Ahrefs Web Analytics script: duplicate of GA4 and the beacon, on 3 of 20 pages only.

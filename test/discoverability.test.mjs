@@ -89,3 +89,25 @@ test('every ld+json block parses and only Article nodes use inLanguage', () => {
   }
   assert.ok(blocks > 0, 'no ld+json blocks found');
 });
+
+// v2.65: the services FAQ. Each page carries one FAQPage block with six
+// questions, and every name and answer matches the visible .faq-q and .faq-a
+// text word for word (entities decoded, white space collapsed).
+for (const file of ['services.html', 'id/services.html']) {
+  test(`${file}: FAQPage has six questions that match the visible FAQ`, () => {
+    const html = readFileSync(file, 'utf8');
+    const decode = (s) => s.replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ').trim();
+    const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+    const faqs = [...html.matchAll(re)].map(([, b]) => JSON.parse(b))
+      .filter((d) => d['@type'] === 'FAQPage');
+    assert.equal(faqs.length, 1, `${file}: expected one FAQPage block`);
+    const ld = faqs[0].mainEntity.map((q) => [q.name, q.acceptedAnswer.text]);
+    assert.equal(ld.length, 6, `${file}: expected six questions`);
+    const qs = [...html.matchAll(/<div class="faq-q">([\s\S]*?)<\/div>/g)].map((m) => decode(m[1]));
+    const as = [...html.matchAll(/<div class="faq-a">([\s\S]*?)<\/div>/g)].map((m) => decode(m[1]));
+    assert.deepEqual(qs.map((q, i) => [q, as[i]]), ld, `${file}: visible FAQ and FAQPage differ`);
+  });
+}
