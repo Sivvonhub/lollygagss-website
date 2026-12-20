@@ -44,9 +44,11 @@ const SERVICE_PARAMS = new Set([
 const GENERAL_QUERY = 'menu=true&share=true&dppub=true';
 const serviceQuery = (param) => `menu=true&share=true&${param}&pId=2869775&dppub=true`;
 
-// The Changelog keeps old links as history; it is not served.
+// The Changelog keeps old links as history, and test/ holds the patterns
+// these tests check against (this file included); neither is served.
+// scripts/ stays in.
 const files = execFileSync('git', ['ls-files', '*.html', '*.js', '*.mjs', '*.json', '*.txt'], { encoding: 'utf8' })
-  .split('\n').filter((f) => f && f !== 'Lollygagss Website Changelog.txt');
+  .split('\n').filter((f) => f && f !== 'Lollygagss Website Changelog.txt' && !f.startsWith('test/'));
 
 const URL_RE = /https?:\/\/(?:www\.)?fresha\.com[^"'\s<>)]*/g;
 const langOf = (file, text) => (file.endsWith('.html') ? /<html lang="([a-z]+)"/.exec(text)?.[1] : 'en');
