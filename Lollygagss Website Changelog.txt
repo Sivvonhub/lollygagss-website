@@ -1,3 +1,15 @@
+v2.69 - 21 December 2026
+
+Home service pages (EN and ID): the Feet and Removals card now shows the dry pedicure picture already on the site in place of the drawn logo on blush.
+
+Picture: the existing images/services/pedicure-express-dry-kerobokan set (400, 600, 800 and 1200w in avif, webp and jpg; 1200 x 900, 4:3), the Canva placeholder used on the Express card of the pedicure pages. No image file added, resized or re-encoded. Built like the Hands card: avif and webp <source> elements and a jpg <img class="hs-menu-img"> with width="1200" height="900", loading="lazy" decoding="async" and the same sizes value as the Hands and Lashes cards. Alt text copied word for word from the pedicure pages: "A rolled white towel, a nail file, a buffer, nail vitamin oil and a frangipani flower on a wooden table" / "Handuk putih yang digulung, kikir kuku, buffer, minyak vitamin kuku dan bunga kamboja di atas meja kayu".
+
+Removed: the hs-menu-ph panel, its hs-pedi-logo svg (with the hsLogoClip clip path) and the two .hs-menu-ph CSS rules, which nothing else used. The "Pedicure photo slot" comment and the PLACEHOLDER IMAGES comment now say the card shows the Canva placeholder until a real photo of a dry pedicure at a client's home or in the studio is supplied.
+
+Checks: the visible text of both pages is identical to main (with comments and svg removed), so sync-dates left both sitemap dates at 2026-12-20. scripts/check-b5-guards.mjs: against main, only the page hash of these two pages differs. 180 tests pass.
+
+Not changed: visible text, prices, links, headings, other cards, structured data, meta tags, hreflang, sitemap, llms.txt, tags, wa-opener, the beacon, titles, vercel.json and every other page.
+
 v2.68 - 21 December 2026
 
 Pedicure pages (EN and ID) rebuilt in the home service page layout, from the owner's mock-up of 21 Dec 2026.
