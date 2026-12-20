@@ -7,7 +7,7 @@
     { "source": "/lash-threads", "destination": "/lash-extensions-kerobokan?utm_source=threads&utm_medium=social&utm_campaign=lash-extensions-kerobokan", "permanent": false },
     { "source": "/lash-gbp", "destination": "/lash-extensions-kerobokan?utm_source=google&utm_medium=gbp_post&utm_campaign=lash-extensions-kerobokan", "permanent": false },
     { "source": "/tiktok", "destination": "/links?utm_source=tiktok&utm_medium=social", "permanent": false },
-    { "source": "/book", "destination": "https://www.fresha.com/book-now/lollygagss-studio-jjwlf7jl/services?lid=2968855", "permanent": false },
+    { "source": "/book", "destination": "https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true", "permanent": false },
     { "source": "/review", "destination": "https://search.google.com/local/writereview?placeid=ChIJHTK4hLlH0i0RMqbSXuaV1XY", "permanent": false },
     { "source": "/journal/biab-nails-kerobokan", "destination": "/biab-manicure-kerobokan", "permanent": true },
     { "source": "/journal/lash-extensions-kerobokan", "destination": "/lash-extensions-kerobokan", "permanent": true }
