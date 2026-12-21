@@ -1,3 +1,19 @@
+v2.70 - 21 December 2026
+
+Service links across the site (Phases 2 and 3 of the 17 Dec 2026 audit brief; Phase 1, the services FAQ, shipped in v2.65). Site-wide release marker.
+
+Footer: a new "Our Services" column ("Layanan Kami" on Indonesian pages) between Navigate and Contact on the 18 grid-footer pages (index, services, journal, the five landing pages and the home service page, each in both languages), linking BIAB Manicure, Nail Art, Pedicures, Lash Extensions and Nail Salon Kerobokan in the page's language. .footer-grid goes from three columns (2fr 1fr 1fr, gap 64px) to four (2fr 1fr 1fr 1fr, gap 48px), with two columns from 769px to 1024px; at 768px and narrower it stays one column as before. The four journal articles' row footer gains the same five English links after Services.
+
+Home pages (EN and ID): one line of five service links under the two Studio Services / Layanan Studio cards ("More on each service:" / "Selengkapnya tentang tiap layanan:"), and three existing phrases in the About text now link to the BIAB, nail art and lash pages (no words changed; styled like the existing pedicure link).
+
+Nail salon pages: the "Nail art can be added to any service..." link now goes to /nail-art-kerobokan (ID: /id/nail-art-kerobokan) instead of the services page anchor. Link text unchanged.
+
+Why: the landing pages were linked from only 3 to 8 pages each and never from the navigation or footer (SEO audit 17 Dec 2026). After this every landing page is linked from every page.
+
+Checks: npm test 202 pass, with a new test that every page with a footer links all five service pages in its language. sync-dates moved every sitemap lastmod to 2026-12-21 (the footer text changed on all 20 sitemap pages), and the four journal articles' dateModified and Updated line with it.
+
+Not changed: prices, durations, Fresha links, WhatsApp links and wa-opener v2, tags and beacons, titles, meta descriptions, canonicals, hreflang, structured data, llms.txt (no price, hours, address or page change), vercel.json, robots.txt, 404.html and links.html.
+
 v2.69 - 21 December 2026
 
 Home service pages (EN and ID): the Feet and Removals card now shows the dry pedicure picture already on the site in place of the drawn logo on blush.
