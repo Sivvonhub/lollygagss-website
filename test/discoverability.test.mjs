@@ -111,3 +111,23 @@ for (const file of ['services.html', 'id/services.html']) {
     assert.deepEqual(qs.map((q, i) => [q, as[i]]), ld, `${file}: visible FAQ and FAQPage differ`);
   });
 }
+
+// v2.70: every page with a footer links to the five service landing pages in
+// its own language (journal articles: the English five).
+const SERVICE_LINKS = {
+  en: ['/biab-manicure-kerobokan', '/nail-art-kerobokan', '/pedicure-kerobokan',
+    '/lash-extensions-kerobokan', '/nail-salon-kerobokan'],
+  id: ['/id/biab-manicure-kerobokan', '/id/nail-art-kerobokan', '/id/pedicure-kerobokan',
+    '/id/lash-extensions-kerobokan', '/id/salon-kuku-kerobokan'],
+};
+for (const file of htmlFiles) {
+  const html = readFileSync(file, 'utf8');
+  const footer = /<footer[\s\S]*?<\/footer>/.exec(html)?.[0];
+  if (!footer) continue;
+  test(`${file}: footer links to all five service pages`, () => {
+    const lang = file.startsWith('id/') ? 'id' : 'en';
+    for (const href of SERVICE_LINKS[lang]) {
+      assert.ok(footer.includes(`href="${href}"`), `footer missing ${href}`);
+    }
+  });
+}
