@@ -5,6 +5,8 @@
 //   GET /api/ref-report?days=N&tests=1  the same with bcn=test records
 //   GET /api/ref-report?ref=K7Q2        every record for one reference
 //                                        (input is upper-cased)
+// Each record shows campaignId, adGroupId and keyword when the ad's address
+// carried lgc, lgg and lgk, and null for any that is absent.
 // Auth: Authorization: Bearer <HIT_REPORT_SECRET>, the same secret and the
 // same 404-on-bad-auth rule as /api/hit-report. Never accepted in the address.
 

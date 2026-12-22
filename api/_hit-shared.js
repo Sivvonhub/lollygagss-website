@@ -17,10 +17,12 @@ export const TTL_SECONDS = 90 * 24 * 60 * 60; // 90 days
 //   <name>.html        -> /<name>
 //   <dir>/<name>.html  -> /<dir>/<name>
 // Regenerate this list the same way if pages are added, removed, or renamed.
+// test/page-list.test.mjs fails when this list and the repo's pages differ.
 const HTML_PAGE_PATHS = [
   '/',
   '/id',
   '/id/biab-manicure-kerobokan',
+  '/id/home-service-bali',
   '/id/journal',
   '/id/lash-extensions-kerobokan',
   '/id/nail-art-kerobokan',
@@ -32,6 +34,7 @@ const HTML_PAGE_PATHS = [
   '/journal/lash-classic-volume-style-bali',
   '/journal/lash-extensions-bali-humidity',
   '/biab-manicure-kerobokan',
+  '/home-service-bali',
   '/lash-extensions-kerobokan',
   '/nail-art-kerobokan',
   '/nail-salon-kerobokan',

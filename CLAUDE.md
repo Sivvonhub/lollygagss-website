@@ -10,6 +10,10 @@ It compares each sitemap page's visible text with origin/main. For pages whose v
 
 `npm test` checks that every journal article has a `dateModified` that matches its sitemap lastmod and its visible Updated line.
 
+## Page list
+
+A new, renamed or removed page must be added to or taken off `HTML_PAGE_PATHS` in `api/_hit-shared.js` in the same PR. The arrival beacon and the WhatsApp code saver share that list, and a page missing from it is counted as `/other`. `npm test` checks it (`test/page-list.test.mjs`).
+
 ## IndexNow
 
 `.github/workflows/indexnow.yml` submits the pages changed in each successful Vercel production deploy to IndexNow (Bing and others). The key file at the site root, `090a67cacf5d9c8c6e38483071e11078.txt`, must stay in place and keep its contents. To resubmit every sitemap page, run the workflow by hand from the Actions tab.

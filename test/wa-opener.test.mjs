@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { refFor, ALPHABET, REF_RE } from '../api/_ref-shared.js';
+import { refFor, validateSave, ALPHABET, REF_RE } from '../api/_ref-shared.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 
@@ -95,6 +95,8 @@ async function runPage(browser, { script = V2, search = '', path = '/nail-salon-
 
 async function settle() { await new Promise((r) => setImmediate(r)); await new Promise((r) => setImmediate(r)); }
 const state = (b) => JSON.parse(b.storage.data.get('lg_wa_ref'));
+
+const AD_QUERY = '&lgc=111&lgg=222&lgk=test+keyword';
 
 describe('wa-opener v2: the block itself', () => {
   test('identical block in all 23 pages that carry it, none still on v1', () => {
@@ -234,6 +236,138 @@ describe('wa-opener v2: ad arrivals', () => {
   });
 });
 
+// Values that are already tidy (lower case, single spaces, no space at either
+// end), so the page sends them unchanged and both sides must agree on each.
+const AD_SAMPLES = [
+  { key: 'c', value: '1', ok: true },
+  { key: 'c', value: '21987654321', ok: true },
+  { key: 'c', value: '9'.repeat(20), ok: true },
+  { key: 'c', value: '9'.repeat(21), ok: false },
+  { key: 'c', value: '12a', ok: false },
+  { key: 'c', value: '-5', ok: false },
+  { key: 'g', value: '0123456789', ok: true },
+  { key: 'g', value: '1.5', ok: false },
+  { key: 'g', value: '{adgroupid}', ok: false },
+  { key: 'k', value: 'nail salon kerobokan', ok: true },
+  { key: 'k', value: "men's mani & pedi", ok: true },
+  { key: 'k', value: '+biab +nails st. 24_7 walk-in', ok: true },
+  { key: 'k', value: 'k'.repeat(80), ok: true },
+  { key: 'k', value: 'k'.repeat(81), ok: false },
+  { key: 'k', value: '[nail salon]', ok: false },
+  { key: 'k', value: '"nail salon"', ok: false },
+  { key: 'k', value: 'nails, lashes', ok: false },
+  { key: 'k', value: 'caf\u00e9 nails', ok: false },
+  { key: 'k', value: '<script>', ok: false },
+  { key: 'k', value: '', ok: false },
+];
+const PARAM = { c: 'lgc', g: 'lgg', k: 'lgk' };
+
+describe('wa-opener v2: campaign, ad group and keyword (lgc, lgg, lgk)', () => {
+  const adArrival = async (query, opts = {}, b = makeBrowser()) => {
+    const texts = await runPage(b, { search: '?gclid=TEST-REF-CHECK' + query, ...opts });
+    assert.equal(b.calls.length, 1, query);
+    return { b, texts, body: b.calls[0].body, raw: b.calls[0].opts.body };
+  };
+
+  test('all three are posted and kept in the stored record', async () => {
+    const { b, body } = await adArrival(AD_QUERY);
+    assert.deepEqual(body.ad, { c: '111', g: '222', k: 'test keyword' });
+    assert.deepEqual(state(b).cur.ad, body.ad);
+    assert.equal(validateSave(body).ok, true);
+  });
+
+  test('keyword is lower-cased and its spaces tidied', async () => {
+    assert.deepEqual((await adArrival('&lgk=Nail+Salon%20Kerobokan')).body.ad, { k: 'nail salon kerobokan' });
+    assert.deepEqual((await adArrival('&lgk=+%09Nail++%C2%A0Salon%0A')).body.ad, { k: 'nail salon' });
+  });
+
+  test('a bad campaign ID is left out, the other two are kept', async () => {
+    assert.deepEqual((await adArrival('&lgc=12a&lgg=222&lgk=biab')).body.ad, { g: '222', k: 'biab' });
+  });
+
+  test('no parameters, or none that pass: no ad key and the body exactly as before', async () => {
+    for (const query of ['', '&lgc=&lgg=&lgk=', '&lgc={campaignid}&lgg=x&lgk=%3Cb%3E', '&lgk=%E0%A4%A']) {
+      const { b, body, raw } = await adArrival(query);
+      assert.ok(!('ad' in body), query);
+      assert.ok(!('ad' in state(b).cur), query);
+      const { r, k, c, ids, p, l, t, a, n } = body;
+      assert.equal(raw, JSON.stringify({ r, k, c, ids, p, l, t, a, n }), query);
+      assert.equal(r, refFor('gclid', 'TEST-REF-CHECK'));
+    }
+  });
+
+  test('the opening line is the same with and without the parameters, good or bad', async () => {
+    for (const [lang, lines] of [['en', EN_LINES], ['id', ID_LINES]]) {
+      const plain = (await adArrival('', { lang, lines })).texts;
+      for (const query of [AD_QUERY, '&lgc=12a&lgg=%3Cx&lgk=' + 'k'.repeat(500)]) {
+        assert.deepEqual((await adArrival(query, { lang, lines })).texts, plain, query);
+      }
+    }
+  });
+
+  test('a non-ad visitor with the parameters: same line, nothing sent', async () => {
+    const b = makeBrowser();
+    assert.deepEqual(await runPage(b, { search: '?utm_source=ig' + AD_QUERY }), await runPage(makeBrowser(), { search: '?utm_source=ig' }));
+    assert.equal(b.calls.length, 0);
+  });
+
+  test('a record that failed to save is retried on the next page with the same ad', async () => {
+    const b = makeBrowser({ fetchPlan: [503] });
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK' + AD_QUERY });
+    await runPage(b, { path: '/services' });
+    assert.equal(b.calls.length, 2);
+    assert.equal(b.calls[1].body.n, 2);
+    assert.deepEqual(b.calls[1].body.ad, { c: '111', g: '222', k: 'test keyword' });
+  });
+
+  test('an unsaved earlier click keeps its own ad when a second ad click arrives', async () => {
+    const b = makeBrowser({ fetchPlan: [503] });
+    await runPage(b, { search: '?gclid=FIRSTCLICK' + AD_QUERY });
+    await runPage(b, { search: '?gclid=SECONDCLICK&lgc=999' });
+    const last = (c) => b.calls.map((x) => x.body).filter((x) => x.c === c).at(-1);
+    assert.deepEqual(last('FIRSTCLICK').ad, { c: '111', g: '222', k: 'test keyword' });
+    assert.deepEqual(last('SECONDCLICK').ad, { c: '999' });
+  });
+
+  test('the same click ID again keeps the stored record and does not resend', async () => {
+    const { b } = await adArrival(AD_QUERY);
+    await runPage(b, { search: '?gclid=TEST-REF-CHECK&lgc=999' });
+    assert.equal(b.calls.length, 1);
+    assert.deepEqual(state(b).cur.ad, { c: '111', g: '222', k: 'test keyword' });
+  });
+
+  test('page and server accept and refuse the same 20 sample values', async () => {
+    assert.equal(AD_SAMPLES.length, 20);
+    const { body: base } = await adArrival('');
+    for (const { key, value, ok } of AD_SAMPLES) {
+      const { body } = await adArrival(`&${PARAM[key]}=${encodeURIComponent(value)}`);
+      assert.deepEqual(body.ad, ok ? { [key]: value } : undefined, `page: ${key} ${value}`);
+      assert.equal(validateSave({ ...base, ad: { [key]: value } }).ok, ok, `server: ${key} ${value}`);
+    }
+  });
+
+  test('whatever the page sends from untidy input is accepted by the server', async () => {
+    const untidy = [
+      ['Nail  Salon', 'nail salon'], ['  BIAB Nails ', 'biab nails'], ['Lash\tExtensions\nBali', 'lash extensions bali'],
+      ['Nail\u00a0\u2003Salon', 'nail salon'], ['MEN\'S  Pedicure & Gel', "men's pedicure & gel"],
+      [' ' + 'K'.repeat(80) + ' ', 'k'.repeat(80)], ['A  '.repeat(40), 'a '.repeat(40).trim()],
+      ['   ', undefined], ['K'.repeat(81), undefined], ['Caf\u00c9', undefined],
+    ];
+    for (const [value, want] of untidy) {
+      const { body } = await adArrival(`&lgc=111&lgk=${encodeURIComponent(value)}`);
+      assert.equal(body.ad.k, want, JSON.stringify(value));
+      const v = validateSave(body);
+      assert.equal(v.ok, true, JSON.stringify(value));
+      assert.deepEqual(v.rec.ad, body.ad);
+    }
+  });
+
+  test('no newer syntax in the inline script (old browsers)', () => {
+    const code = V2.replace(/^\s*\/\/.*$/gm, '');
+    for (const re of [/=>/, /\b(let|const)\s/, /`/, /\?\./, /\?\?/, /\/[a-z]*[uvsy][a-z]*\.(test|exec)\(/]) assert.ok(!re.test(code), String(re));
+  });
+});
+
 describe('wa-opener v2: failures and retries (B4)', () => {
   test('failed save: links unchanged by it, retried after 4 s on the same page', async () => {
     const b = makeBrowser({ fetchPlan: ['network'] });
@@ -303,6 +437,9 @@ describe('wa-opener v2: failures and retries (B4)', () => {
       assert.match(texts[0], /^Hi Lollygagss Studio, I saw your ad and /);
       assert.equal(b.calls.length, 0);
       assert.equal(b.storage.data.get('lg_wa_src'), 'ad');
+      const withAd = makeBrowser();
+      assert.deepEqual(await runPage(withAd, { search: '?gclid=TEST-REF-CHECK' + AD_QUERY, ctxOver }), texts);
+      assert.equal(withAd.calls.length, 0);
     }
   });
 
