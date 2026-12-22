@@ -1,3 +1,21 @@
+v2.71 - 22 December 2026
+
+Home page service block, first-screen home service link, jump buttons and in-text links on the pedicure and home service pages, and home service stops at 10 km.
+
+Home service now stops at 10 km (owner decision, 22 Dec 2026). The 10 to 15 km tier (Rp 300.000 travel fee, Rp 600.000 minimum per technician, booked the day before, start by 14:00) is removed from every page, the structured data and llms.txt. Fees and minimums within 10 km are unchanged. On the home service and pedicure pages the third distance card now reads 'Further than 10 km: come to the studio'.
+
+Home pages (EN and ID): the two service cards and the loose "More on each service:" / "Selengkapnya tentang tiap layanan:" line are replaced by a Nails card, a Lashes card and a blush Home Service band. Each card has three link rows and a price list link; the band has three rows into the home service page and lines up with the cards above. In the first screen the words "Home service available." / "Layanan ke rumah tersedia." are now a link. In Visit Us, "Home service" / "Layanan ke rumah" is a link and one link to the nail salon page sits under the button. New CSS uses the sv- prefix; the old service-card and sc- rules are removed from the two home pages.
+
+Home service and pedicure pages (EN and ID): a row of six jump buttons under the hero buttons ("On this page" / "Di halaman ini"), one line that scrolls sideways on a phone, with an id on each section and a scroll margin that clears the fixed header (#pricing included). Four service names in the home service menu link to their pages. "a manicure" / "manicure" on the pedicure pages links to the nail salon page. The visit times row on the home service pages has three items.
+
+Accessibility: small text on the rose card is near black, and the card numbers and jump button hover pass 4.5:1. New buttons and rows are at least 44px tall on a phone.
+
+Changelog: the v2.70 sentence about which pages link to the landing pages is corrected.
+
+Checks: npm test 213 pass, with new tests for the home page links, the jump buttons, the menu links, the manicure link and no distance past 10 km on any sitemap page or llms.txt. sync-dates moved 19 sitemap lastmod dates to 2026-12-22, and dateModified on three journal articles (their Updated line already said December 2026). scripts/check-b5-guards.mjs: apart from page hashes, only one fewer WhatsApp link on each services page (the removed row).
+
+Not changed: every other price and duration, Fresha links, WhatsApp links and wa-opener v2, tags and beacons, titles, meta descriptions, canonicals, hreflang, header, footer, vercel.json, robots.txt.
+
 v2.70 - 21 December 2026
 
 Service links across the site (Phases 2 and 3 of the 17 Dec 2026 audit brief; Phase 1, the services FAQ, shipped in v2.65). Site-wide release marker.
@@ -8,7 +26,7 @@ Home pages (EN and ID): one line of five service links under the two Studio Serv
 
 Nail salon pages: the "Nail art can be added to any service..." link now goes to /nail-art-kerobokan (ID: /id/nail-art-kerobokan) instead of the services page anchor. Link text unchanged.
 
-Why: the landing pages were linked from only 3 to 8 pages each and never from the navigation or footer (SEO audit 17 Dec 2026). After this every landing page is linked from every page.
+Why: the landing pages were linked from only 3 to 8 pages each and never from the navigation or footer (SEO audit 17 Dec 2026). After this every landing page is linked from every page with a footer, in that page's own language: English pages and the four journal articles link to the English pages, Indonesian pages to the Indonesian pages.
 
 Checks: npm test 202 pass, with a new test that every page with a footer links all five service pages in its language. sync-dates moved every sitemap lastmod to 2026-12-21 (the footer text changed on all 20 sitemap pages), and the four journal articles' dateModified and Updated line with it.
 

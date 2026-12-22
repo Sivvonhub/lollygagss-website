@@ -435,20 +435,53 @@
       text-transform:uppercase; color:var(--gray); margin-top:8px; display:block;
     }
 
-    /* ── SERVICE CARDS (home) ── */
-    .service-cards { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:52px; }
-    .service-card {
-      background:var(--black); color:var(--white);
-      padding:64px 52px; cursor:pointer; transition:all .25s;
-      position:relative; overflow:hidden;
+    /* ── SERVICE BLOCK (home, Dec 2026): two cards and the Home Service band ── */
+    .sv-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:52px; }
+    .sv-card { background:var(--black); color:var(--white); padding:52px 52px 44px; display:flex; flex-direction:column; }
+    .sv-card.sv-rose { background:var(--rose); }
+    .sv-num { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; opacity:.5; margin-bottom:18px; }
+    .sv-title { font-family:'Playfair Display',serif; font-size:40px; font-weight:700; margin-bottom:22px; }
+    .sv-list { border-top:1px solid rgba(255,255,255,.22); margin-bottom:26px; }
+    .sv-row { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.22); color:inherit; text-decoration:none; }
+    .sv-rose .sv-list, .sv-rose .sv-row { border-color:rgba(255,255,255,.38); }
+    .sv-row-t { display:flex; flex-direction:column; gap:3px; }
+    .sv-row-name { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; line-height:1.2; }
+    .sv-row-cap { font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic; line-height:1.3; color:var(--rose-light); }
+    .sv-arr { font-family:'Jost',sans-serif; font-size:15px; flex:none; transition:transform .3s cubic-bezier(.22,1,.36,1); }
+    .sv-row:hover .sv-arr { transform:translateX(6px); }
+    .sv-all { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:inherit; text-decoration:none; opacity:.9; margin-top:auto; display:inline-flex; align-items:center; min-height:44px; }
+    /* Small text on the rose card is near black: white that small on --rose fails 4.5:1. */
+    .sv-rose .sv-num, .sv-rose .sv-row-cap, .sv-rose .sv-all { color:var(--black); opacity:1; }
+    .sv-band { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:2px; background:var(--blush); color:var(--black); }
+    .sv-band-l, .sv-band-r { padding:48px 52px 40px; display:flex; flex-direction:column; }
+    .sv-band-r { justify-content:center; }
+    .sv-band .sv-num { color:var(--rose-dark); opacity:1; }
+    .sv-band .sv-title { margin-bottom:11px; }
+    .sv-band-desc { font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:var(--gray-dark); line-height:1.5; margin-bottom:18px; }
+    .sv-band .sv-list, .sv-band .sv-row { border-color:rgba(26,26,26,.16); }
+    .sv-band .sv-list { margin-bottom:0; }
+    .sv-band .sv-row-cap { color:var(--rose-dark); }
+    .sv-row:focus-visible, .sv-all:focus-visible, .sv-hero-hs:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .sv-hero-hs { color:var(--rose-dark); text-decoration:underline; text-decoration-color:var(--rose-light); text-decoration-thickness:1px; text-underline-offset:4px; display:inline-block; padding:12px 0; margin:-12px 0; }
+    .sv-visit { margin-top:22px; }
+    .sv-visit .journal-card-link { margin-top:0; display:inline-flex; align-items:center; min-height:44px; }
+    @media(max-width:768px) {
+      .sv-grid { grid-template-columns:1fr; margin-top:36px; }
+      .sv-card { padding:30px 28px 16px; }
+      .sv-num { margin-bottom:10px; }
+      .sv-title { font-size:32px; margin-bottom:16px; }
+      .sv-list { margin-bottom:10px; }
+      .sv-row { min-height:62px; padding:10px 0; }
+      .sv-row-name { font-size:21px; }
+      .sv-band { grid-template-columns:1fr; gap:0; }
+      .sv-band-l { padding:30px 28px 6px; }
+      .sv-band-desc { font-size:18px; margin-bottom:6px; }
+      .sv-band-l .sv-all { display:none; }
+      .sv-band-r { padding:0 28px 14px; }
+      .sv-band .sv-row { min-height:56px; padding:8px 0; }
+      .sv-band .sv-row-cap { display:none; }
+      .sv-band .sv-row:last-child { border-bottom:none; }
     }
-    a.service-card { color:var(--white); }
-    .service-card:last-child { background:var(--rose); }
-    .service-card:hover { filter:brightness(1.1); }
-    .sc-num { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:3px; opacity:.4; margin-bottom:28px; }
-    .sc-title { font-family:'Playfair Display',serif; font-size:40px; font-weight:700; margin-bottom:14px; }
-    .sc-desc { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:300; font-style:italic; opacity:.8; line-height:1.65; margin-bottom:36px; }
-    .sc-link { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:.7; }
 
     /* ── BOOK BANNER ── */
     .book-banner { background:var(--rose); color:var(--white); padding:72px 48px; text-align:center; }
@@ -817,7 +850,7 @@
       .btn-book-nav { padding:10px 18px; font-size:10px; }
       .section, .svc-section { padding:56px 24px; }
       .section-full { padding:56px 24px; }
-      .service-cards, .about-grid, .contact-grid, .footer-grid { grid-template-columns:1fr; }
+      .about-grid, .contact-grid, .footer-grid { grid-template-columns:1fr; }
       .about-img-side { min-height:56vh; }
       .stats-bar { grid-template-columns:1fr; }
       .insta-grid { grid-template-columns:repeat(2,1fr); }
@@ -868,17 +901,6 @@
     .reveal-stagger.visible > *:nth-child(7) { transition-delay:calc(var(--stagger-step)*6); }
     .reveal-stagger.visible > *:nth-child(8) { transition-delay:calc(var(--stagger-step)*7); }
     .reveal-stagger.visible > *:nth-child(9) { transition-delay:calc(var(--stagger-step)*8); }
-
-    /* Service card hover upgrade */
-    .service-card { transition:transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), filter var(--dur-hover) var(--ease-out); }
-    .service-card::after {
-      content:''; position:absolute; left:52px; bottom:46px;
-      width:0; height:2px; background:currentColor; opacity:.55; transition:width .35s var(--ease-out);
-    }
-    .service-card:hover { transform:translateY(-6px); box-shadow:0 20px 52px rgba(0,0,0,.18); }
-    .service-card:hover::after { width:46px; }
-    .service-card .sc-link { display:inline-block; transition:transform var(--dur-hover) var(--ease-out); }
-    .service-card:hover .sc-link { transform:translateX(7px); }
 
     /* Animated nav underline (grows from centre) */
     .nav-links a { position:relative; }
@@ -1012,7 +1034,7 @@
         <span class="hero-script">Beautiful</span>
       </div>
       <h1 class="hero-sub">
-        Nail and Lash Studio in Kerobokan, Bali. Home service available.
+        Nail and Lash Studio in Kerobokan, Bali. <a class="sv-hero-hs" href="/home-service-bali">Home service available.</a>
       </h1>
       <div class="hero-ctas">
         <a class="btn-primary" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Book Now</a>
@@ -1027,28 +1049,43 @@
     <p class="section-intro">
       Precision nails and professional lash services, delivered in a calm and clean space.
     </p>
-    <div class="service-cards reveal-stagger">
-      <a class="service-card" href="/services#nail-services" style="text-decoration:none;color:var(--white);display:block;">
-        <div class="sc-num">01</div>
-        <div class="sc-title">Nails</div>
-        <div class="sc-desc">
-          Gel manicure, BIAB, pedicures, nail extensions and nail art, from simple to detailed designs.
+    <div class="sv-grid reveal-stagger">
+      <div class="sv-card">
+        <div class="sv-num">01</div>
+        <h3 class="sv-title">Nails</h3>
+        <div class="sv-list">
+          <a class="sv-row" href="/biab-manicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">BIAB manicure</span><span class="sv-row-cap">Strengthening builder gel over natural nails</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/nail-art-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Nail art</span><span class="sv-row-cap">Four tiers, from cat eye to 3D</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/pedicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Pedicures</span><span class="sv-row-cap">Dry or wet, with or without gel colour</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
         </div>
-        <div class="sc-link">View nail services →</div>
-      </a>
-      <a class="service-card" href="/services#lash-extensions" style="text-decoration:none;color:var(--white);display:block;">
-        <div class="sc-num">02</div>
-        <div class="sc-title">Lashes</div>
-        <div class="sc-desc">
-          Classic and Volume lash extensions. Cat eye styling available.
+        <a class="sv-all" href="/services#nail-services">All nail services and prices →</a>
+      </div>
+      <div class="sv-card sv-rose">
+        <div class="sv-num">02</div>
+        <h3 class="sv-title">Lashes</h3>
+        <div class="sv-list">
+          <a class="sv-row" href="/lash-extensions-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Lash extensions</span><span class="sv-row-cap">Classic and Volume sets, and infills</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/journal/lash-classic-volume-style-bali"><span class="sv-row-t"><span class="sv-row-name">Classic or Volume?</span><span class="sv-row-cap">Guide: which set suits you</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/journal/lash-extensions-bali-humidity"><span class="sv-row-t"><span class="sv-row-name">Lashes in Bali humidity</span><span class="sv-row-cap">Guide: how long a set lasts</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
         </div>
-        <div class="sc-link">View lash services →</div>
-      </a>
+        <a class="sv-all" href="/services#lash-extensions">All lash services and prices →</a>
+      </div>
     </div>
-    <p class="section-intro service-more" style="margin-top:32px;">
-      More on each service:
-      <a href="/biab-manicure-kerobokan" style="color:inherit;">BIAB manicure</a> &middot; <a href="/nail-art-kerobokan" style="color:inherit;">Nail art</a> &middot; <a href="/pedicure-kerobokan" style="color:inherit;">Pedicures</a> &middot; <a href="/lash-extensions-kerobokan" style="color:inherit;">Lash extensions</a> &middot; <a href="/nail-salon-kerobokan" style="color:inherit;">Nail salon in Kerobokan</a>
-    </p>
+    <div class="sv-band reveal">
+      <div class="sv-band-l">
+        <div class="sv-num">03</div>
+        <h3 class="sv-title">Home Service</h3>
+        <p class="sv-band-desc">Nails and lashes at your villa, home or hotel.</p>
+        <a class="sv-all" href="/home-service-bali">Home service in Bali →</a>
+      </div>
+      <div class="sv-band-r">
+        <div class="sv-list">
+          <a class="sv-row" href="/home-service-bali#services"><span class="sv-row-t"><span class="sv-row-name">What we do at your place</span><span class="sv-row-cap">Manicures, dry pedicures, extensions and lashes</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/home-service-bali#pricing"><span class="sv-row-t"><span class="sv-row-name">What it costs</span><span class="sv-row-cap">Studio prices plus one travel fee per visit</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/home-service-bali#how-to-book"><span class="sv-row-t"><span class="sv-row-name">How to book</span><span class="sv-row-cap">Message us on WhatsApp with the date and your location pin</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="section-full reveal">
@@ -1056,9 +1093,10 @@
       <p class="section-label">Visit Us</p>
       <h2 class="section-title">Jl. Persada II No. 4B, Kerobokan Kelod, Kuta Utara, Bali 80361</h2>
       <p class="section-intro" style="margin-bottom:36px;">
-        Open 7 days, 09:00–19:00. Walk-ins welcome. Home service available on request.
+        Open 7 days, 09:00–19:00. Walk-ins welcome. <a href="/home-service-bali" style="color:inherit;">Home service</a> available on request.
       </p>
       <a href="/#contact" class="btn-primary" onclick="event.preventDefault();showPage('contact')">Get Directions & Book</a>
+      <p class="sv-visit"><a class="journal-card-link" href="/nail-salon-kerobokan">Our nail salon in Kerobokan →</a></p>
     </div>
   </div>
 
@@ -1176,7 +1214,7 @@
       <p class="about-body">
         I'm Lina, and Lollygagss Studio is my nail and lash studio in Kerobokan Kelod, on a quiet side street just off Teuku Umar Barat. I opened in November 2024 and I am in the studio every day. You can book the same technician each visit, and all our work is done to the standard I set.<br><br>
         For nails I offer gel manicures, <a href="/biab-manicure-kerobokan" style="color:inherit;">BIAB builder overlay</a>, <a href="/pedicure-kerobokan" style="color:inherit;">dry and wet pedicures</a>, gel tip extensions, and <a href="/nail-art-kerobokan" style="color:inherit;">nail art across four tiers</a>, from cat eye and glitter through to hand-painted 3D work. For lashes, <a href="/lash-extensions-kerobokan" style="color:inherit;">Classic and Volume sets</a>, along with infills and gentle removal.<br><br>
-        Booking ahead is the best way to get the time you want, though walk-ins are welcome when one of our two technicians is free. Home service is available at villas, homes and hotels up to 15 km from the studio, including Kerobokan, Seminyak, Umalas, Berawa and Canggu. Everyone is welcome here, whether you live in Bali, you are visiting, or you came for a holiday and never quite left.
+        Booking ahead is the best way to get the time you want, though walk-ins are welcome when one of our two technicians is free. Home service is available at villas, homes and hotels up to 10 km from the studio, including Kerobokan, Seminyak, Umalas, Berawa and Canggu. Everyone is welcome here, whether you live in Bali, you are visiting, or you came for a holiday and never quite left.
       </p>
       <div class="about-meta">
         <div>

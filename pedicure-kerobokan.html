@@ -317,7 +317,7 @@
     .hs-bands { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .hs-band { background:var(--white); padding:24px 24px 22px; border-top:4px solid var(--rose); }
     .hs-band-1 { border-top-color:var(--rose-dark); }
-    .hs-band-3 { border-top-color:var(--rose-light); }
+    .hs-band-out { border-top-color:var(--rose-light); }
     .hs-band-dist { font-family:'Jost',sans-serif; font-weight:500; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--black); }
     .hs-band-fee { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:32px; line-height:1.15; color:var(--black); margin-top:8px; }
     .hs-band-per { font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; color:var(--gray-dark); margin:2px 0 14px; }
@@ -402,6 +402,21 @@
       .lp-hero.hs-hero { grid-template-columns:minmax(0,1fr); }
       .hs-menu.pd-menu, .pd-compare { grid-template-columns:1fr; }
       .pd-hs-cta a, .pd-close .lp-cta-row a { width:100%; text-align:center; }
+    }
+    /* Jump buttons under the hero (Dec 2026). The ids are the sections they open; the margin clears the fixed header. */
+    #prices, #dry-or-wet, #good-to-know, #home-service, #reviews, #questions { scroll-margin-top:var(--nav-h); }
+    .hs-who-t a { color:inherit; text-decoration:underline; text-decoration-color:var(--rose-light); text-underline-offset:3px; }
+    .jump { margin-top:30px; }
+    .jump-k { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-dark); margin-bottom:12px; }
+    .jump-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .jump-row a { font-family:'Jost',sans-serif; font-size:12px; font-weight:500; letter-spacing:.5px; padding:0 16px; height:40px; display:inline-flex; align-items:center; border:1px solid var(--rose); color:var(--rose-dark); border-radius:100px; text-decoration:none; white-space:nowrap; background:rgba(255,255,255,.55); }
+    .jump-row a:hover { background:var(--rose-dark); color:var(--white); }
+    .jump-row a:focus-visible { outline:2px solid currentColor; outline-offset:-5px; }
+    @media(max-width:768px) {
+      .jump { margin-top:24px; }
+      .jump-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-24px; padding-right:24px; }
+      .jump-row::-webkit-scrollbar { display:none; }
+      .jump-row a { height:44px; flex:none; }
     }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -653,6 +668,17 @@
       <a class="btn-primary" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Book a Pedicure</a>
       <a class="btn-secondary" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20pedicure." target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
+    <div class="jump" role="navigation" aria-label="On this page">
+      <p class="jump-k">On this page</p>
+      <div class="jump-row">
+        <a href="#prices">Prices</a>
+        <a href="#dry-or-wet">Dry or wet?</a>
+        <a href="#good-to-know">Good to know</a>
+        <a href="#home-service">Home service</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#questions">Questions</a>
+      </div>
+    </div>
   </div>
   <figure class="hs-figure hs-figure-hero">
     <picture>
@@ -671,7 +697,7 @@
 </div>
 
 <!-- 01 THE FOUR PEDICURES -->
-<div class="svc-section reveal">
+<div class="svc-section reveal" id="prices">
   <p class="section-label">01</p>
   <h2 class="section-title">The Four Pedicures</h2>
   <div class="hs-menu pd-menu">
@@ -716,7 +742,7 @@
 </div>
 
 <!-- 02 DRY OR WET -->
-<div class="hs-bg-blush">
+<div class="hs-bg-blush" id="dry-or-wet">
 <div class="svc-section reveal">
   <p class="section-label">02</p>
   <h2 class="section-title">Dry or Wet?</h2>
@@ -728,20 +754,20 @@
 </div>
 
 <!-- 03 GOOD TO KNOW -->
-<div class="svc-section reveal">
+<div class="svc-section reveal" id="good-to-know">
   <p class="section-label">03</p>
   <h2 class="section-title">Good to Know</h2>
   <div class="hs-who-b"><p class="hs-who-k">Gel on Your Toes</p><p class="hs-who-t">Gel colour on toes usually lasts three weeks to a month. If you are already wearing gel, add Gel Removal (Rp 75.000, 30 minutes) to your booking. It is the same price for toes as for hands.</p></div>
   <div class="hs-who-b"><p class="hs-who-k">Clean Tools</p><p class="hs-who-t">We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Hands and Feet Together</p><p class="hs-who-t">Short on time? Book a manicure and a pedicure for the same time and two of us will work together, one on your hands and one on your feet. There is no extra fee. Message us on WhatsApp so we can hold both technicians for you.</p></div>
+  <div class="hs-who-b"><p class="hs-who-k">Hands and Feet Together</p><p class="hs-who-t">Short on time? Book <a href="/nail-salon-kerobokan">a manicure</a> and a pedicure for the same time and two of us will work together, one on your hands and one on your feet. There is no extra fee. Message us on WhatsApp so we can hold both technicians for you.</p></div>
 </div>
 
 <!-- 04 HOME SERVICE: the band cards are copied from home-service-bali.html. -->
-<div class="hs-bg-dark">
+<div class="hs-bg-dark" id="home-service">
 <div class="svc-section reveal">
   <p class="section-label">04</p>
   <h2 class="section-title">Home Service</h2>
-  <p class="section-intro">Prefer to stay in? We bring nails and lashes to your villa, home or hotel up to 15 km from the studio by road, including Kerobokan, Seminyak, Umalas, Berawa and Canggu. Pedicures at home are dry pedicures only (Express Pedicure and Express Gel Pedicure). Wet pedicures are done in the studio.</p>
+  <p class="section-intro">Prefer to stay in? We bring nails and lashes to your villa, home or hotel up to 10 km from the studio by road, including Kerobokan, Seminyak, Umalas, Berawa and Canggu. Pedicures at home are dry pedicures only (Express Pedicure and Express Gel Pedicure). Wet pedicures are done in the studio.</p>
   <div class="hs-bands">
     <div class="hs-band hs-band-1">
       <p class="hs-band-dist">Within 5 km</p>
@@ -757,12 +783,12 @@
       <p class="hs-band-areas">Umalas, Berawa, Canggu around Batu Bolong, Legian, Kuta, central Denpasar, Renon and Dalung.</p>
       <p class="hs-band-min">Minimum <span data-idr="400000">Rp 400.000</span> in services per technician.</p>
     </div>
-    <div class="hs-band hs-band-3">
-      <p class="hs-band-dist">10 to 15 km</p>
-      <p class="hs-band-fee"><span data-idr="300000">Rp 300.000</span></p>
-      <p class="hs-band-per">travel fee per visit</p>
-      <p class="hs-band-areas">Pererenan and Echo Beach, Seseh, Sanur, Jimbaran and the airport area.</p>
-      <p class="hs-band-min">Minimum <span data-idr="600000">Rp 600.000</span> in services per technician. Book the day before; visits start by 14:00.</p>
+    <div class="hs-band hs-band-out">
+      <p class="hs-band-dist">Further than 10 km</p>
+      <p class="hs-band-fee">Come to the studio</p>
+      <p class="hs-band-per">Kerobokan Kelod</p>
+      <p class="hs-band-areas">Pererenan, Sanur, Jimbaran, Nusa Dua and further out.</p>
+      <p class="hs-band-min">We don't travel this far, but we'd love to see you in the studio.</p>
     </div>
   </div>
   <div class="lp-cta-row pd-hs-cta">
@@ -775,7 +801,7 @@
 <div class="hs-bg-cream">
 <!-- REVIEWS: filled from /api/reviews by the script near the end of the page. Nothing is typed here:
      if the API fails or has no usable review, only the heading and the gallery link show. -->
-<div class="svc-section hs-reviews-sec reveal">
+<div class="svc-section hs-reviews-sec reveal" id="reviews">
   <h2 class="section-title">What Clients Say</h2>
   <div class="rating-strip" id="hsRating" aria-label="Google rating" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
@@ -784,7 +810,7 @@
 </div>
 
 <!-- FAQ: answers are in the HTML; <details> opens and closes them, with no script. -->
-<div class="faq-section hs-faq reveal">
+<div class="faq-section hs-faq reveal" id="questions">
   <div class="faq-inner">
     <p class="section-label">FAQ</p>
     <h2 class="section-title" style="margin-bottom:28px;">Questions</h2>

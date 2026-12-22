@@ -317,7 +317,7 @@
     .hs-bands { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .hs-band { background:var(--white); padding:24px 24px 22px; border-top:4px solid var(--rose); }
     .hs-band-1 { border-top-color:var(--rose-dark); }
-    .hs-band-3 { border-top-color:var(--rose-light); }
+    .hs-band-out { border-top-color:var(--rose-light); }
     .hs-band-dist { font-family:'Jost',sans-serif; font-weight:500; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--black); }
     .hs-band-fee { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:32px; line-height:1.15; color:var(--black); margin-top:8px; }
     .hs-band-per { font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; color:var(--gray-dark); margin:2px 0 14px; }
@@ -402,6 +402,21 @@
       .lp-hero.hs-hero { grid-template-columns:minmax(0,1fr); }
       .hs-menu.pd-menu, .pd-compare { grid-template-columns:1fr; }
       .pd-hs-cta a, .pd-close .lp-cta-row a { width:100%; text-align:center; }
+    }
+    /* Jump buttons under the hero (Dec 2026). The ids are the sections they open; the margin clears the fixed header. */
+    #prices, #dry-or-wet, #good-to-know, #home-service, #reviews, #questions { scroll-margin-top:var(--nav-h); }
+    .hs-who-t a { color:inherit; text-decoration:underline; text-decoration-color:var(--rose-light); text-underline-offset:3px; }
+    .jump { margin-top:30px; }
+    .jump-k { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-dark); margin-bottom:12px; }
+    .jump-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .jump-row a { font-family:'Jost',sans-serif; font-size:12px; font-weight:500; letter-spacing:.5px; padding:0 16px; height:40px; display:inline-flex; align-items:center; border:1px solid var(--rose); color:var(--rose-dark); border-radius:100px; text-decoration:none; white-space:nowrap; background:rgba(255,255,255,.55); }
+    .jump-row a:hover { background:var(--rose-dark); color:var(--white); }
+    .jump-row a:focus-visible { outline:2px solid currentColor; outline-offset:-5px; }
+    @media(max-width:768px) {
+      .jump { margin-top:24px; }
+      .jump-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-24px; padding-right:24px; }
+      .jump-row::-webkit-scrollbar { display:none; }
+      .jump-row a { height:44px; flex:none; }
     }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -653,6 +668,17 @@
       <a class="btn-primary" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Pesan Pedicure</a>
       <a class="btn-secondary" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20pesan%20pedicure." target="_blank" rel="noopener">Tanya via WhatsApp</a>
     </div>
+    <div class="jump" role="navigation" aria-label="Di halaman ini">
+      <p class="jump-k">Di halaman ini</p>
+      <div class="jump-row">
+        <a href="#prices">Harga</a>
+        <a href="#dry-or-wet">Kering atau basah?</a>
+        <a href="#good-to-know">Perlu diketahui</a>
+        <a href="#home-service">Layanan ke rumah</a>
+        <a href="#reviews">Kata klien</a>
+        <a href="#questions">Pertanyaan</a>
+      </div>
+    </div>
   </div>
   <figure class="hs-figure hs-figure-hero">
     <picture>
@@ -671,7 +697,7 @@
 </div>
 
 <!-- 01 THE FOUR PEDICURES -->
-<div class="svc-section reveal">
+<div class="svc-section reveal" id="prices">
   <p class="section-label">01</p>
   <h2 class="section-title">Empat Pilihan Pedicure</h2>
   <div class="hs-menu pd-menu">
@@ -716,7 +742,7 @@
 </div>
 
 <!-- 02 DRY OR WET -->
-<div class="hs-bg-blush">
+<div class="hs-bg-blush" id="dry-or-wet">
 <div class="svc-section reveal">
   <p class="section-label">02</p>
   <h2 class="section-title">Kering atau Basah?</h2>
@@ -728,20 +754,20 @@
 </div>
 
 <!-- 03 GOOD TO KNOW -->
-<div class="svc-section reveal">
+<div class="svc-section reveal" id="good-to-know">
   <p class="section-label">03</p>
   <h2 class="section-title">Perlu Diketahui</h2>
   <div class="hs-who-b"><p class="hs-who-k">Gel untuk Kuku Kaki</p><p class="hs-who-t">Warna gel di kuku kaki biasanya bertahan tiga minggu sampai satu bulan. Kalau masih ada gel di kuku Anda, tambahkan Gel Removal (Rp 75.000, 30 menit) saat memesan. Harganya sama untuk kuku kaki dan kuku tangan.</p></div>
   <div class="hs-who-b"><p class="hs-who-k">Alat yang Bersih</p><p class="hs-who-t">Kikir dan buffer selalu baru untuk setiap klien dan hanya dipakai sekali. Alat logam dibersihkan dengan alkohol dan dimasukkan ke kabinet UV setiap selesai dipakai.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Tangan dan Kaki Sekaligus</p><p class="hs-who-t">Waktu Anda terbatas? Pesan manicure dan pedicure untuk jam yang sama, dan dua technician akan mengerjakannya bersamaan, satu untuk tangan dan satu untuk kaki. Tidak ada biaya tambahan. Hubungi kami lewat WhatsApp supaya kedua technician bisa disiapkan untuk Anda.</p></div>
+  <div class="hs-who-b"><p class="hs-who-k">Tangan dan Kaki Sekaligus</p><p class="hs-who-t">Waktu Anda terbatas? Pesan <a href="/id/salon-kuku-kerobokan">manicure</a> dan pedicure untuk jam yang sama, dan dua technician akan mengerjakannya bersamaan, satu untuk tangan dan satu untuk kaki. Tidak ada biaya tambahan. Hubungi kami lewat WhatsApp supaya kedua technician bisa disiapkan untuk Anda.</p></div>
 </div>
 
 <!-- 04 HOME SERVICE: the band cards are copied from id/home-service-bali.html. -->
-<div class="hs-bg-dark">
+<div class="hs-bg-dark" id="home-service">
 <div class="svc-section reveal">
   <p class="section-label">04</p>
   <h2 class="section-title">Layanan ke Rumah</h2>
-  <p class="section-intro">Lebih nyaman di rumah? Kami datang ke vila, rumah atau hotel Anda sampai 15 km jarak tempuh dari studio, termasuk Kerobokan, Seminyak, Umalas, Berawa dan Canggu, untuk perawatan kuku dan bulu mata. Pedikur di rumah hanya pedikur kering (Express Pedicure dan Express Gel Pedicure). Pedikur basah dilakukan di studio.</p>
+  <p class="section-intro">Lebih nyaman di rumah? Kami datang ke vila, rumah atau hotel Anda sampai 10 km jarak tempuh dari studio, termasuk Kerobokan, Seminyak, Umalas, Berawa dan Canggu, untuk perawatan kuku dan bulu mata. Pedikur di rumah hanya pedikur kering (Express Pedicure dan Express Gel Pedicure). Pedikur basah dilakukan di studio.</p>
   <div class="hs-bands">
     <div class="hs-band hs-band-1">
       <p class="hs-band-dist">Sampai 5 km</p>
@@ -757,12 +783,12 @@
       <p class="hs-band-areas">Umalas, Berawa, Canggu sekitar Batu Bolong, Legian, Kuta, Denpasar kota, Renon dan Dalung.</p>
       <p class="hs-band-min">Minimal layanan <span data-idr="400000">Rp 400.000</span> per teknisi.</p>
     </div>
-    <div class="hs-band hs-band-3">
-      <p class="hs-band-dist">10 sampai 15 km</p>
-      <p class="hs-band-fee"><span data-idr="300000">Rp 300.000</span></p>
-      <p class="hs-band-per">biaya transport per kunjungan</p>
-      <p class="hs-band-areas">Pererenan dan Echo Beach, Seseh, Sanur, Jimbaran dan sekitar bandara.</p>
-      <p class="hs-band-min">Minimal layanan <span data-idr="600000">Rp 600.000</span> per teknisi. Booking sehari sebelumnya; kunjungan mulai paling lambat pukul 14.00.</p>
+    <div class="hs-band hs-band-out">
+      <p class="hs-band-dist">Lebih dari 10 km</p>
+      <p class="hs-band-fee">Datang ke studio</p>
+      <p class="hs-band-per">Kerobokan Kelod</p>
+      <p class="hs-band-areas">Pererenan, Sanur, Jimbaran, Nusa Dua dan yang lebih jauh.</p>
+      <p class="hs-band-min">Kami tidak melayani kunjungan sejauh ini, tapi silakan datang ke studio kami.</p>
     </div>
   </div>
   <div class="lp-cta-row pd-hs-cta">
@@ -775,7 +801,7 @@
 <div class="hs-bg-cream">
 <!-- REVIEWS: filled from /api/reviews by the script near the end of the page. Nothing is typed here:
      if the API fails or has no usable review, only the heading and the gallery link show. -->
-<div class="svc-section hs-reviews-sec reveal">
+<div class="svc-section hs-reviews-sec reveal" id="reviews">
   <h2 class="section-title">Kata Klien</h2>
   <div class="rating-strip" id="hsRating" aria-label="Rating Google" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
@@ -784,7 +810,7 @@
 </div>
 
 <!-- FAQ: answers are in the HTML; <details> opens and closes them, with no script. -->
-<div class="faq-section hs-faq reveal">
+<div class="faq-section hs-faq reveal" id="questions">
   <div class="faq-inner">
     <p class="section-label">FAQ</p>
     <h2 class="section-title" style="margin-bottom:28px;">Pertanyaan</h2>

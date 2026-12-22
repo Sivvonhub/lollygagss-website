@@ -62,7 +62,7 @@
   "@type": "Service",
   "serviceType": "Home service nails and lashes",
   "name": "Home Service",
-  "description": "Nails and lashes at your villa, home or hotel up to 15 km from the Kerobokan studio by road. Studio prices for services, plus one travel fee per visit.",
+  "description": "Nails and lashes at your villa, home or hotel up to 10 km from the Kerobokan studio by road. Studio prices for services, plus one travel fee per visit.",
   "provider": {
     "@id": "https://lollygagss.id/#studio"
   },
@@ -108,15 +108,6 @@
           "name": "Home service travel fee (5 to 10 km)"
         },
         "price": "200000",
-        "priceCurrency": "IDR"
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Home service travel fee (10 to 15 km)"
-        },
-        "price": "300000",
         "priceCurrency": "IDR"
       }
     ]
@@ -192,7 +183,7 @@
       "name": "How much notice do you need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Message us as early as you can. Visits 10 to 15 km away are booked the day before. Same-day visits closer in depend on who is free, so we confirm on WhatsApp."
+        "text": "Message us as early as you can. Same-day visits depend on who is free, so we confirm on WhatsApp."
       }
     },
     {
@@ -200,7 +191,7 @@
       "name": "What hours do you visit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Visits start between 10:00 and 16:00, every day, and finish by 19:00. Visits 10 to 15 km away start by 14:00."
+        "text": "Visits start between 10:00 and 16:00, every day, and finish by 19:00."
       }
     },
     {
@@ -208,7 +199,7 @@
       "name": "What will my visit cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Studio prices for your services plus one travel fee per visit: Rp 100.000 within 5 km, Rp 200.000 for 5 to 10 km and Rp 300.000 for 10 to 15 km. No tax or service charge is added. For example, a Gel Manicure and an Express Gel Pedicure 4 km away is Rp 520.000 in total."
+        "text": "Studio prices for your services plus one travel fee per visit: Rp 100.000 within 5 km and Rp 200.000 for 5 to 10 km. No tax or service charge is added. For example, a Gel Manicure and an Express Gel Pedicure 4 km away is Rp 520.000 in total."
       }
     },
     {
@@ -466,7 +457,7 @@
     .hs-bands { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .hs-band { background:var(--white); padding:24px 24px 22px; border-top:4px solid var(--rose); }
     .hs-band-1 { border-top-color:var(--rose-dark); }
-    .hs-band-3 { border-top-color:var(--rose-light); }
+    .hs-band-out { border-top-color:var(--rose-light); }
     .hs-band-dist { font-family:'Jost',sans-serif; font-weight:500; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--black); }
     .hs-band-fee { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:32px; line-height:1.15; color:var(--black); margin-top:8px; }
     .hs-band-per { font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; color:var(--gray-dark); margin:2px 0 14px; }
@@ -498,7 +489,7 @@
     .hs-steps li:first-child { border-top:0; }
     .hs-steps li::before { content:counter(hsstep); font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1; color:var(--rose-light); }
     .hs-steps p { font-family:'Cormorant Garamond',serif; font-size:20.5px; line-height:1.5; font-weight:300; color:var(--white); }
-    .hs-when { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:42px; padding-top:28px; border-top:1px solid var(--gray-dark); }
+    .hs-when { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:42px; padding-top:28px; border-top:1px solid var(--gray-dark); }
     .hs-when-k { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-light); margin-bottom:8px; }
     .hs-when-v { font-family:'Cormorant Garamond',serif; font-size:19.5px; line-height:1.35; color:var(--white); }
     /* 6 Who comes */
@@ -569,6 +560,22 @@
       .hs-close { grid-template-columns:1fr; }
       .hs-close-img { min-height:0; height:auto; aspect-ratio:4/3; }
       .hs-close-panel { padding:44px 24px; }
+    }
+    /* Jump buttons under the hero (Dec 2026). The ids are the sections they open; the margin clears the fixed header. */
+    #services, #pricing, #how-to-book, #who-comes, #reviews, #questions { scroll-margin-top:var(--nav-h); }
+    .hs-hero .lp-hero-copy { min-width:0; }
+    .hs-row-name a { color:inherit; text-decoration:underline; text-decoration-color:var(--rose-light); text-underline-offset:3px; }
+    .jump { margin-top:30px; }
+    .jump-k { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-dark); margin-bottom:12px; }
+    .jump-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .jump-row a { font-family:'Jost',sans-serif; font-size:12px; font-weight:500; letter-spacing:.5px; padding:0 16px; height:40px; display:inline-flex; align-items:center; border:1px solid var(--rose); color:var(--rose-dark); border-radius:100px; text-decoration:none; white-space:nowrap; background:rgba(255,255,255,.55); }
+    .jump-row a:hover { background:var(--rose-dark); color:var(--white); }
+    .jump-row a:focus-visible { outline:2px solid currentColor; outline-offset:-5px; }
+    @media(max-width:768px) {
+      .jump { margin-top:24px; }
+      .jump-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-24px; padding-right:24px; }
+      .jump-row::-webkit-scrollbar { display:none; }
+      .jump-row a { height:44px; flex:none; }
     }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -829,13 +836,24 @@
     <h1 class="section-title">Home Service Nails and Lashes in Bali</h1>
     <p class="section-intro">Mobile nails and lashes at your villa, home or hotel, done by the same technicians who work in our Kerobokan studio. We bring the tools, lamps and products.</p>
     <div class="hs-facts">
-      <div class="hs-fact"><p class="hs-fact-k">Up to 15 km</p><p class="hs-fact-s">from our Kerobokan studio</p></div>
+      <div class="hs-fact"><p class="hs-fact-k">Up to 10 km</p><p class="hs-fact-s">from our Kerobokan studio</p></div>
       <div class="hs-fact"><p class="hs-fact-k">Every day</p><p class="hs-fact-s">visits start 10:00 to 16:00</p></div>
       <div class="hs-fact"><p class="hs-fact-k">From <span data-idr="100000">Rp 100.000</span></p><p class="hs-fact-s">one travel fee per visit</p></div>
     </div>
     <div class="lp-cta-row">
       <a class="btn-primary" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20home%20service." target="_blank" rel="noopener">Ask about home service on WhatsApp</a>
       <a class="btn-secondary" href="#pricing">See how pricing works</a>
+    </div>
+    <div class="jump" role="navigation" aria-label="On this page">
+      <p class="jump-k">On this page</p>
+      <div class="jump-row">
+        <a href="#services">What we do</a>
+        <a href="#pricing">What it costs</a>
+        <a href="#how-to-book">How to book</a>
+        <a href="#who-comes">Who comes</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#questions">Questions</a>
+      </div>
     </div>
   </div>
   <figure class="hs-figure hs-figure-hero">
@@ -855,7 +873,7 @@
 </div>
 
 <!-- 01 WHAT WE DO -->
-<div class="svc-section reveal">
+<div class="svc-section reveal" id="services">
   <p class="section-label">01</p>
   <h2 class="section-title">What We Do at Your Place</h2>
   <p class="section-intro">The same services at the same prices as in the studio.</p>
@@ -869,10 +887,10 @@
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Hands</h3>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Gel Manicure</span><span class="hs-row-time">1h</span></p><p class="hs-row-price"><span data-idr="195000">Rp 195.000</span></p></div>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">BIAB Manicure</span><span class="hs-row-time">1h 30m</span></p><p class="hs-row-price"><span data-idr="325000">Rp 325.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/biab-manicure-kerobokan">BIAB Manicure</a></span><span class="hs-row-time">1h 30m</span></p><p class="hs-row-price"><span data-idr="325000">Rp 325.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Gel Tip Extensions</span><span class="hs-row-time">1h 30m</span></p><p class="hs-row-price"><span data-idr="325000">Rp 325.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Hard Gel Extensions</span><span class="hs-row-time">3h</span></p><p class="hs-row-price"><span data-idr="450000">Rp 450.000</span></p></div>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Nail art, added to any gel service</span><span class="hs-row-time">30m to 1h 30m</span></p><p class="hs-row-price">from <span data-idr="75000">Rp 75.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/nail-art-kerobokan">Nail art</a>, added to any gel service</span><span class="hs-row-time">30m to 1h 30m</span></p><p class="hs-row-price">from <span data-idr="75000">Rp 75.000</span></p></div>
       </div>
     </div>
     <div class="hs-menu-card">
@@ -884,7 +902,7 @@
       </picture>
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Feet and Removals</h3>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Express Pedicure</span><span class="hs-row-time">30m, dry</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/pedicure-kerobokan">Express Pedicure</a></span><span class="hs-row-time">30m, dry</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Express Gel Pedicure</span><span class="hs-row-time">1h 30m, dry</span></p><p class="hs-row-price"><span data-idr="225000">Rp 225.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Gel Removal</span><span class="hs-row-time">30m</span></p><p class="hs-row-price"><span data-idr="75000">Rp 75.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Hard Gel &amp; Extension Removal</span><span class="hs-row-time">45m</span></p><p class="hs-row-price"><span data-idr="100000">Rp 100.000</span></p></div>
@@ -898,7 +916,7 @@
       </picture>
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Lashes</h3>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Classic Lashes</span><span class="hs-row-time">2h</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/lash-extensions-kerobokan">Classic Lashes</a></span><span class="hs-row-time">2h</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Volume Lashes</span><span class="hs-row-time">2h 30m</span></p><p class="hs-row-price"><span data-idr="350000">Rp 350.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Classic Lash Infill</span><span class="hs-row-time">1h, on sets we applied</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Volume Lash Infill</span><span class="hs-row-time">1h 30m, on sets we applied</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
@@ -946,12 +964,12 @@
       <p class="hs-band-areas">Umalas, Berawa, Canggu around Batu Bolong, Legian, Kuta, central Denpasar, Renon and Dalung.</p>
       <p class="hs-band-min">Minimum <span data-idr="400000">Rp 400.000</span> in services per technician.</p>
     </div>
-    <div class="hs-band hs-band-3">
-      <p class="hs-band-dist">10 to 15 km</p>
-      <p class="hs-band-fee"><span data-idr="300000">Rp 300.000</span></p>
-      <p class="hs-band-per">travel fee per visit</p>
-      <p class="hs-band-areas">Pererenan and Echo Beach, Seseh, Sanur, Jimbaran and the airport area.</p>
-      <p class="hs-band-min">Minimum <span data-idr="600000">Rp 600.000</span> in services per technician. Book the day before; visits start by 14:00.</p>
+    <div class="hs-band hs-band-out">
+      <p class="hs-band-dist">Further than 10 km</p>
+      <p class="hs-band-fee">Come to the studio</p>
+      <p class="hs-band-per">Kerobokan Kelod</p>
+      <p class="hs-band-areas">Pererenan, Sanur, Jimbaran, Nusa Dua and further out.</p>
+      <p class="hs-band-min">We don't travel this far, but we'd love to see you in the studio.</p>
     </div>
   </div>
   <div class="hs-receipts">
@@ -981,13 +999,13 @@
       <a class="btn-white" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20home%20service." target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
   </div>
-  <p class="hs-under">We measure the distance by road on Google Maps, from the studio to your location pin, so the areas above are a guide. If your services come to less than the minimum, you can add a service or pay the difference. Further than 15 km, such as Nusa Dua, Uluwatu or Ubud? We'd love to see you in the studio.</p>
+  <p class="hs-under">We measure the distance by road on Google Maps, from the studio to your location pin, so the areas above are a guide. If your services come to less than the minimum, you can add a service or pay the difference.</p>
   <p class="fx-note" id="fxNote" role="status" hidden></p>
 </div>
 </div>
 
 <!-- 03 HOW TO BOOK -->
-<div class="hs-bg-dark">
+<div class="hs-bg-dark" id="how-to-book">
 <div class="svc-section reveal">
   <div class="hs-book">
     <div class="hs-book-copy">
@@ -1012,14 +1030,13 @@
   <div class="hs-when">
     <div><p class="hs-when-k">Visits start</p><p class="hs-when-v">10:00 to 16:00, every day</p></div>
     <div><p class="hs-when-k">We finish by</p><p class="hs-when-v">19:00, so longer bookings start earlier</p></div>
-    <div><p class="hs-when-k">10 to 15 km away</p><p class="hs-when-v">Book the day before, start by 14:00</p></div>
     <div><p class="hs-when-k">Two technicians</p><p class="hs-when-v">Tuesday to Saturday</p></div>
   </div>
 </div>
 </div>
 
 <!-- 04 WHO COMES -->
-<div class="svc-section hs-who reveal">
+<div class="svc-section hs-who reveal" id="who-comes">
   <figure class="hs-figure">
     <img class="hs-who-img" src="/images/lina-owner-lollygagss-studio-bali.jpg" width="709" height="968" alt="Lina, owner and nail technician at Lollygagss Studio in Kerobokan, Bali" loading="lazy" decoding="async">
     <figcaption class="hs-caption">Lina, owner of Lollygagss Studio.</figcaption>
@@ -1036,7 +1053,7 @@
 <div class="hs-bg-cream">
 <!-- REVIEWS: filled from /api/reviews by the script near the end of the page. Nothing is typed here:
      if the API fails or has no usable review, only the heading and the gallery link show. -->
-<div class="svc-section hs-reviews-sec reveal">
+<div class="svc-section hs-reviews-sec reveal" id="reviews">
   <h2 class="section-title">What Clients Say</h2>
   <div class="rating-strip" id="hsRating" aria-label="Google rating" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
@@ -1045,7 +1062,7 @@
 </div>
 
 <!-- FAQ: answers are in the HTML; <details> opens and closes them, with no script. -->
-<div class="faq-section hs-faq reveal">
+<div class="faq-section hs-faq reveal" id="questions">
   <div class="faq-inner">
     <p class="section-label">FAQ</p>
     <h2 class="section-title" style="margin-bottom:28px;">Questions</h2>
@@ -1053,15 +1070,15 @@
       <div>
         <details class="faq-item" open>
           <summary><h3 class="faq-q">How much notice do you need?</h3></summary>
-          <div class="faq-a">Message us as early as you can. Visits 10 to 15 km away are booked the day before. Same-day visits closer in depend on who is free, so we confirm on WhatsApp.</div>
+          <div class="faq-a">Message us as early as you can. Same-day visits depend on who is free, so we confirm on WhatsApp.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">What hours do you visit?</h3></summary>
-          <div class="faq-a">Visits start between 10:00 and 16:00, every day, and finish by 19:00. Visits 10 to 15 km away start by 14:00.</div>
+          <div class="faq-a">Visits start between 10:00 and 16:00, every day, and finish by 19:00.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">What will my visit cost?</h3></summary>
-          <div class="faq-a">Studio prices for your services plus one travel fee per visit: Rp 100.000 within 5 km, Rp 200.000 for 5 to 10 km and Rp 300.000 for 10 to 15 km. No tax or service charge is added. For example, a Gel Manicure and an Express Gel Pedicure 4 km away is Rp 520.000 in total.</div>
+          <div class="faq-a">Studio prices for your services plus one travel fee per visit: Rp 100.000 within 5 km and Rp 200.000 for 5 to 10 km. No tax or service charge is added. For example, a Gel Manicure and an Express Gel Pedicure 4 km away is Rp 520.000 in total.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">What if my services cost less than the minimum?</h3></summary>

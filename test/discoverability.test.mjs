@@ -131,3 +131,33 @@ for (const file of htmlFiles) {
     }
   });
 }
+
+// v2.71: the home page service block. Each home page links, inside #page-home,
+// to the service pages, the two lash guides and the home service page in its
+// own language, and the loose line of links from v2.70 is gone.
+for (const [file, p, salon] of [['index.html', '', '/nail-salon-kerobokan'], ['id/index.html', '/id', '/id/salon-kuku-kerobokan']]) {
+  test(`${file}: the home section links to every service page, guide and home service anchor`, () => {
+    const html = readFileSync(file, 'utf8');
+    const start = html.indexOf('<div id="page-home"');
+    const next = html.indexOf('<div id="page-', start + 10);
+    assert.ok(start >= 0 && next > start, '#page-home found');
+    const home = html.slice(start, next);
+    for (const href of [`${p}/biab-manicure-kerobokan`, `${p}/nail-art-kerobokan`, `${p}/pedicure-kerobokan`,
+      `${p}/lash-extensions-kerobokan`, '/journal/lash-classic-volume-style-bali', '/journal/lash-extensions-bali-humidity',
+      `${p}/home-service-bali`, `${p}/home-service-bali#services`, `${p}/home-service-bali#pricing`,
+      `${p}/home-service-bali#how-to-book`, salon]) {
+      assert.ok(home.includes(`href="${href}"`), `missing ${href}`);
+    }
+    assert.ok(!html.includes('More on each service:') && !html.includes('Selengkapnya tentang tiap layanan:'));
+  });
+}
+
+// v2.71: home service stops at 10 km. "10 to 15 minutes" (travel time to the
+// studio) is a different fact and is allowed.
+test('no sitemap page and not llms.txt offers home service past 10 km', () => {
+  const inSitemap = new Set(entries.map((e) => e.loc));
+  for (const file of [...htmlFiles.filter((f) => inSitemap.has(fileToUrl(f))), 'llms.txt']) {
+    const hit = /15 ?km|10–15|10 (?:to|sampai) 15(?! (?:minutes|menit))/.exec(readFileSync(file, 'utf8'));
+    assert.equal(hit, null, `${file}: "${hit?.[0]}"`);
+  }
+});
