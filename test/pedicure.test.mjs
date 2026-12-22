@@ -99,8 +99,8 @@ for (const P of PAGES) {
 
   test(`${P.file}: every price shown in a price element has data-idr showing its own amount`, () => {
     const priced = [...main.matchAll(/data-idr="(\d+)">Rp ([\d.]+)</g)];
-    // hero fact 1, menu 4, band fees 3, band minimums 3
-    assert.equal(priced.length, 11);
+    // hero fact 1, menu 4, band fees 2, band minimums 2
+    assert.equal(priced.length, 9);
     for (const [, idr, shown] of priced) assert.equal(+idr, rpToInt(shown));
     // No price outside running text without data-idr: strip FAQ answers and the Good to Know texts, which keep
     // their prices in the sentence word for word, then every "Rp n" must sit right after a data-idr opening tag.
@@ -113,6 +113,17 @@ for (const P of PAGES) {
   test(`${P.file}: band cards are the ones on ${P.hs}`, () => {
     const bands = (s) => /\n {2}<div class="hs-bands">\n[\s\S]*?\n {2}<\/div>\n/.exec(s)[0];
     assert.equal(bands(main), bands(read(P.hs)));
+  });
+
+  test(`${P.file}: every jump button opens a section on the page`, () => {
+    const row = /<div class="jump-row">([\s\S]*?)<\/div>/.exec(main);
+    const ids = [...row[1].matchAll(/<a href="#([^"]+)">/g)].map((m) => m[1]);
+    assert.deepEqual(ids, ['prices', 'dry-or-wet', 'good-to-know', 'home-service', 'reviews', 'questions']);
+    for (const id of ids) assert.equal(html.split(` id="${id}"`).length - 1, 1, `one #${id}`);
+  });
+
+  test(`${P.file}: the manicure link opens the nail salon page`, () => {
+    assert.ok(main.includes(P.lang === 'en' ? '<a href="/nail-salon-kerobokan">a manicure</a>' : '<a href="/id/salon-kuku-kerobokan">manicure</a>'));
   });
 
   test(`${P.file}: FAQPage JSON-LD equals the visible FAQ (ten details, first open)`, () => {

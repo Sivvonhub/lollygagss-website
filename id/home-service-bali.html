@@ -62,7 +62,7 @@
   "@type": "Service",
   "serviceType": "Layanan kuku dan bulu mata ke rumah",
   "name": "Layanan ke Rumah",
-  "description": "Kuku dan bulu mata di vila, rumah atau hotel Anda, sampai 15 km jarak tempuh dari studio di Kerobokan. Harga layanan sama dengan di studio, ditambah satu biaya transport per kunjungan.",
+  "description": "Kuku dan bulu mata di vila, rumah atau hotel Anda, sampai 10 km jarak tempuh dari studio di Kerobokan. Harga layanan sama dengan di studio, ditambah satu biaya transport per kunjungan.",
   "provider": {
     "@id": "https://lollygagss.id/#studio"
   },
@@ -108,15 +108,6 @@
           "name": "Biaya transport layanan ke rumah (5 sampai 10 km)"
         },
         "price": "200000",
-        "priceCurrency": "IDR"
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Biaya transport layanan ke rumah (10 sampai 15 km)"
-        },
-        "price": "300000",
         "priceCurrency": "IDR"
       }
     ]
@@ -192,7 +183,7 @@
       "name": "Perlu booking berapa lama sebelumnya?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Hubungi kami sedini mungkin. Kunjungan 10 sampai 15 km dibooking sehari sebelumnya. Kunjungan di hari yang sama untuk jarak lebih dekat tergantung teknisi yang tersedia, jadi kami konfirmasi via WhatsApp."
+        "text": "Hubungi kami sedini mungkin. Kunjungan di hari yang sama tergantung teknisi yang tersedia, jadi kami konfirmasi via WhatsApp."
       }
     },
     {
@@ -200,7 +191,7 @@
       "name": "Jam berapa saja bisa kunjungan?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Kunjungan mulai antara pukul 10.00 dan 16.00, setiap hari, dan selesai paling lambat pukul 19.00. Kunjungan 10 sampai 15 km mulai paling lambat pukul 14.00."
+        "text": "Kunjungan mulai antara pukul 10.00 dan 16.00, setiap hari, dan selesai paling lambat pukul 19.00."
       }
     },
     {
@@ -208,7 +199,7 @@
       "name": "Berapa total biaya kunjungan saya?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Harga layanan sama dengan di studio, ditambah satu biaya transport per kunjungan: Rp 100.000 sampai 5 km, Rp 200.000 untuk 5 sampai 10 km dan Rp 300.000 untuk 10 sampai 15 km. Tidak ada tambahan pajak atau service charge. Contohnya, Manikur Gel dan Express Gel Pedicure dengan jarak 4 km totalnya Rp 520.000."
+        "text": "Harga layanan sama dengan di studio, ditambah satu biaya transport per kunjungan: Rp 100.000 sampai 5 km dan Rp 200.000 untuk 5 sampai 10 km. Tidak ada tambahan pajak atau service charge. Contohnya, Manikur Gel dan Express Gel Pedicure dengan jarak 4 km totalnya Rp 520.000."
       }
     },
     {
@@ -466,7 +457,7 @@
     .hs-bands { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
     .hs-band { background:var(--white); padding:24px 24px 22px; border-top:4px solid var(--rose); }
     .hs-band-1 { border-top-color:var(--rose-dark); }
-    .hs-band-3 { border-top-color:var(--rose-light); }
+    .hs-band-out { border-top-color:var(--rose-light); }
     .hs-band-dist { font-family:'Jost',sans-serif; font-weight:500; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--black); }
     .hs-band-fee { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:32px; line-height:1.15; color:var(--black); margin-top:8px; }
     .hs-band-per { font-family:'Jost',sans-serif; font-size:12px; letter-spacing:1px; color:var(--gray-dark); margin:2px 0 14px; }
@@ -498,7 +489,7 @@
     .hs-steps li:first-child { border-top:0; }
     .hs-steps li::before { content:counter(hsstep); font-family:'Playfair Display',serif; font-weight:700; font-size:44px; line-height:1; color:var(--rose-light); }
     .hs-steps p { font-family:'Cormorant Garamond',serif; font-size:20.5px; line-height:1.5; font-weight:300; color:var(--white); }
-    .hs-when { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:42px; padding-top:28px; border-top:1px solid var(--gray-dark); }
+    .hs-when { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:42px; padding-top:28px; border-top:1px solid var(--gray-dark); }
     .hs-when-k { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-light); margin-bottom:8px; }
     .hs-when-v { font-family:'Cormorant Garamond',serif; font-size:19.5px; line-height:1.35; color:var(--white); }
     /* 6 Who comes */
@@ -569,6 +560,22 @@
       .hs-close { grid-template-columns:1fr; }
       .hs-close-img { min-height:0; height:auto; aspect-ratio:4/3; }
       .hs-close-panel { padding:44px 24px; }
+    }
+    /* Jump buttons under the hero (Dec 2026). The ids are the sections they open; the margin clears the fixed header. */
+    #services, #pricing, #how-to-book, #who-comes, #reviews, #questions { scroll-margin-top:var(--nav-h); }
+    .hs-hero .lp-hero-copy { min-width:0; }
+    .hs-row-name a { color:inherit; text-decoration:underline; text-decoration-color:var(--rose-light); text-underline-offset:3px; }
+    .jump { margin-top:30px; }
+    .jump-k { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-dark); margin-bottom:12px; }
+    .jump-row { display:flex; flex-wrap:wrap; gap:8px; }
+    .jump-row a { font-family:'Jost',sans-serif; font-size:12px; font-weight:500; letter-spacing:.5px; padding:0 16px; height:40px; display:inline-flex; align-items:center; border:1px solid var(--rose); color:var(--rose-dark); border-radius:100px; text-decoration:none; white-space:nowrap; background:rgba(255,255,255,.55); }
+    .jump-row a:hover { background:var(--rose-dark); color:var(--white); }
+    .jump-row a:focus-visible { outline:2px solid currentColor; outline-offset:-5px; }
+    @media(max-width:768px) {
+      .jump { margin-top:24px; }
+      .jump-row { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin-right:-24px; padding-right:24px; }
+      .jump-row::-webkit-scrollbar { display:none; }
+      .jump-row a { height:44px; flex:none; }
     }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -829,13 +836,24 @@
     <h1 class="section-title">Home Service Kuku dan Bulu Mata di Bali</h1>
     <p class="section-intro">Kuku dan bulu mata dikerjakan di vila, rumah atau hotel Anda, oleh teknisi yang sama dengan di studio kami di Kerobokan. Kami membawa semua alat, lampu dan produk.</p>
     <div class="hs-facts">
-      <div class="hs-fact"><p class="hs-fact-k">Sampai 15 km</p><p class="hs-fact-s">dari studio kami di Kerobokan</p></div>
+      <div class="hs-fact"><p class="hs-fact-k">Sampai 10 km</p><p class="hs-fact-s">dari studio kami di Kerobokan</p></div>
       <div class="hs-fact"><p class="hs-fact-k">Setiap hari</p><p class="hs-fact-s">kunjungan mulai pukul 10.00 sampai 16.00</p></div>
       <div class="hs-fact"><p class="hs-fact-k">Mulai <span data-idr="100000">Rp 100.000</span></p><p class="hs-fact-s">satu biaya transport per kunjungan</p></div>
     </div>
     <div class="lp-cta-row">
       <a class="btn-primary" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20ingin%20booking%20layanan%20ke%20rumah." target="_blank" rel="noopener">Tanya layanan ke rumah via WhatsApp</a>
       <a class="btn-secondary" href="#pricing">Lihat cara hitung harga</a>
+    </div>
+    <div class="jump" role="navigation" aria-label="Di halaman ini">
+      <p class="jump-k">Di halaman ini</p>
+      <div class="jump-row">
+        <a href="#services">Yang kami kerjakan</a>
+        <a href="#pricing">Biaya</a>
+        <a href="#how-to-book">Cara booking</a>
+        <a href="#who-comes">Siapa yang datang</a>
+        <a href="#reviews">Kata klien</a>
+        <a href="#questions">Pertanyaan</a>
+      </div>
     </div>
   </div>
   <figure class="hs-figure hs-figure-hero">
@@ -855,7 +873,7 @@
 </div>
 
 <!-- 01 WHAT WE DO -->
-<div class="svc-section reveal">
+<div class="svc-section reveal" id="services">
   <p class="section-label">01</p>
   <h2 class="section-title">Yang Kami Kerjakan di Rumah</h2>
   <p class="section-intro">Layanan dan harga yang sama dengan di studio.</p>
@@ -869,10 +887,10 @@
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Tangan</h3>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Manikur Gel</span><span class="hs-row-time">1h</span></p><p class="hs-row-price"><span data-idr="195000">Rp 195.000</span></p></div>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Manikur BIAB</span><span class="hs-row-time">1h 30m</span></p><p class="hs-row-price"><span data-idr="325000">Rp 325.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/id/biab-manicure-kerobokan">Manikur BIAB</a></span><span class="hs-row-time">1h 30m</span></p><p class="hs-row-price"><span data-idr="325000">Rp 325.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Ekstensi Tip Gel</span><span class="hs-row-time">1h 30m</span></p><p class="hs-row-price"><span data-idr="325000">Rp 325.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Ekstensi Hard Gel</span><span class="hs-row-time">3h</span></p><p class="hs-row-price"><span data-idr="450000">Rp 450.000</span></p></div>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Nail art, ditambahkan ke layanan gel apa pun</span><span class="hs-row-time">30m sampai 1h 30m</span></p><p class="hs-row-price">mulai <span data-idr="75000">Rp 75.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/id/nail-art-kerobokan">Nail art</a>, ditambahkan ke layanan gel apa pun</span><span class="hs-row-time">30m sampai 1h 30m</span></p><p class="hs-row-price">mulai <span data-idr="75000">Rp 75.000</span></p></div>
       </div>
     </div>
     <div class="hs-menu-card">
@@ -884,7 +902,7 @@
       </picture>
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Kaki dan Pelepasan</h3>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Express Pedicure</span><span class="hs-row-time">30m, kering</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/id/pedicure-kerobokan">Express Pedicure</a></span><span class="hs-row-time">30m, kering</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Express Gel Pedicure</span><span class="hs-row-time">1h 30m, kering</span></p><p class="hs-row-price"><span data-idr="225000">Rp 225.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Pelepasan Gel</span><span class="hs-row-time">30m</span></p><p class="hs-row-price"><span data-idr="75000">Rp 75.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Pelepasan Hard Gel &amp; Ekstensi</span><span class="hs-row-time">45m</span></p><p class="hs-row-price"><span data-idr="100000">Rp 100.000</span></p></div>
@@ -898,7 +916,7 @@
       </picture>
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Bulu Mata</h3>
-        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Bulu Mata Classic</span><span class="hs-row-time">2h</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
+        <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/id/lash-extensions-kerobokan">Bulu Mata Classic</a></span><span class="hs-row-time">2h</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Bulu Mata Volume</span><span class="hs-row-time">2h 30m</span></p><p class="hs-row-price"><span data-idr="350000">Rp 350.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Isi Ulang Bulu Mata Classic</span><span class="hs-row-time">1h, untuk set yang kami pasang</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Isi Ulang Bulu Mata Volume</span><span class="hs-row-time">1h 30m, untuk set yang kami pasang</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
@@ -946,12 +964,12 @@
       <p class="hs-band-areas">Umalas, Berawa, Canggu sekitar Batu Bolong, Legian, Kuta, Denpasar kota, Renon dan Dalung.</p>
       <p class="hs-band-min">Minimal layanan <span data-idr="400000">Rp 400.000</span> per teknisi.</p>
     </div>
-    <div class="hs-band hs-band-3">
-      <p class="hs-band-dist">10 sampai 15 km</p>
-      <p class="hs-band-fee"><span data-idr="300000">Rp 300.000</span></p>
-      <p class="hs-band-per">biaya transport per kunjungan</p>
-      <p class="hs-band-areas">Pererenan dan Echo Beach, Seseh, Sanur, Jimbaran dan sekitar bandara.</p>
-      <p class="hs-band-min">Minimal layanan <span data-idr="600000">Rp 600.000</span> per teknisi. Booking sehari sebelumnya; kunjungan mulai paling lambat pukul 14.00.</p>
+    <div class="hs-band hs-band-out">
+      <p class="hs-band-dist">Lebih dari 10 km</p>
+      <p class="hs-band-fee">Datang ke studio</p>
+      <p class="hs-band-per">Kerobokan Kelod</p>
+      <p class="hs-band-areas">Pererenan, Sanur, Jimbaran, Nusa Dua dan yang lebih jauh.</p>
+      <p class="hs-band-min">Kami tidak melayani kunjungan sejauh ini, tapi silakan datang ke studio kami.</p>
     </div>
   </div>
   <div class="hs-receipts">
@@ -981,13 +999,13 @@
       <a class="btn-white" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20ingin%20booking%20layanan%20ke%20rumah." target="_blank" rel="noopener">Tanya via WhatsApp</a>
     </div>
   </div>
-  <p class="hs-under">Jarak kami hitung dari jarak tempuh di Google Maps, dari studio ke titik lokasi Anda, jadi daftar area di atas hanya gambaran. Kalau total layanan Anda di bawah minimal, Anda bisa menambah layanan atau membayar selisihnya. Lebih dari 15 km, misalnya Nusa Dua, Uluwatu atau Ubud? Silakan datang ke studio kami.</p>
+  <p class="hs-under">Jarak kami hitung dari jarak tempuh di Google Maps, dari studio ke titik lokasi Anda, jadi daftar area di atas hanya gambaran. Kalau total layanan Anda di bawah minimal, Anda bisa menambah layanan atau membayar selisihnya.</p>
   <p class="fx-note" id="fxNote" role="status" hidden></p>
 </div>
 </div>
 
 <!-- 03 HOW TO BOOK -->
-<div class="hs-bg-dark">
+<div class="hs-bg-dark" id="how-to-book">
 <div class="svc-section reveal">
   <div class="hs-book">
     <div class="hs-book-copy">
@@ -1012,14 +1030,13 @@
   <div class="hs-when">
     <div><p class="hs-when-k">Kunjungan mulai</p><p class="hs-when-v">Pukul 10.00 sampai 16.00, setiap hari</p></div>
     <div><p class="hs-when-k">Selesai paling lambat</p><p class="hs-when-v">Pukul 19.00, jadi layanan yang lama dimulai lebih awal</p></div>
-    <div><p class="hs-when-k">Jarak 10 sampai 15 km</p><p class="hs-when-v">Booking sehari sebelumnya, mulai paling lambat pukul 14.00</p></div>
     <div><p class="hs-when-k">Dua teknisi</p><p class="hs-when-v">Selasa sampai Sabtu</p></div>
   </div>
 </div>
 </div>
 
 <!-- 04 WHO COMES -->
-<div class="svc-section hs-who reveal">
+<div class="svc-section hs-who reveal" id="who-comes">
   <figure class="hs-figure">
     <img class="hs-who-img" src="/images/lina-owner-lollygagss-studio-bali.jpg" width="709" height="968" alt="Lina, pemilik dan teknisi kuku di Lollygagss Studio, Kerobokan, Bali" loading="lazy" decoding="async">
     <figcaption class="hs-caption">Lina, pemilik Lollygagss Studio.</figcaption>
@@ -1036,7 +1053,7 @@
 <div class="hs-bg-cream">
 <!-- REVIEWS: filled from /api/reviews by the script near the end of the page. Nothing is typed here:
      if the API fails or has no usable review, only the heading and the gallery link show. -->
-<div class="svc-section hs-reviews-sec reveal">
+<div class="svc-section hs-reviews-sec reveal" id="reviews">
   <h2 class="section-title">Kata Klien</h2>
   <div class="rating-strip" id="hsRating" aria-label="Rating Google" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
@@ -1045,7 +1062,7 @@
 </div>
 
 <!-- FAQ: answers are in the HTML; <details> opens and closes them, with no script. -->
-<div class="faq-section hs-faq reveal">
+<div class="faq-section hs-faq reveal" id="questions">
   <div class="faq-inner">
     <p class="section-label">FAQ</p>
     <h2 class="section-title" style="margin-bottom:28px;">Pertanyaan</h2>
@@ -1053,15 +1070,15 @@
       <div>
         <details class="faq-item" open>
           <summary><h3 class="faq-q">Perlu booking berapa lama sebelumnya?</h3></summary>
-          <div class="faq-a">Hubungi kami sedini mungkin. Kunjungan 10 sampai 15 km dibooking sehari sebelumnya. Kunjungan di hari yang sama untuk jarak lebih dekat tergantung teknisi yang tersedia, jadi kami konfirmasi via WhatsApp.</div>
+          <div class="faq-a">Hubungi kami sedini mungkin. Kunjungan di hari yang sama tergantung teknisi yang tersedia, jadi kami konfirmasi via WhatsApp.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">Jam berapa saja bisa kunjungan?</h3></summary>
-          <div class="faq-a">Kunjungan mulai antara pukul 10.00 dan 16.00, setiap hari, dan selesai paling lambat pukul 19.00. Kunjungan 10 sampai 15 km mulai paling lambat pukul 14.00.</div>
+          <div class="faq-a">Kunjungan mulai antara pukul 10.00 dan 16.00, setiap hari, dan selesai paling lambat pukul 19.00.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">Berapa total biaya kunjungan saya?</h3></summary>
-          <div class="faq-a">Harga layanan sama dengan di studio, ditambah satu biaya transport per kunjungan: Rp 100.000 sampai 5 km, Rp 200.000 untuk 5 sampai 10 km dan Rp 300.000 untuk 10 sampai 15 km. Tidak ada tambahan pajak atau service charge. Contohnya, Manikur Gel dan Express Gel Pedicure dengan jarak 4 km totalnya Rp 520.000.</div>
+          <div class="faq-a">Harga layanan sama dengan di studio, ditambah satu biaya transport per kunjungan: Rp 100.000 sampai 5 km dan Rp 200.000 untuk 5 sampai 10 km. Tidak ada tambahan pajak atau service charge. Contohnya, Manikur Gel dan Express Gel Pedicure dengan jarak 4 km totalnya Rp 520.000.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">Bagaimana kalau total layanan saya di bawah minimal?</h3></summary>
