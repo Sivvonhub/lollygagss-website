@@ -1,3 +1,21 @@
+v2.76 - 24 December 2026
+
+The nail salon pages rebuilt in the layout of the manicure, pedicure and home service pages, in English and Indonesian (/nail-salon-kerobokan and /id/salon-kuku-kerobokan). These are the overview pages: every service with its name, time, price and Book button, and the detail left to each service page.
+
+Layout: blush hero with three facts (from Rp 120.000, open every day 09:00 to 19:00, walk-ins welcome), Book and WhatsApp buttons, the live Google rating line, "On this page" jump buttons and the shopfront photo with a caption. 01 Services and Prices: five cards with a photo (Manicures, Pedicures, Extensions and Removal, Nail Art, Lash Extensions), twenty rows in all, each on the services page's own Fresha link, and links to each service page. 02 Not Sure What to Book?: gel, BIAB or extensions. 03 Good to Know: nails and lashes in one visit, clean tools, travel times from Seminyak, Denpasar, Kuta and Legian with a Get directions link. 04 Home Service: the distance cards copied from the home service page. Live Google reviews with reviews that mention nails first and the line that says so. Ten questions in two columns, the first open. Rose closing panel.
+
+New on the page: prices for both removals, the four nail art services and the five lash services; a link to the manicure page; Legian, Kuta and Denpasar; "you can book both [nails and lashes] for the same visit" (approved by Simon on 23 Dec); the question "Do you do nail art?". The pages now speak as "we": "Message Lina on WhatsApp" is "Ask on WhatsApp" ("Tanya via WhatsApp"), and the line "Lina, the owner, is in the studio every day and every technician works to her standard" is gone. Indonesian page: "technician" is now "teknisi".
+
+Gone from the page: the separate Find Us section (the address is in the questions and Get directions is in the travel text), the long home service paragraph (the distance cards replace it), the "Lashes Too" section (now a price card), one of the two journal links, and the question "What are your prices and how can I pay?" (now "How can I pay?", with the prices in the cards).
+
+Not changed on these pages: the address, title, description, canonical, hreflang, Open Graph and X card tags, the BeautySalon structured data, the beacon, GA4, Clarity, book_click and the wa-opener v2 block. The three WhatsApp lines are the ones the pages had (hero, home service, booking); the closing panel is one more button on the booking line. The Service structured data now lists all twenty services in page order, and the FAQPage structured data equals the ten questions word for word. The hero photo is preloaded at the sizes the new hero uses.
+
+Pictures: images/services/nail-extensions-nude-kerobokan (400, 600, 800 and 1086w, cropped from images/gallery/nude-nail-extensions-bali.jpg), nail-art-abstract-kerobokan (400, 600, 800 and 1200w, from images/gbp/gbp-2026-12-p10-nail-art.jpg) and studio-technician-at-work-kerobokan (400 and 600w, cropped from images/gbp/gbp-2026-12-p9-together.jpg; shown beside the cards on wide screens only), each in avif, webp and jpg. The other pictures were already in images/services.
+
+Checks: npm test 350 pass (316 before; test/nail-salon.test.mjs is new, 34 tests). scripts/check-b5-guards.mjs: only these two pages differ: the page hash, WhatsApp links 4 to 5 (the closing panel) and Fresha links 15 to 26 (a Book button on every row). sync-dates kept both pages at 2026-12-23, so sitemap.xml is unchanged. Browser check at 360, 390, 768, 1024 and 1280 px in both languages: no sideways scroll, no button or link outside a sentence under 44 px on a phone, and on a 390 x 844 phone both hero buttons and the rating line sit above the bottom bar.
+
+Not changed: every other page, prices, times, service names, llms.txt, api/_hit-shared.js (no page added or removed).
+
 v2.75 - 24 December 2026
 
 The manicure, pedicure and home service pages finished, in English and Indonesian (six files): the wording from the December keyword research, the star rating line and review order on the two pages that lacked them, and real photos on the pedicure pages.
