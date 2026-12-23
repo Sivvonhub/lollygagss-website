@@ -1,3 +1,19 @@
+v2.82 - 24 December 2026
+
+Small fixes from the final check of the seven landing pages (Project doc claude/landing-pages-final-check-2026-12-24.md), before the ads start on 1 Jan 2027. Simon said yes to all four on 24 Dec.
+
+1. Hero photo downloaded once, not twice: the BIAB, lash, nail salon and nail art pages, in English and Indonesian (8 files). Each had two preloads for the hero photo, AVIF and WebP, and a browser that reads both fetched both. The WebP preload is gone; the AVIF one stays. The picture tag is unchanged, so a browser without AVIF still gets WebP or JPG. In Chrome at phone size this saves 20 KB (BIAB), 34 KB (lashes), 40 KB (nail art) and 57 KB (nail salon) a visit.
+
+2. Manicure and pedicure pages, English and Indonesian: "Message us on WhatsApp so we can hold both technicians for you." is now "Message us on WhatsApp first so both are free." Indonesian: "Chat kami dulu lewat WhatsApp supaya keduanya tersedia.", the sentence already on the nail salon page. Same reason as v2.80: no promise to hold technicians.
+
+3. BIAB pages: the first paragraph now says where the studio is. English: "BIAB nails are a builder gel overlay on your natural nails: strength without added length, for nails that split, peel or bend before they grow. We are in Kerobokan Kelod, ten to fifteen minutes from Seminyak." Indonesian: "BIAB nails adalah lapisan builder gel yang menguatkan kuku asli tanpa menambah panjang, untuk kuku yang sering patah atau mengelupas. Kami di Kerobokan Kelod, sepuluh sampai lima belas menit dari Seminyak." Reason: "biab seminyak" is an ad keyword and the other three ad pages name Seminyak in their first paragraph. The travel time was already on the page. The hero buttons have not moved. No native speaker has read the Indonesian.
+
+4. English lash page: the search description says "Classic Rp 250.000, Volume Rp 350.000." (was "Rp 250k" and "Rp 350k").
+
+Checks: npm test 455 pass (452 before; test/pre-ads-fixes.test.mjs is new, and the four hero preload tests now expect one preload). scripts/check-b5-guards.mjs: only these 12 pages differ, in the page hash, plus the lash page's description. sync-dates set the six pages with changed text to 2026-12-24 in sitemap.xml. Browser check in Chrome at 360, 390, 768, 1024 and 1280 px in both languages: no sideways scroll, and one hero photo download on each of the eight pages.
+
+Not changed: every other page, prices, times, titles, canonical, hreflang, structured data, WhatsApp lines, Fresha links, GA4, Clarity, book_click, the beacon, the wa-opener block, llms.txt, api/_hit-shared.js.
+
 v2.81 - 24 December 2026
 
 The nail art pages rebuilt in the layout of the other landing pages, in English and Indonesian (/nail-art-kerobokan and /id/nail-art-kerobokan). This is the last of the seven landing pages. It is not an ad page.
