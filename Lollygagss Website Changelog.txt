@@ -1,3 +1,13 @@
+v2.74 - 23 December 2026
+
+One FAQ question and answer replaced on the BIAB, lash extension and pedicure pages, in English and Indonesian. The question that asked for the price now asks what is included; the new answer gives what is included, the time and the price.
+
+New questions: "What is included in a BIAB manicure?" / "Apa yang termasuk dalam Manikur BIAB?"; "What is included in a set of lash extensions?" / "Apa yang termasuk dalam satu set eyelash extension?"; "What is included in a Gel Pedicure?" / "Apa yang termasuk dalam Gel Pedicure?". Each is changed in the visible FAQ and in the FAQPage structured data, word for word the same, in the same position with the same markup. Prices and times match the services pages.
+
+Checks: npm test 270 pass; no test pinned the old text. scripts/check-b5-guards.mjs: only the page hash differs, on these six pages only. sync-dates set these six pages to 2026-12-23, the date v2.73 had already given them, so sitemap.xml is unchanged.
+
+Not changed: everything else on these pages, every other page, llms.txt.
+
 v2.73 - 23 December 2026
 
 Gel manicure landing page in English and Indonesian (/manicure-kerobokan and /id/manicure-kerobokan), linked from the rest of the site.
