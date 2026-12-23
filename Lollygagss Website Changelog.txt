@@ -1,3 +1,23 @@
+v2.77 - 24 December 2026
+
+The lash extension pages rebuilt in the layout of the manicure and nail salon pages, in English and Indonesian (/lash-extensions-kerobokan and /id/lash-extensions-kerobokan). Simon approved the mock-up on 23 Dec.
+
+Layout: blush hero with three facts (from Rp 250.000 for a Classic set, Volume Rp 350.000, infills from Rp 150.000 within three weeks), Book and WhatsApp buttons, the live Google rating line, jump buttons and the volume photo with a caption. 01 Eyelash Extension Prices: two cards with a photo, "Classic and Volume Sets" and "Lash Infills and Removal", five rows on the services page's own Fresha links. 02 Classic or Volume Lashes?: two cards and the "send us a photo" line. 03 Good to Know: Coming From Another Technician, Sensitive Eyes or a Bad Set Before, Before Your Appointment, The Same Technician Each Visit, and travel times from Seminyak, Kuta and Denpasar with a Get directions link. 04 Home Service: the distance cards copied from the home service page. Live Google reviews, with reviews that mention lashes first (lash, eyelash, bulu mata) and a line that says so. Ten questions in two columns, the first open. Rose closing panel.
+
+Wording: "eyelash extensions" opens the intro and is in the price heading; the H1 and title are unchanged. The pages now speak as "we": "Ask Lina on WhatsApp" is "Ask on WhatsApp" ("Tanya via WhatsApp"), and "I'm Lina", "my lash clients" and "Ely and I both do lashes" are gone ("Both of our technicians do lashes, and you can book the same one for your set and every infill after it"). Indonesian page: "technician" is now "teknisi".
+
+Questions: "What is included in a set of lash extensions?" is unchanged word for word and is now first. The other five live questions are unchanged. Four are new, built from text already on the site: "How often do I need a lash infill?", "Can you infill or remove lashes from another salon?", "Do you come to villas and hotels?" and "How can I pay?".
+
+Gone from the page: the "What Lash Extensions Cost in Kerobokan" and "Why Clients Choose Lollygagss for Lashes" sections, the travel table (now one block; the Umalas line is gone), the typed "5.0 on Google" strip and the typed review (now the live feed), and the shopfront photo.
+
+Not changed on these pages: the address, title, description, canonical, hreflang, Open Graph and X card tags, the BeautySalon structured data, the beacon, GA4, Clarity, book_click and the wa-opener v2 block. The hero and booking WhatsApp lines are the ones the pages had; the Home Service band adds the site's usual home service line and the closing panel is one more button on the booking line. The Service structured data lists the same five services; the FAQPage structured data equals the ten questions word for word. The hero photo is preloaded at the sizes the new hero uses.
+
+Pictures: images/services/lash-extensions-closed-eyes-kerobokan (400, 600, 800 and 1200w in avif, webp and jpg, cropped from images/journal/lash-extensions-kerobokan-bali.jpg). The other two were already in images/services.
+
+Checks: npm test 382 pass (350 before; test/lash.test.mjs is new, 32 tests). scripts/check-b5-guards.mjs: only these two pages differ: the page hash and WhatsApp links 3 to 5. sync-dates kept both pages at 2026-12-23, so sitemap.xml is unchanged. Browser check at 360, 390, 768, 1024 and 1280 px in both languages: no sideways scroll, no button or link outside a sentence under 44 px on a phone, and on a 390 x 844 phone both hero buttons and the rating line sit above the bottom bar. Phone page length 10,638 px in English (11,472 before).
+
+Not changed: every other page, prices, times, service names, llms.txt, api/_hit-shared.js.
+
 v2.76 - 24 December 2026
 
 The nail salon pages rebuilt in the layout of the manicure, pedicure and home service pages, in English and Indonesian (/nail-salon-kerobokan and /id/salon-kuku-kerobokan). These are the overview pages: every service with its name, time, price and Book button, and the detail left to each service page.
