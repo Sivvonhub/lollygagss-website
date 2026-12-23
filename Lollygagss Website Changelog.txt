@@ -1,3 +1,21 @@
+v2.73 - 23 December 2026
+
+Gel manicure landing page in English and Indonesian (/manicure-kerobokan and /id/manicure-kerobokan), linked from the rest of the site.
+
+New pages: built from the pedicure pages (same head, beacon, GA4, Clarity, book_click, fonts, nav, footer, phone bar, WhatsApp button, currency script and wa-opener v2). Hero with three facts, a cat eye picture with its price, and a Google rating line; 01 Manicure Prices (Gel and Express cards, five Book buttons on the services pages' own Fresha links); 02 Gel Nails or BIAB?; 03 Good to Know; 04 Home Service with the home service page's distance cards; What Clients Say; ten questions; closing. Service and FAQPage structured data. New classes use the mn- prefix.
+
+Reviews on the new pages: the live feed is read once. Reviews that mention nails come first and others fill the gap, two in all. The hero rating line shows the live rating and count and links to the reviews; with an empty or failed feed nothing is shown. The "most relevant" note is not on these pages, because the order is changed.
+
+Pictures: images/services/manicure-cat-eye-kerobokan (400, 600 and 737w), manicure-gel-nude-kerobokan and manicure-express-kerobokan (400, 600, 800 and 1200w), each in avif, webp and jpg.
+
+Links: Manicure / Nail Gel dan Manicure is first under Our Services / Layanan Kami in the footer of every page with a footer (after Services in the four journal articles' row footer). One line above the BIAB line on both services pages. "a manicure" / "manicure" on the pedicure pages now opens the manicure page. "Gel Manicure" / "Manikur Gel" in the intro on the BIAB pages is a link.
+
+Registered: both pages on the shared page list (HTML_PAGE_PATHS) and in sitemap.xml with hreflang (24 addresses); one line in llms.txt.
+
+Checks: npm test 270 pass, with a new test/manicure.test.mjs. The discoverability, pedicure and wa-opener tests are updated for the new link and page count. sync-dates moved every sitemap lastmod to 2026-12-23 (the footer text changed on every page), and dateModified on the four journal articles. scripts/check-b5-guards.mjs: on existing pages only the page hash differs.
+
+Not changed on existing pages: prices, durations, titles, meta descriptions, WhatsApp lines, tracking, layout, styles, and structured data apart from the four dateModified values.
+
 v2.72 - 22 December 2026
 
 Tracking only, no visible change. The two home service pages are on the page list that the arrival counter and the WhatsApp code saver share, so visits to them are no longer filed under /other; a test now fails when a page is missing from the list. Each WhatsApp click reference also keeps the campaign ID, ad group ID and keyword when the ad's address carries lgc, lgg and lgk. No dates changed.

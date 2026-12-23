@@ -99,8 +99,8 @@ const state = (b) => JSON.parse(b.storage.data.get('lg_wa_ref'));
 const AD_QUERY = '&lgc=111&lgg=222&lgk=test+keyword';
 
 describe('wa-opener v2: the block itself', () => {
-  test('identical block in all 23 pages that carry it, none still on v1', () => {
-    assert.equal(V2_FILES.length, 23);
+  test('identical block in all 25 pages that carry it, none still on v1', () => {
+    assert.equal(V2_FILES.length, 25);
     const blocks = new Set(V2_FILES.map((f) => blockOf(readFileSync(join(ROOT, f), 'utf8'), 'v2')));
     assert.equal(blocks.size, 1);
     for (const f of htmlFiles()) assert.ok(!readFileSync(join(ROOT, f), 'utf8').includes('<!-- wa-opener v1'), f);

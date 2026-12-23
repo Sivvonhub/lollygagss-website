@@ -122,8 +122,8 @@ for (const P of PAGES) {
     for (const id of ids) assert.equal(html.split(` id="${id}"`).length - 1, 1, `one #${id}`);
   });
 
-  test(`${P.file}: the manicure link opens the nail salon page`, () => {
-    assert.ok(main.includes(P.lang === 'en' ? '<a href="/nail-salon-kerobokan">a manicure</a>' : '<a href="/id/salon-kuku-kerobokan">manicure</a>'));
+  test(`${P.file}: the manicure link opens the manicure page`, () => {
+    assert.ok(main.includes(P.lang === 'en' ? '<a href="/manicure-kerobokan">a manicure</a>' : '<a href="/id/manicure-kerobokan">manicure</a>'));
   });
 
   test(`${P.file}: FAQPage JSON-LD equals the visible FAQ (ten details, first open)`, () => {

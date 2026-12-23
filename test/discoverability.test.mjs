@@ -112,23 +112,28 @@ for (const file of ['services.html', 'id/services.html']) {
   });
 }
 
-// v2.70: every page with a footer links to the five service landing pages in
-// its own language (journal articles: the English five).
+// v2.70: every page with a footer links to the service landing pages in its
+// own language (journal articles: the English ones). v2.73 added the manicure
+// page, first in the list.
 const SERVICE_LINKS = {
-  en: ['/biab-manicure-kerobokan', '/nail-art-kerobokan', '/pedicure-kerobokan',
+  en: ['/manicure-kerobokan', '/biab-manicure-kerobokan', '/nail-art-kerobokan', '/pedicure-kerobokan',
     '/lash-extensions-kerobokan', '/nail-salon-kerobokan'],
-  id: ['/id/biab-manicure-kerobokan', '/id/nail-art-kerobokan', '/id/pedicure-kerobokan',
+  id: ['/id/manicure-kerobokan', '/id/biab-manicure-kerobokan', '/id/nail-art-kerobokan', '/id/pedicure-kerobokan',
     '/id/lash-extensions-kerobokan', '/id/salon-kuku-kerobokan'],
 };
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   const footer = /<footer[\s\S]*?<\/footer>/.exec(html)?.[0];
   if (!footer) continue;
-  test(`${file}: footer links to all five service pages`, () => {
+  test(`${file}: footer links to all six service pages, the manicure page first`, () => {
     const lang = file.startsWith('id/') ? 'id' : 'en';
     for (const href of SERVICE_LINKS[lang]) {
       assert.ok(footer.includes(`href="${href}"`), `footer missing ${href}`);
     }
+    const label = lang === 'id' ? 'Nail Gel dan Manicure' : 'Manicure';
+    const at = SERVICE_LINKS[lang].map((href) => footer.indexOf(`href="${href}"`));
+    assert.equal(at[0], Math.min(...at), 'manicure link comes first');
+    assert.ok(footer.includes(`<a href="${SERVICE_LINKS[lang][0]}">${label}</a>`), 'manicure link text');
   });
 }
 
