@@ -257,7 +257,8 @@ test('services and BIAB pages link to the manicure page in their own language', 
   for (const [file, link] of [
     ['services.html', 'href="/manicure-kerobokan">Gel manicure in Kerobokan: prices and what to know →</a>'],
     ['id/services.html', 'href="/id/manicure-kerobokan">Nail gel di Kerobokan: harga dan penjelasan →</a>'],
-    ['biab-manicure-kerobokan.html', 'href="/manicure-kerobokan" style="color:var(--rose-dark);">Gel Manicure</a> at Rp 195.000'],
-    ['id/biab-manicure-kerobokan.html', 'href="/id/manicure-kerobokan" style="color:var(--rose-dark);">Manikur Gel</a> Rp 195.000'],
+    // v2.78: on the rebuilt BIAB pages the link is in the "Choose a Gel Manicure" card.
+    ['biab-manicure-kerobokan.html', '<a class="journal-card-link" href="/manicure-kerobokan">See the manicure page</a>'],
+    ['id/biab-manicure-kerobokan.html', '<a class="journal-card-link" href="/id/manicure-kerobokan">Lihat halaman manicure</a>'],
   ]) assert.equal(read(file).split(link).length - 1, 1, file);
 });
