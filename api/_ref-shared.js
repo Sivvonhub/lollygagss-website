@@ -25,8 +25,11 @@
 // Stored per record: reference, click ID exactly as received and its type,
 // any other click IDs on the same URL, landing path (bucketed against the
 // beacon's allow-list), page language, arrival time (visitor's clock), saved
-// time (server clock), attempt number, test flag, bot flag. No IP address,
-// user agent, country, referrer or anything else about the person.
+// time (server clock), attempt number, test flag, bot flag. Only when the ad's
+// address carried them (lgc, lgg, lgk), an "ad" object with any of: c campaign
+// ID, g ad group ID, k the advertiser's keyword (not what the person typed).
+// No IP address, user agent, country, referrer, search query or anything else
+// about the person.
 
 import { timingSafeEqual } from 'node:crypto';
 import { bucketPath, makassarDateKey } from './_hit-shared.js';
@@ -43,12 +46,17 @@ export const TTL_SECONDS = 100 * 24 * 60 * 60;
 export const DAILY_CAP = 2000; // new non-test records per WITA day
 export const TEST_DAILY_CAP = 200; // new test (bcn=test) records per WITA day
 export const MAX_ATTEMPTS = 5;
-export const MAX_BODY = 4096; // three click IDs of up to 512 characters still fit
+export const MAX_BODY = 4096; // three click IDs of up to 512 characters plus full-length ad fields still fit
 export const REPORT_CHUNK = 200; // references per pipelined lookup request
 export const KEY_PREFIX = 'wref';
 
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
-const ALLOWED_KEYS = new Set(['r', 'k', 'c', 'ids', 'p', 'l', 't', 'a', 'n']);
+const ALLOWED_KEYS = new Set(['r', 'k', 'c', 'ids', 'p', 'l', 't', 'a', 'n', 'ad']);
+// Optional ad fields. The inline wa-opener v2 block uses the same patterns
+// (test/wa-opener.test.mjs checks both sides agree).
+const AD_KEYS = ['c', 'g', 'k'];
+const AD_ID_RE = /^[0-9]{1,20}$/;
+const AD_KEYWORD_RE = /^[a-z0-9 .&'+_-]{1,80}$/;
 
 export const refKey = (r) => `${KEY_PREFIX}:${r}`;
 export const dayKey = (day, test) => `${KEY_PREFIX}:${test ? 'tday' : 'day'}:${day}`;
@@ -83,6 +91,17 @@ export function refFor(type, clickId) {
   return r;
 }
 
+// ad: { c: campaign ID, g: ad group ID, k: keyword }, one to three of them.
+function validAd(ad) {
+  if (!ad || typeof ad !== 'object' || Array.isArray(ad)) return false;
+  const keys = Object.keys(ad);
+  if (!keys.length || !keys.every((key) => AD_KEYS.includes(key) && typeof ad[key] === 'string')) return false;
+  if ('c' in ad && !AD_ID_RE.test(ad.c)) return false;
+  if ('g' in ad && !AD_ID_RE.test(ad.g)) return false;
+  if ('k' in ad && (!AD_KEYWORD_RE.test(ad.k) || /^ | $|  /.test(ad.k))) return false;
+  return true;
+}
+
 // Validates a parsed save body. Rejects (never cleans) anything unexpected,
 // because the endpoint is public. Returns { ok: true, rec } or { ok: false, error }.
 export function validateSave(o) {
@@ -105,9 +124,12 @@ export function validateSave(o) {
   if (t !== 0 && t !== 1) return { ok: false, error: 'bad test flag' };
   if (typeof a !== 'string' || !ISO_RE.test(a) || !Number.isFinite(Date.parse(a))) return { ok: false, error: 'bad time' };
   if (!Number.isInteger(n) || n < 1 || n > MAX_ATTEMPTS) return { ok: false, error: 'bad attempt' };
+  if ('ad' in o && !validAd(o.ad)) return { ok: false, error: 'bad ad fields' };
   const cleanIds = {};
   for (const key of CLICK_TYPES) if (key in ids) cleanIds[key] = ids[key];
-  return { ok: true, rec: { r, k, c, ids: cleanIds, p: bucketPath(p), l, t, a, n } };
+  const rec = { r, k, c, ids: cleanIds, p: bucketPath(p), l, t, a, n };
+  if ('ad' in o) rec.ad = o.ad;
+  return { ok: true, rec };
 }
 
 // The arrival time comes from the visitor's clock. A value more than a day
@@ -201,11 +223,15 @@ export function isAuthorized(req, secret) {
 }
 
 function present(rec) {
+  const ad = rec.ad || {};
   return {
     ref: rec.r,
     clickId: rec.c,
     type: rec.k,
     allClickIds: rec.ids,
+    campaignId: ad.c ?? null,
+    adGroupId: ad.g ?? null,
+    keyword: ad.k ?? null,
     landingPath: rec.p,
     lang: rec.l,
     arrivedUtc: rec.a,

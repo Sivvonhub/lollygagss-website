@@ -70,6 +70,9 @@ async function save(redis, b, { ua = UA, raw, method = 'POST' } = {}) {
   return res;
 }
 
+const AD = { c: '111', g: '222', k: 'test keyword' };
+const storedRecord = (redis) => JSON.parse([...redis.hashes.values()][0].get('gclid:TEST-REF-CHECK'));
+
 describe('/api/r save', () => {
   test('ad arrival record is saved with the agreed fields only, 100-day TTL', async () => {
     const redis = makeFakeRedis();
@@ -88,10 +91,12 @@ describe('/api/r save', () => {
   });
 
   test('no IP, user agent or country stored anywhere', async () => {
-    const redis = makeFakeRedis();
-    await save(redis, body());
-    const everything = JSON.stringify([...redis.hashes].map(([k, h]) => [k, [...h]])) + JSON.stringify([...redis.sets].map(([k, s]) => [k, [...s]]));
-    for (const bad of ['203.0.113.9', 'iPhone', 'Mozilla', '"AU"']) assert.ok(!everything.includes(bad), bad);
+    for (const over of [{}, { ad: AD }]) {
+      const redis = makeFakeRedis();
+      assert.equal((await save(redis, body(over))).statusCode, 200);
+      const everything = JSON.stringify([...redis.hashes].map(([k, h]) => [k, [...h]])) + JSON.stringify([...redis.sets].map(([k, s]) => [k, [...s]]));
+      for (const bad of ['203.0.113.9', 'iPhone', 'Mozilla', '"AU"']) assert.ok(!everything.includes(bad), bad);
+    }
   });
 
   test('bcn=test record is flagged and kept in the test day set', async () => {
@@ -192,6 +197,54 @@ describe('/api/r save', () => {
     assert.equal(res.statusCode, 200);
   });
 
+  test('three 512-character click IDs plus full-length ad fields fit the body limit', async () => {
+    const redis = makeFakeRedis();
+    const g = 'g'.repeat(512), b = 'b'.repeat(512), w = 'w'.repeat(512);
+    const ad = { c: '1'.repeat(20), g: '2'.repeat(20), k: 'k'.repeat(80) };
+    const res = await save(redis, { ...body({ c: g, p: '/' + 'x'.repeat(199) }), ids: { gclid: g, gbraid: b, wbraid: w }, ad });
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(JSON.parse([...redis.hashes.values()][0].get('gclid:' + g)).ad, ad);
+  });
+
+  test('ad fields: all three, or any one, are stored as sent', async () => {
+    for (const ad of [AD, { c: '111' }, { g: '222' }, { k: 'test keyword' }]) {
+      const redis = makeFakeRedis();
+      assert.equal((await save(redis, body({ ad }))).statusCode, 200);
+      const { ad: storedAd, ...rest } = storedRecord(redis);
+      assert.deepEqual(storedAd, ad);
+      const plain = makeFakeRedis();
+      await save(plain, body());
+      assert.deepEqual(rest, storedRecord(plain)); // nothing else changes
+    }
+  });
+
+  test('no ad fields: stored keys exactly as before', async () => {
+    const redis = makeFakeRedis();
+    assert.equal((await save(redis, body())).statusCode, 200);
+    assert.deepEqual(Object.keys(storedRecord(redis)), ['r', 'k', 'c', 'ids', 'p', 'l', 't', 'a', 'n', 'bot', 's']);
+  });
+
+  test('malformed ad fields are rejected with "bad ad fields", nothing written', async () => {
+    const redis = makeFakeRedis();
+    const bad = [
+      ['111'], 'c=111', {}, null, 1,
+      { ...AD, x: '1' },
+      { c: '12a' }, { c: 111 }, { c: '' },
+      { g: '2'.repeat(21) },
+      { k: 'k'.repeat(81) }, { k: 'Nail salon' }, { k: 'nail <b' }, { k: 'nail  salon' },
+      { k: ' nail' }, { k: 'nail ' }, { k: ' ' }, { k: '' }, { k: 'nail\n' }, { k: ['nail'] }, { k: null },
+      { ...AD, c: '12a' }, // one bad field refuses the whole record
+    ];
+    for (const ad of bad) {
+      const res = await save(redis, body({ ad }));
+      assert.equal(res.statusCode, 400, JSON.stringify(ad));
+      assert.deepEqual(res.body, { ok: 0, error: 'bad ad fields' }, JSON.stringify(ad));
+    }
+    assert.equal(redis.hashes.size, 0);
+    assert.equal(redis.sets.size, 0);
+    assert.equal(redis.log.length, 0);
+  });
+
   test('a Buffer body (text/plain read as bytes) is accepted', async () => {
     const redis = makeFakeRedis();
     const res = await save(redis, null, { raw: Buffer.from(JSON.stringify(body())) });
@@ -263,7 +316,7 @@ describe('/api/ref-report lookup', () => {
     assert.equal(res.body.count, 1);
     assert.equal(res.body.records[0].clickId, 'REALCLICK1');
     assert.deepEqual(Object.keys(res.body.records[0]).sort(),
-      ['allClickIds', 'arrivedUtc', 'attempt', 'bot', 'clickId', 'landingPath', 'lang', 'ref', 'savedUtc', 'savedWitaDate', 'test', 'type']);
+      ['adGroupId', 'allClickIds', 'arrivedUtc', 'attempt', 'bot', 'campaignId', 'clickId', 'keyword', 'landingPath', 'lang', 'ref', 'savedUtc', 'savedWitaDate', 'test', 'type']);
     assert.deepEqual(res.body.cappedByDay, { '2026-12-06': 3 });
     assert.deepEqual(res.body.cappedTestByDay, {});
     redis.sets.set(cappedKey('2026-12-06', true), new Set(['gclid:t1', 'gclid:t2']));
@@ -282,6 +335,21 @@ describe('/api/ref-report lookup', () => {
     assert.equal(res.body.found, true);
     assert.equal(res.body.records[0].clickId, 'TEST-REF-CHECK');
     assert.equal(res.body.records[0].test, 1);
+  });
+
+  test('lookup and days report show campaign, ad group and keyword, null when absent', async () => {
+    const redis = makeFakeRedis();
+    await save(redis, body({ c: 'ALLTHREE', ad: AD }));
+    await save(redis, body({ c: 'ONLYGROUP', ad: { g: '222' } }));
+    await save(redis, body({ c: 'NOAD' }));
+    const want = { ALLTHREE: ['111', '222', 'test keyword'], ONLYGROUP: [null, '222', null], NOAD: [null, null, null] };
+    const shown = (r) => [r.campaignId, r.adGroupId, r.keyword];
+    const report = (await lookup(redis, { days: '7' })).body.records;
+    assert.equal(report.length, 3);
+    for (const [c, fields] of Object.entries(want)) {
+      assert.deepEqual(shown(report.find((r) => r.clickId === c)), fields);
+      assert.deepEqual(shown((await lookup(redis, { ref: refFor('gclid', c) })).body.records[0]), fields);
+    }
   });
 
   test('a ref that was never saved is reported as not found', async () => {

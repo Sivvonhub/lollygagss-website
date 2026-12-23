@@ -168,3 +168,32 @@ The owner answered questions 1 to 4 of the earlier list in the second review (se
 - **Preview database:** whether Preview shares production Redis could not be checked. The first real save happens on production in Phase 2.
 - **Upstash plan limits:** not visible from this session.
 - **Real browser test:** Chromium was only run on the served HTML with the network intercepted, not against the live preview.
+
+## 9. 22 Dec 2026: page list and ad fields (v2.72)
+
+The sections above describe the first release and are left as written. This one records what v2.72 adds.
+
+**Page list.** `/home-service-bali` and `/id/home-service-bali` are in `HTML_PAGE_PATHS` (`api/_hit-shared.js`), so a record from those pages keeps its landing path instead of `/other`. `test/page-list.test.mjs` fails when an HTML page, a sitemap page or a vercel.json rewrite is missing from the list, or when an entry is stale. Records and counts already saved under `/other` stay there.
+
+**New optional field `ad`** in the `/api/r` body and the stored record, read from the landing address:
+
+| Key | URL parameter | Meaning | Rule | Shown in `/api/ref-report` as |
+|---|---|---|---|---|
+| `c` | `lgc` | campaign ID | 1 to 20 digits | `campaignId` |
+| `g` | `lgg` | ad group ID | 1 to 20 digits | `adGroupId` |
+| `k` | `lgk` | the advertiser's keyword | 1 to 80 of a-z, 0-9, space and `. & ' + _ -`; no leading, trailing or double space | `keyword` |
+
+- **Page:** the keyword is lower-cased and its spaces tidied, then checked. A missing or odd value is left out and the rest are kept. With none, there is no `ad` key and the body is the same as before. Retries and queued clicks send the same `ad`. The same click ID again keeps the stored record.
+- **Server:** checks and never cleans. An `ad` that is not a plain object with one to three of these keys, or a value that breaks its rule, is refused with 400 `bad ad fields` and nothing is written. A body with no `ad` saves as before, so pages cached before this release keep working.
+- **Report:** the three fields are null when absent.
+- **Unchanged:** the reference, the opening lines, the 4,096 body limit and what is never stored (IP address, user agent, country, referrer, search query).
+- **Left out by the rule:** a keyword with an accent, comma, slash, quote or bracket is not saved; the two IDs still are.
+
+**Results**
+
+- `npm test`: 235 pass, 0 fail (213 before): 5 new in page-list, 5 in ref, 12 in wa-opener.
+- Page and server agree on one shared list of 20 tidy sample values, and the server accepts whatever the page sends from untidy input.
+- Block identical in all 23 pages, sha256 prefix `948c3d2f05fc`.
+- Guard compare against main at 8dea217: PASS, 24 files, all counts and hashes identical outside the wa-opener block.
+- `scripts/sync-dates.mjs`: no dates changed.
+- Headless Chromium on both home service pages, local files with the network intercepted: one save request, no page errors, WhatsApp links identical with and without the parameters.

@@ -34,7 +34,7 @@ function isAuthorized(req) {
 }
 
 // Builds one day's report from a bounded set of keys: the path index (at
-// most 13 known paths + "/other") gives total/paid/bot/test keys per path,
+// most 31 known paths + "/other") gives total/paid/bot/test keys per path,
 // and the ect buckets are a fixed 5-value list — no keyspace scan needed.
 async function buildDayReport(date) {
   const paths = await redis.smembers(indexKey(date));
