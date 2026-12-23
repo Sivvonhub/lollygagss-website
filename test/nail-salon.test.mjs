@@ -40,7 +40,7 @@ const PAGES = [
     links: ['/manicure-kerobokan', '/biab-manicure-kerobokan', '/pedicure-kerobokan', '/nail-art-kerobokan', '/lash-extensions-kerobokan', '/home-service-bali'],
     friend: {
       head: 'Coming With a Friend?', villa: '/home-service-bali',
-      body: 'Book the same start time and we will do your nails side by side, one technician each. You each pay the normal price for your own service, with no extra fee. Two technicians work Tuesday to Saturday. Message us on WhatsApp first so we can hold both for you. Three or four of you? We look after two at a time, or we can come to your villa.',
+      body: 'Come at the same time and we will do your nails side by side, one technician each. You each pay the normal price for your own service, with no extra fee. Two technicians work Tuesday to Saturday. Message us on WhatsApp first so both are free. Three or four of you? We look after two at a time, or we can come to your villa.',
       q: 'Can two of us have our nails done at the same time?',
       a: 'Yes, Tuesday to Saturday, one technician each, at no extra fee. Message us on WhatsApp first so both are free. On Sunday and Monday one technician works, so you would go one after the other.',
     },
@@ -72,7 +72,7 @@ const PAGES = [
     links: ['/id/manicure-kerobokan', '/id/biab-manicure-kerobokan', '/id/pedicure-kerobokan', '/id/nail-art-kerobokan', '/id/lash-extensions-kerobokan', '/id/home-service-bali'],
     friend: {
       head: 'Datang Bersama Teman?', villa: '/id/home-service-bali',
-      body: 'Pesan jam mulai yang sama dan kuku Anda berdua kami kerjakan berdampingan, masing-masing dengan satu teknisi. Masing-masing membayar harga normal untuk layanannya sendiri, tanpa biaya tambahan. Dua teknisi bekerja Selasa sampai Sabtu. Chat kami dulu lewat WhatsApp supaya kami bisa mengosongkan jadwal kedua teknisi untuk Anda. Datang bertiga atau berempat? Kami melayani dua orang sekaligus, atau kami bisa datang ke vila Anda.',
+      body: 'Datang pada jam yang sama dan kuku Anda berdua kami kerjakan berdampingan, masing-masing dengan satu teknisi. Masing-masing membayar harga normal untuk layanannya sendiri, tanpa biaya tambahan. Dua teknisi bekerja Selasa sampai Sabtu. Chat kami dulu lewat WhatsApp supaya keduanya tersedia. Datang bertiga atau berempat? Kami melayani dua orang sekaligus, atau kami bisa datang ke vila Anda.',
       q: 'Bisa kuku kami berdua dikerjakan pada waktu yang sama?',
       a: 'Bisa, Selasa sampai Sabtu, masing-masing dengan satu teknisi, tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia. Hari Minggu dan Senin hanya satu teknisi yang bekerja, jadi Anda dikerjakan bergantian.',
     },
@@ -221,6 +221,8 @@ for (const P of PAGES) {
     assert.equal(decode(blocks[1][2]), P.friend.body);
     assert.equal(blocks[1][2].split(`<a href="${P.friend.villa}">`).length - 1, 1, 'the villa words open the home service page');
     assert.doesNotMatch(blocks[1][2], /wa\.me/, 'no new WhatsApp link: those are part of the tracking');
+    // v2.80: come at the same time and message first; no promise to book first or to hold both technicians.
+    assert.doesNotMatch(decode(blocks[1][2]), /Book the same start time|hold both|Pesan jam mulai|mengosongkan jadwal/);
     const qa = [...main.matchAll(/<h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>/g)].map((m) => [decode(m[1]), decode(m[2])]);
     assert.deepEqual(qa[7], [P.friend.q, P.friend.a], 'straight after the manicure and pedicure question');
     const text = decode(blocks[1][2]) + ' ' + P.friend.a;

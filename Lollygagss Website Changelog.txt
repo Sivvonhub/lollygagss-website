@@ -1,3 +1,9 @@
+v2.80 - 24 December 2026
+
+Nail salon pages: two sentences of the "Coming With a Friend?" block reworded (Simon, 24 Dec: "Go with your suggestions"). "Book the same start time and we will do your nails side by side, one technician each." is now "Come at the same time and we will do your nails side by side, one technician each." "Message us on WhatsApp first so we can hold both for you." is now "Message us on WhatsApp first so both are free." The same in Indonesian ("Datang pada jam yang sama ...", "Chat kami dulu lewat WhatsApp supaya keduanya tersedia."). Reason: the block told people to book before it told them to message first, the booking route for pairs is not decided, and "hold both" promised a hold with no deposit. The question and its answer are unchanged, so the FAQPage structured data is unchanged.
+
+Checks: npm test 418 pass. scripts/check-b5-guards.mjs: only the two pages' hashes differ. sync-dates kept both pages at 2026-12-24. No native speaker has read the Indonesian.
+
 v2.79 - 24 December 2026
 
 Nail salon pages (/nail-salon-kerobokan and /id/salon-kuku-kerobokan): a "Coming With a Friend?" block in Good to Know and one new question, from the group bookings review (claude/group-bookings-page-review-2026-12.md). No group page is built. Reason: 7 of 54 WhatsApp enquiries since 1 Nov were for two or more people, 6 of them for exactly two, and no page said two friends can be done at the same time in the studio.
