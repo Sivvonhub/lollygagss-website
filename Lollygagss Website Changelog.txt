@@ -1,3 +1,23 @@
+v2.83 - 24 December 2026
+
+Wrong facts and old wording fixed on the four journal guides, plus small fixes on four other pages (Project doc claude/fable-brief-wrong-facts-2026-12-24.md). Simon answered each item himself on 24 Dec. No redesign.
+
+1. BIAB guide (journal/biab-bali): the "At your next visit" row is out of the comparison table and the rebalance sentence is gone, because the menu has no BIAB rebalance or refill. The page now says BIAB usually lasts three to four weeks and a gel manicure two to three, and the structured data answer says to come back at three to four weeks. Travel times are now about fifteen minutes from Seminyak and Legian, and thirty or more from Canggu. The lines about strip rents, "one of our most requested" and "Nine times out of ten" are gone. The three description tags say Rp 325.000 and fifteen minutes from Seminyak. The title, og and X titles and the Article headline are unchanged: the new title is not chosen.
+
+2. Gel, BIAB or extensions guide (journal/gel-biab-extensions-bali): "Can be refilled as nail grows" is gone. Fixed prices no longer say "From" (Gel Manicure, BIAB, Gel Tip Extensions). The Gel Extensions option card keeps "From Rp 325.000", because it covers Gel Tip and Hard Gel. Three lines that spoke for Lina now say "we" or "us". The studio is "about fifteen minutes from Seminyak and Legian". The closing box now mentions home service, with a link.
+
+3. Lash humidity guide (journal/lash-extensions-bali-humidity): "refill" is "infill" in all seven places, the word on the menu.
+
+4. Both lash guides: "Home service" in the closing box links to /home-service-bali. On all three pages with that link it takes the colour of the text around it, because the browser's default blue could not be read on the dark box.
+
+5. Related cards on the four guides: "how to book with Lina" is "how to book".
+
+6. Services, English and Indonesian: the three description tags write prices in full (Rp 325.000, Rp 195.000, Rp 250.000). Journal list: " -- honest guides" is ": honest guides" in the description. 404 page: "404 · Page not found".
+
+Checks: npm test 455 pass. scripts/check-b5-guards.mjs: only these 8 pages differ, in the page hash, plus the description on four of them. sync-dates set the four guides to 2026-12-24. Chrome on a private copy at 390 and 1280 px: no sideways scroll and no script errors on the eight pages.
+
+Not changed: the landing pages, titles, canonical, hreflang, page addresses, WhatsApp lines, Book links, GA4, Clarity, book_click, the arrival counter, llms.txt.
+
 v2.82 - 24 December 2026
 
 Small fixes from the final check of the seven landing pages (Project doc claude/landing-pages-final-check-2026-12-24.md), before the ads start on 1 Jan 2027. Simon said yes to all four on 24 Dec.
