@@ -442,6 +442,8 @@
       .hs-faq summary { min-height:44px; align-items:center; }
       .hs-faq .faq-a { margin-top:4px; padding-bottom:8px; }
     }
+    /* Good to Know and Who Comes titles are headings (v2.75); the look is the label's, unchanged. */
+    h3.hs-who-k { font-weight:400; }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
@@ -782,10 +784,10 @@
 <div class="svc-section reveal" id="good-to-know">
   <p class="section-label">03</p>
   <h2 class="section-title">Good to Know</h2>
-  <div class="hs-who-b"><p class="hs-who-k">Manicure and Pedicure Together</p><p class="hs-who-t">Book a manicure and <a href="/pedicure-kerobokan">a pedicure</a> for the same time and two of us will work together, one on your hands and one on your feet. There is no extra fee. Message us on WhatsApp so we can hold both technicians for you.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Nail Art on Top</p><p class="hs-who-t">Cat eye or glitter across the full set is <span class="mn-nw">Rp 75.000</span> and takes about 30 minutes more. For drawn designs, see <a href="/nail-art-kerobokan">nail art prices</a>.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Clean Tools</p><p class="hs-who-t">We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Coming From Seminyak</p><p class="hs-who-t">We are on a quiet side street just off Teuku Umar Barat in Kerobokan Kelod, ten to fifteen minutes from Seminyak by scooter or car, depending on traffic.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Mani Pedi Together</h3><p class="hs-who-t">Book a manicure and <a href="/pedicure-kerobokan">a pedicure</a> for the same time and two of us will work together, one on your hands and one on your feet. There is no extra fee. Message us on WhatsApp so we can hold both technicians for you.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Nail Art on Top</h3><p class="hs-who-t">Cat eye or glitter across the full set is <span class="mn-nw">Rp 75.000</span> and takes about 30 minutes more. For drawn designs, see <a href="/nail-art-kerobokan">nail art prices</a>.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Clean Tools</h3><p class="hs-who-t">We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Coming From Seminyak, Kuta or Denpasar</h3><p class="hs-who-t">We are on a quiet side street just off Teuku Umar Barat in Kerobokan Kelod. Seminyak is ten to fifteen minutes away by scooter or car, Denpasar about fifteen, and Kuta or Legian fifteen to twenty, depending on traffic.</p></div>
 </div>
 
 <!-- 04 HOME SERVICE: the band cards are copied from home-service-bali.html. -->
@@ -831,6 +833,7 @@
   <h2 class="section-title">What Clients Say</h2>
   <div class="rating-strip" id="hsRating" aria-label="Google rating" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
+  <p class="hs-under" id="hsReviewsNote" hidden>Google&#39;s most relevant reviews. Those that mention nails are shown first.</p>
   <a class="journal-card-link" href="/#gallery">See our work in the gallery</a>
 </div>
 
@@ -1075,7 +1078,7 @@
 </script>
 
 <!-- Live Google reviews for this page: the rating, the count and two reviews all come from one /api/reviews call,
-     which also fills the star rating line in the hero. Reviews that mention nails go first, in feed order.
+     which also fills the star rating line in the hero. Reviews that mention nails go first, in feed order, and the line under the cards says so.
      Nothing is typed into the page. If the API fails or has no usable review, the block shows only its heading
      and the gallery link. Built with DOM methods, so review text is never parsed as HTML. -->
 <script>
@@ -1083,7 +1086,7 @@
   var T = {"score": " on Google", "count": " reviews", "link": "Read on Google", "rated": "Rated ", "outOf": " out of 5, ", "google": " Google reviews", "see": ". See reviews on this page"};
   var NAILS = /\b(?:nail|manicure|manikur|biab|kuku|kutek)|\bgel\b/i;
   var MAPS = 'https://www.google.com/maps/place/?q=place_id:ChIJHTK4hLlH0i0RMqbSXuaV1XY';
-  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), line = document.getElementById('mnRating');
+  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), line = document.getElementById('mnRating'), note = document.getElementById('hsReviewsNote');
   if (!box || !strip || !window.fetch) return;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function stars(r) { var n = Math.round(r); return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); }
@@ -1131,7 +1134,7 @@
       card.appendChild(link);
       box.appendChild(card);
     });
-    strip.hidden = false; box.hidden = false;
+    strip.hidden = false; box.hidden = false; if (note) note.hidden = false;
   }).catch(function () {});
 })();
 </script>

@@ -1,8 +1,8 @@
 // Pedicure pages (Dec 2026 rebuild in the home service layout): one H1, the
 // four Book buttons on the same Fresha URLs as before, every shown price with
 // data-idr and equal to services.html, the ten FAQ items equal to the FAQPage
-// JSON-LD, the three pictures with alt text in the page's language, and no
-// em dash.
+// JSON-LD, the three pictures (real photos since v2.75) with alt text in the
+// page's language, and no em dash.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -32,9 +32,9 @@ const PAGES = [
     lang: 'en', file: 'pedicure-kerobokan.html', services: 'services.html', base: 'en-GB', book: 'Book',
     h1: 'Pedicure in Kerobokan',
     alts: {
-      'pedicure-basin-kerobokan': 'A copper foot bath with frangipani flowers, rolled white towels and sliced lime',
-      'pedicure-express-dry-kerobokan': 'A rolled white towel, a nail file, a buffer, nail vitamin oil and a frangipani flower on a wooden table',
-      'pedicure-classic-soak-kerobokan': 'Warm water poured from a white kettle into a copper foot bath',
+      'pedicure-foot-soak-kerobokan': 'Feet in a foot soak with frangipani flowers at Lollygagss Studio, Kerobokan Bali',
+      'pedicure-white-gel-kerobokan': 'Toenails in white gel colour after a pedicure at Lollygagss Studio, Kerobokan Bali',
+      'pedicure-french-tips-kerobokan': 'Toenails in a nude gel colour with white French tips at Lollygagss Studio, Kerobokan Bali',
     },
     hs: 'home-service-bali.html',
   },
@@ -42,9 +42,9 @@ const PAGES = [
     lang: 'id', file: 'id/pedicure-kerobokan.html', services: 'id/services.html', base: 'id', book: 'Pesan',
     h1: 'Pedicure di Kerobokan',
     alts: {
-      'pedicure-basin-kerobokan': 'Baskom rendam kaki tembaga dengan bunga kamboja, handuk putih yang digulung dan irisan jeruk nipis',
-      'pedicure-express-dry-kerobokan': 'Handuk putih yang digulung, kikir kuku, buffer, minyak vitamin kuku dan bunga kamboja di atas meja kayu',
-      'pedicure-classic-soak-kerobokan': 'Air hangat dituang dari ketel putih ke baskom rendam kaki tembaga',
+      'pedicure-foot-soak-kerobokan': 'Kaki direndam di baskom dengan bunga kamboja di Lollygagss Studio, Kerobokan Bali',
+      'pedicure-white-gel-kerobokan': 'Kuku kaki dengan warna gel putih setelah pedicure di Lollygagss Studio, Kerobokan Bali',
+      'pedicure-french-tips-kerobokan': 'Kuku kaki dengan warna gel nude dan French tips putih di Lollygagss Studio, Kerobokan Bali',
     },
     hs: 'id/home-service-bali.html',
   },
@@ -99,8 +99,8 @@ for (const P of PAGES) {
 
   test(`${P.file}: every price shown in a price element has data-idr showing its own amount`, () => {
     const priced = [...main.matchAll(/data-idr="(\d+)">Rp ([\d.]+)</g)];
-    // hero fact 1, menu 4, band fees 2, band minimums 2
-    assert.equal(priced.length, 9);
+    // hero fact 1, menu 4, the Classic card's photo note 1 (v2.75), band fees 2, band minimums 2
+    assert.equal(priced.length, 10);
     for (const [, idr, shown] of priced) assert.equal(+idr, rpToInt(shown));
     // No price outside running text without data-idr: strip FAQ answers and the Good to Know texts, which keep
     // their prices in the sentence word for word, then every "Rp n" must sit right after a data-idr opening tag.
@@ -143,7 +143,7 @@ for (const P of PAGES) {
     assert.deepEqual(imgs.map((m) => m[1]), Object.keys(P.alts));
     for (const [, name, alt, rest] of imgs) {
       assert.equal(alt, P.alts[name], `${name} alt`);
-      if (name === 'pedicure-basin-kerobokan') { assert.match(rest, /fetchpriority="high"/); assert.doesNotMatch(rest, /loading=/); }
+      if (name === 'pedicure-foot-soak-kerobokan') { assert.match(rest, /fetchpriority="high"/); assert.doesNotMatch(rest, /loading=/); }
       else assert.match(rest, /loading="lazy"/);
     }
     const refs = new Set([...main.matchAll(/\/images\/services\/pedicure-[a-z-]+-\d+w\.(?:jpg|webp|avif)/g)].map((m) => m[0]));

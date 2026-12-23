@@ -175,7 +175,7 @@
       {
         "@type": "Question",
         "name": "Bisa manicure dan pedicure sekaligus?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Dua technician mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Dua teknisi mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia."}
       },
       {
         "@type": "Question",
@@ -442,6 +442,8 @@
       .hs-faq summary { min-height:44px; align-items:center; }
       .hs-faq .faq-a { margin-top:4px; padding-bottom:8px; }
     }
+    /* Good to Know and Who Comes titles are headings (v2.75); the look is the label's, unchanged. */
+    h3.hs-who-k { font-weight:400; }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
@@ -782,10 +784,10 @@
 <div class="svc-section reveal" id="good-to-know">
   <p class="section-label">03</p>
   <h2 class="section-title">Perlu Diketahui</h2>
-  <div class="hs-who-b"><p class="hs-who-k">Meni Pedi Sekaligus</p><p class="hs-who-t">Pesan manicure dan <a href="/id/pedicure-kerobokan">pedicure</a> untuk jam yang sama, dan dua technician akan mengerjakannya bersamaan, satu untuk tangan dan satu untuk kaki. Tidak ada biaya tambahan. Hubungi kami lewat WhatsApp supaya kedua technician bisa disiapkan untuk Anda.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Tambah Nail Art</p><p class="hs-who-t">Cat eye atau glitter di seluruh kuku <span class="mn-nw">Rp 75.000</span>, dengan tambahan waktu sekitar 30 menit. Untuk lukis tangan, lihat <a href="/id/nail-art-kerobokan">harga nail art</a>.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Alat yang Bersih</p><p class="hs-who-t">Kikir dan buffer selalu baru untuk setiap klien dan hanya dipakai sekali. Alat logam dibersihkan dengan alkohol dan dimasukkan ke kabinet UV setiap selesai dipakai.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Dari Seminyak</p><p class="hs-who-t">Kami di jalan kecil yang tenang, masuk sedikit dari Teuku Umar Barat di Kerobokan Kelod, sepuluh sampai lima belas menit dari Seminyak naik motor atau mobil, tergantung lalu lintas.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Meni Pedi Sekaligus</h3><p class="hs-who-t">Pesan manicure dan <a href="/id/pedicure-kerobokan">pedicure</a> untuk jam yang sama, dan dua teknisi akan mengerjakannya bersamaan, satu untuk tangan dan satu untuk kaki. Tidak ada biaya tambahan. Hubungi kami lewat WhatsApp supaya kedua teknisi bisa disiapkan untuk Anda.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Tambah Nail Art</h3><p class="hs-who-t">Cat eye atau glitter di seluruh kuku <span class="mn-nw">Rp 75.000</span>, dengan tambahan waktu sekitar 30 menit. Untuk lukis tangan, lihat <a href="/id/nail-art-kerobokan">harga nail art</a>.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Alat yang Bersih</h3><p class="hs-who-t">Kikir dan buffer selalu baru untuk setiap klien dan hanya dipakai sekali. Alat logam dibersihkan dengan alkohol dan dimasukkan ke kabinet UV setiap selesai dipakai.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Nail Gel Dekat Denpasar dan Seminyak</h3><p class="hs-who-t">Kami di jalan kecil yang tenang, masuk sedikit dari Teuku Umar Barat di Kerobokan Kelod. Dari Denpasar sekitar lima belas menit, dari Seminyak sepuluh sampai lima belas menit, dan dari Kuta atau Legian lima belas sampai dua puluh menit naik motor atau mobil, tergantung lalu lintas.</p></div>
 </div>
 
 <!-- 04 HOME SERVICE: the band cards are copied from id/home-service-bali.html. -->
@@ -831,6 +833,7 @@
   <h2 class="section-title">Kata Klien</h2>
   <div class="rating-strip" id="hsRating" aria-label="Rating Google" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
+  <p class="hs-under" id="hsReviewsNote" hidden>Ulasan paling relevan dari Google. Yang menyebut kuku ditampilkan lebih dulu.</p>
   <a class="journal-card-link" href="/id#gallery">Lihat hasil kerja kami di galeri</a>
 </div>
 
@@ -865,7 +868,7 @@
       <div>
         <details class="faq-item">
           <summary><h3 class="faq-q">Bisa manicure dan pedicure sekaligus?</h3></summary>
-          <div class="faq-a">Bisa. Dua technician mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia.</div>
+          <div class="faq-a">Bisa. Dua teknisi mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">Bisa nail gel di rumah atau vila?</h3></summary>
@@ -1075,7 +1078,7 @@
 </script>
 
 <!-- Live Google reviews for this page: the rating, the count and two reviews all come from one /api/reviews call,
-     which also fills the star rating line in the hero. Reviews that mention nails go first, in feed order.
+     which also fills the star rating line in the hero. Reviews that mention nails go first, in feed order, and the line under the cards says so.
      Nothing is typed into the page. If the API fails or has no usable review, the block shows only its heading
      and the gallery link. Built with DOM methods, so review text is never parsed as HTML. -->
 <script>
@@ -1083,7 +1086,7 @@
   var T = {"score": " di Google", "count": " ulasan", "link": "Baca di Google", "rated": "Rating ", "outOf": " dari 5, ", "google": " ulasan Google", "see": ". Lihat ulasan di halaman ini"};
   var NAILS = /\b(?:nail|manicure|manikur|biab|kuku|kutek)|\bgel\b/i;
   var MAPS = 'https://www.google.com/maps/place/?q=place_id:ChIJHTK4hLlH0i0RMqbSXuaV1XY';
-  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), line = document.getElementById('mnRating');
+  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), line = document.getElementById('mnRating'), note = document.getElementById('hsReviewsNote');
   if (!box || !strip || !window.fetch) return;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function stars(r) { var n = Math.round(r); return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); }
@@ -1131,7 +1134,7 @@
       card.appendChild(link);
       box.appendChild(card);
     });
-    strip.hidden = false; box.hidden = false;
+    strip.hidden = false; box.hidden = false; if (note) note.hidden = false;
   }).catch(function () {});
 })();
 </script>

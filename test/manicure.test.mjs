@@ -36,6 +36,7 @@ const PAGES = [
       'manicure-gel-nude-kerobokan': 'Gel manicure in one glossy nude pink at Lollygagss Studio, Kerobokan Bali',
       'manicure-express-kerobokan': 'Natural nails after an Express Manicure with no polish at Lollygagss Studio, Kerobokan Bali',
     },
+    note: 'Google&#39;s most relevant reviews. Those that mention nails are shown first.',
     count: '86 Google reviews', aria: 'Rated 5.0 out of 5, 86 Google reviews. See reviews on this page',
   },
   {
@@ -52,6 +53,7 @@ const PAGES = [
       'manicure-gel-nude-kerobokan': 'Nail gel satu warna nude pink mengilap di Lollygagss Studio, Kerobokan Bali',
       'manicure-express-kerobokan': 'Kuku alami setelah Express Manicure tanpa gel polish di Lollygagss Studio, Kerobokan Bali',
     },
+    note: 'Ulasan paling relevan dari Google. Yang menyebut kuku ditampilkan lebih dulu.',
     count: '86 ulasan Google', aria: 'Rating 5.0 dari 5, 86 ulasan Google. Lihat ulasan di halaman ini',
   },
 ];
@@ -79,8 +81,8 @@ async function runReviews(html, feed) {
     appendChild(c) { this.children.push(c); return c; },
     setAttribute(k, v) { this.attrs[k] = v; },
   });
-  const els = { hsReviews: make('div'), hsRating: make('div'), mnRating: make('div') };
-  els.hsReviews.hidden = true; els.hsRating.hidden = true;
+  const els = { hsReviews: make('div'), hsRating: make('div'), mnRating: make('div'), hsReviewsNote: make('p') };
+  els.hsReviews.hidden = true; els.hsRating.hidden = true; els.hsReviewsNote.hidden = true;
   let calls = 0;
   const fetch = async () => { calls += 1; return { ok: feed !== null, json: async () => feed }; };
   const sandbox = { document: { getElementById: (id) => els[id] ?? null, createElement: make }, fetch };
@@ -208,7 +210,8 @@ for (const P of PAGES) {
     assert.ok(main.includes('<div class="mn-rating" id="mnRating"></div>'));
     assert.doesNotMatch(main, /\b5[.,]0\b|\d+ (?:Google reviews|reviews|ulasan)|★/);
     assert.ok(!html.includes('—'), 'no em dash');
-    assert.ok(!html.includes('hsReviewsNote'), 'no "most relevant" note');
+    // v2.75: the line under the review cards says how they are chosen. It starts hidden and has no rating or count in it.
+    assert.ok(main.includes(`<p class="hs-under" id="hsReviewsNote" hidden>${P.note}</p>`), 'the note under the reviews');
   });
 
   test(`${P.file}: reviews that mention nails come first, others fill the gap`, async () => {
@@ -225,7 +228,7 @@ for (const P of PAGES) {
   });
 
   test(`${P.file}: rating line reads the live feed`, async () => {
-    const { mnRating, hsRating, hsReviews } = await runReviews(html, feedOf(LASH, NAIL1));
+    const { mnRating, hsRating, hsReviews, hsReviewsNote } = await runReviews(html, feedOf(LASH, NAIL1));
     assert.equal(mnRating.children.length, 1);
     const a = mnRating.children[0];
     assert.equal(a.href, '#reviews');
@@ -234,15 +237,17 @@ for (const P of PAGES) {
     assert.equal(a.children[0].attrs['aria-hidden'], 'true');
     assert.equal(hsRating.hidden, false);
     assert.equal(hsReviews.hidden, false);
+    assert.equal(hsReviewsNote.hidden, false, 'the note shows with the reviews');
   });
 
   test(`${P.file}: an empty or failed feed shows nothing`, async () => {
     for (const feed of [feedOf(), { rating: 0, user_ratings_total: 0, reviews: [] }, { error: 'x' }, null]) {
-      const { mnRating, hsRating, hsReviews } = await runReviews(html, feed);
+      const { mnRating, hsRating, hsReviews, hsReviewsNote } = await runReviews(html, feed);
       assert.equal(mnRating.children.length, 0);
       assert.equal(hsReviews.children.length, 0);
       assert.equal(hsRating.hidden, true);
       assert.equal(hsReviews.hidden, true);
+      assert.equal(hsReviewsNote.hidden, true, 'no note without reviews');
     }
   });
 }

@@ -178,17 +178,17 @@ for (const P of PAGES) {
     assert.ok(checked >= 6, `prices and times in the text were found (${checked})`);
   });
 
-  test(`${P.file}: FAQPage JSON-LD equals the visible FAQ (details markup, 18 items)`, () => {
+  test(`${P.file}: FAQPage JSON-LD equals the visible FAQ (details markup, 15 items)`, () => {
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     const faq = blocks.find((b) => b['@type'] === 'FAQPage');
     assert.ok(faq, 'FAQPage block');
     const visible = [...html.matchAll(/<details class="faq-item"( open)?>\s*<summary><h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)]
       .map((m) => [decode(m[2]), decode(m[3])]);
-    assert.equal(visible.length, 18, 'eighteen questions');
-    assert.equal((html.match(/class="faq-item"/g) || []).length, 18, 'every FAQ item parsed');
+    assert.equal(visible.length, 15, 'fifteen questions (v2.75: three that repeated the Who Comes cards were cut)');
+    assert.equal((html.match(/class="faq-item"/g) || []).length, 15, 'every FAQ item parsed');
     assert.equal((html.match(/<details class="faq-item" open>/g) || []).length, 1, 'only the first question is open');
     assert.ok(/<details class="faq-item" open>/.test(html.slice(0, html.indexOf('<details class="faq-item">'))), 'the open one is first');
-    assert.equal(faq.mainEntity.length, 18);
+    assert.equal(faq.mainEntity.length, 15);
     assert.deepEqual(faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]), visible);
   });
 
