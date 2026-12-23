@@ -1,3 +1,23 @@
+v2.75 - 24 December 2026
+
+The manicure, pedicure and home service pages finished, in English and Indonesian (six files): the wording from the December keyword research, the star rating line and review order on the two pages that lacked them, and real photos on the pedicure pages.
+
+All six files: the Good to Know and Who Comes titles are now h3 headings with the same look as before. A line under the review cards says how they are chosen ("Google's most relevant reviews. Those that mention nails are shown first." / "Ulasan paling relevan dari Google. Yang menyebut kuku ditampilkan lebih dulu."; on the home service pages nails or lashes). It shows only when the reviews load. The manicure pages had no such line.
+
+Pedicure and home service pages: the manicure page's star rating line under the hero buttons, filled by the page's one /api/reviews call, with its height reserved. Reviews that mention nails or pedicures (home service: nails or lashes) go first, in feed order. The unused second review script (data-live-review-count, with no element on the page) is removed. The manicure page's 44px tap areas for the review links, the gallery link and the questions are copied to these four files.
+
+Manicure pages: "Mani Pedi Together"; the last Good to Know card now gives travel times from Seminyak, Denpasar, Kuta and Legian ("Coming From Seminyak, Kuta or Denpasar" / "Nail Gel Dekat Denpasar dan Seminyak"). The times are the ones already on the lash and BIAB pages.
+
+Pedicure pages: three real photos replace the generated pictures: the foot soak (hero), white gel toes (Express card) and French tips (Classic card). The Classic card carries a note that French tips are nail art and cost extra, from Rp 150.000 (Nail Art: Simple on the services page). English intro names the dry, wet and gel pedicure; headings "Pedicure Prices" / "Harga Pedicure"; "Nail Gel Kaki"; a fourth Good to Know card with the travel times. The 36 generated picture files (pedicure-basin, pedicure-express-dry, pedicure-classic-soak) are deleted; no page uses them.
+
+Home service pages: description and hero intro now name home service nails, nail art, manicures, pedicures and eyelash extensions ("Mobile" is gone); Indonesian H1 "Home Service Nail Art dan Eyelash Extension di Bali" (the title is unchanged); the third service card is headed "Eyelash Extensions" / "Eyelash Extension"; the Feet and Removals card shows the white gel photo. Three questions that repeated the Who Comes cards word for word are removed from the page and the FAQPage structured data (who will come, clean tools, what to have ready): 18 questions become 15.
+
+Indonesian manicure and pedicure pages: "technician" is now "teknisi", "Gel Removal" is "Pelepasan Gel" and "villa" is "vila", as on the Indonesian price list. Where a changed line is a question or answer, the FAQPage structured data changes with it.
+
+Checks: npm test 316 pass (270 before; test/finish-three-pages.test.mjs is new, and the pedicure, home service and manicure tests are updated). scripts/check-b5-guards.mjs: on these six pages the page hash differs, and on the two home service pages the meta description too; nothing else. Every WhatsApp line, Fresha link, title, canonical, price and the wa-opener block are unchanged. Checked at 360, 390, 768, 1024 and 1280px with a stand-in review feed: no sideways scroll, both hero buttons above the phone bar at 390 x 844, nothing moves when the rating line loads, and a failed feed shows no line, cards or note. sync-dates left sitemap.xml unchanged (these six pages already carry 2026-12-23).
+
+Not changed: every other page, titles, prices, times, service names, the home service distance cards, llms.txt.
+
 v2.74 - 23 December 2026
 
 One FAQ question and answer replaced on the BIAB, lash extension and pedicure pages, in English and Indonesian. The question that asked for the price now asks what is included; the new answer gives what is included, the time and the price.

@@ -169,16 +169,16 @@
       {
         "@type": "Question",
         "name": "Bisa melepas gel yang lama?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Gel Removal Rp 75.000, sekitar 30 menit. Tambahkan saat memesan."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Pelepasan Gel Rp 75.000, sekitar 30 menit. Tambahkan saat memesan."}
       },
       {
         "@type": "Question",
         "name": "Bisa manicure dan pedicure sekaligus?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Dua technician mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Dua teknisi mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia."}
       },
       {
         "@type": "Question",
-        "name": "Bisa pedicure di rumah atau villa?",
+        "name": "Bisa pedicure di rumah atau vila?",
         "acceptedAnswer": {"@type": "Answer", "text": "Bisa, khusus pedikur kering (Express Pedicure dan Express Gel Pedicure). Pedikur basah dilakukan di studio."}
       },
       {
@@ -418,6 +418,29 @@
       .jump-row::-webkit-scrollbar { display:none; }
       .jump-row a { height:44px; flex:none; }
     }
+    /* Star rating line (v2.75), as on the manicure page: filled from /api/reviews. The height is reserved, so nothing moves when it loads or if it never does. */
+    .mn-rating { min-height:20px; margin-top:18px; }
+    .mn-rating a { display:inline-flex; align-items:center; gap:9px; height:20px; font-family:'Jost',sans-serif; font-size:14px; line-height:20px; color:var(--black); text-decoration:none; white-space:nowrap; }
+    .mn-rating a:focus-visible { outline:2px solid var(--rose-dark); outline-offset:4px; }
+    .mn-stars { color:var(--rose); font-size:16px; letter-spacing:3px; }
+    .mn-score { font-weight:500; }
+    .mn-count { text-decoration:underline; text-underline-offset:3px; }
+    @media(max-width:768px) {
+      /* 44px tap area: the rating line's box is 44px tall, so its text still sits 18px under the buttons. */
+      .mn-rating { min-height:44px; margin-top:6px; }
+      .mn-rating a { height:44px; }
+      .mn-rating + .jump { margin-top:12px; }
+      /* 44px tap areas for the links and questions, as on the manicure page. */
+      main .journal-card-link, main .hs-review-link, main .hs-review-head a { display:inline-flex; align-items:center; min-height:44px; padding:0; }
+      .hs-faq .faq-item { padding:8px 0; }
+      .hs-faq summary { min-height:44px; align-items:center; }
+      .hs-faq .faq-a { margin-top:4px; padding-bottom:8px; }
+    }
+    /* Good to Know and Who Comes titles are headings (v2.75); the look is the label's, unchanged. */
+    h3.hs-who-k { font-weight:400; }
+    /* Photo note at the foot of a price card (v2.75). */
+    .pd-photo-note { font-family:'Jost',sans-serif; font-size:12.5px; line-height:1.5; color:var(--gray-dark); padding:12px 22px 16px; margin-top:auto; border-top:1px solid var(--gray-light); }
+    .pd-photo-note [data-idr] { white-space:nowrap; }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
@@ -648,10 +671,10 @@
 </div>
 
 <main>
-<!-- PLACEHOLDER IMAGES (pedicure page, Dec 2026): the three pictures are generated images, not photos of the studio,
-     its clients or its work. Replace them with real pedicure photos when they exist, using the same crops:
-     images/services/pedicure-basin-kerobokan (hero, 4:5), images/services/pedicure-express-dry-kerobokan (Express card, 4:3)
-     and images/services/pedicure-classic-soak-kerobokan (Classic card, 4:3). The caption is real text, not part of the image. -->
+<!-- PICTURES (pedicure page, v2.75): the three pictures are real photos of the studio's work, in place of the generated
+     placeholders: images/services/pedicure-foot-soak-kerobokan (hero, 4:5), images/services/pedicure-white-gel-kerobokan
+     (Express card, 4:3) and images/services/pedicure-french-tips-kerobokan (Classic card, 4:3). French tips are nail art
+     and cost extra, so the Classic card carries a note that says so. The caption is real text, not part of the image. -->
 <!-- HERO -->
 <div class="hs-bg-blush">
 <div class="lp-hero hs-hero">
@@ -668,6 +691,8 @@
       <a class="btn-primary" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Pesan Pedicure</a>
       <a class="btn-secondary" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20pesan%20pedicure." target="_blank" rel="noopener">Tanya via WhatsApp</a>
     </div>
+    <!-- Star rating line: empty here, filled by the reviews script near the end of the page. -->
+    <div class="mn-rating" id="mnRating"></div>
     <div class="jump" role="navigation" aria-label="Di halaman ini">
       <p class="jump-k">Di halaman ini</p>
       <div class="jump-row">
@@ -682,13 +707,13 @@
   </div>
   <figure class="hs-figure hs-figure-hero">
     <picture>
-      <source type="image/avif" srcset="/images/services/pedicure-basin-kerobokan-400w.avif 400w, /images/services/pedicure-basin-kerobokan-600w.avif 600w, /images/services/pedicure-basin-kerobokan-800w.avif 800w, /images/services/pedicure-basin-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 152px) * 0.45), 427px">
-      <source type="image/webp" srcset="/images/services/pedicure-basin-kerobokan-400w.webp 400w, /images/services/pedicure-basin-kerobokan-600w.webp 600w, /images/services/pedicure-basin-kerobokan-800w.webp 800w, /images/services/pedicure-basin-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 152px) * 0.45), 427px">
-      <img class="lp-hero-img hs-portrait" src="/images/services/pedicure-basin-kerobokan-800w.jpg"
-           srcset="/images/services/pedicure-basin-kerobokan-400w.jpg 400w, /images/services/pedicure-basin-kerobokan-600w.jpg 600w, /images/services/pedicure-basin-kerobokan-800w.jpg 800w, /images/services/pedicure-basin-kerobokan-1200w.jpg 1200w"
+      <source type="image/avif" srcset="/images/services/pedicure-foot-soak-kerobokan-400w.avif 400w, /images/services/pedicure-foot-soak-kerobokan-600w.avif 600w, /images/services/pedicure-foot-soak-kerobokan-800w.avif 800w, /images/services/pedicure-foot-soak-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 152px) * 0.45), 427px">
+      <source type="image/webp" srcset="/images/services/pedicure-foot-soak-kerobokan-400w.webp 400w, /images/services/pedicure-foot-soak-kerobokan-600w.webp 600w, /images/services/pedicure-foot-soak-kerobokan-800w.webp 800w, /images/services/pedicure-foot-soak-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 152px) * 0.45), 427px">
+      <img class="lp-hero-img hs-portrait" src="/images/services/pedicure-foot-soak-kerobokan-800w.jpg"
+           srcset="/images/services/pedicure-foot-soak-kerobokan-400w.jpg 400w, /images/services/pedicure-foot-soak-kerobokan-600w.jpg 600w, /images/services/pedicure-foot-soak-kerobokan-800w.jpg 800w, /images/services/pedicure-foot-soak-kerobokan-1200w.jpg 1200w"
            sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 152px) * 0.45), 427px"
            width="1200" height="1500"
-           alt="Baskom rendam kaki tembaga dengan bunga kamboja, handuk putih yang digulung dan irisan jeruk nipis"
+           alt="Kaki direndam di baskom dengan bunga kamboja di Lollygagss Studio, Kerobokan Bali"
            fetchpriority="high" decoding="async">
     </picture>
     <figcaption class="hs-caption">Seharian berdiri? Duduk saja. Biar kami yang urus.</figcaption>
@@ -699,17 +724,17 @@
 <!-- 01 THE FOUR PEDICURES -->
 <div class="svc-section reveal" id="prices">
   <p class="section-label">01</p>
-  <h2 class="section-title">Empat Pilihan Pedicure</h2>
+  <h2 class="section-title">Harga Pedicure</h2>
   <div class="hs-menu pd-menu">
     <div class="hs-menu-card">
       <picture>
-        <source type="image/avif" srcset="/images/services/pedicure-express-dry-kerobokan-400w.avif 400w, /images/services/pedicure-express-dry-kerobokan-600w.avif 600w, /images/services/pedicure-express-dry-kerobokan-800w.avif 800w, /images/services/pedicure-express-dry-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
-        <source type="image/webp" srcset="/images/services/pedicure-express-dry-kerobokan-400w.webp 400w, /images/services/pedicure-express-dry-kerobokan-600w.webp 600w, /images/services/pedicure-express-dry-kerobokan-800w.webp 800w, /images/services/pedicure-express-dry-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
-        <img class="hs-menu-img" src="/images/services/pedicure-express-dry-kerobokan-800w.jpg"
-             srcset="/images/services/pedicure-express-dry-kerobokan-400w.jpg 400w, /images/services/pedicure-express-dry-kerobokan-600w.jpg 600w, /images/services/pedicure-express-dry-kerobokan-800w.jpg 800w, /images/services/pedicure-express-dry-kerobokan-1200w.jpg 1200w"
+        <source type="image/avif" srcset="/images/services/pedicure-white-gel-kerobokan-400w.avif 400w, /images/services/pedicure-white-gel-kerobokan-600w.avif 600w, /images/services/pedicure-white-gel-kerobokan-800w.avif 800w, /images/services/pedicure-white-gel-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
+        <source type="image/webp" srcset="/images/services/pedicure-white-gel-kerobokan-400w.webp 400w, /images/services/pedicure-white-gel-kerobokan-600w.webp 600w, /images/services/pedicure-white-gel-kerobokan-800w.webp 800w, /images/services/pedicure-white-gel-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
+        <img class="hs-menu-img" src="/images/services/pedicure-white-gel-kerobokan-800w.jpg"
+             srcset="/images/services/pedicure-white-gel-kerobokan-400w.jpg 400w, /images/services/pedicure-white-gel-kerobokan-600w.jpg 600w, /images/services/pedicure-white-gel-kerobokan-800w.jpg 800w, /images/services/pedicure-white-gel-kerobokan-1200w.jpg 1200w"
              sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px"
              width="1200" height="900"
-             alt="Handuk putih yang digulung, kikir kuku, buffer, minyak vitamin kuku dan bunga kamboja di atas meja kayu"
+             alt="Kuku kaki dengan warna gel putih setelah pedicure di Lollygagss Studio, Kerobokan Bali"
              loading="lazy" decoding="async">
       </picture>
       <div class="hs-menu-body">
@@ -721,13 +746,13 @@
     </div>
     <div class="hs-menu-card">
       <picture>
-        <source type="image/avif" srcset="/images/services/pedicure-classic-soak-kerobokan-400w.avif 400w, /images/services/pedicure-classic-soak-kerobokan-600w.avif 600w, /images/services/pedicure-classic-soak-kerobokan-800w.avif 800w, /images/services/pedicure-classic-soak-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
-        <source type="image/webp" srcset="/images/services/pedicure-classic-soak-kerobokan-400w.webp 400w, /images/services/pedicure-classic-soak-kerobokan-600w.webp 600w, /images/services/pedicure-classic-soak-kerobokan-800w.webp 800w, /images/services/pedicure-classic-soak-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
-        <img class="hs-menu-img" src="/images/services/pedicure-classic-soak-kerobokan-800w.jpg"
-             srcset="/images/services/pedicure-classic-soak-kerobokan-400w.jpg 400w, /images/services/pedicure-classic-soak-kerobokan-600w.jpg 600w, /images/services/pedicure-classic-soak-kerobokan-800w.jpg 800w, /images/services/pedicure-classic-soak-kerobokan-1200w.jpg 1200w"
+        <source type="image/avif" srcset="/images/services/pedicure-french-tips-kerobokan-400w.avif 400w, /images/services/pedicure-french-tips-kerobokan-600w.avif 600w, /images/services/pedicure-french-tips-kerobokan-800w.avif 800w, /images/services/pedicure-french-tips-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
+        <source type="image/webp" srcset="/images/services/pedicure-french-tips-kerobokan-400w.webp 400w, /images/services/pedicure-french-tips-kerobokan-600w.webp 600w, /images/services/pedicure-french-tips-kerobokan-800w.webp 800w, /images/services/pedicure-french-tips-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px">
+        <img class="hs-menu-img" src="/images/services/pedicure-french-tips-kerobokan-800w.jpg"
+             srcset="/images/services/pedicure-french-tips-kerobokan-400w.jpg 400w, /images/services/pedicure-french-tips-kerobokan-600w.jpg 600w, /images/services/pedicure-french-tips-kerobokan-800w.jpg 800w, /images/services/pedicure-french-tips-kerobokan-1200w.jpg 1200w"
              sizes="(max-width: 768px) calc(100vw - 50px), (max-width: 1100px) calc((100vw - 120px) / 2), 490px"
              width="1200" height="900"
-             alt="Air hangat dituang dari ketel putih ke baskom rendam kaki tembaga"
+             alt="Kuku kaki dengan warna gel nude dan French tips putih di Lollygagss Studio, Kerobokan Bali"
              loading="lazy" decoding="async">
       </picture>
       <div class="hs-menu-body">
@@ -736,6 +761,7 @@
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Classic Pedicure</span><span class="hs-row-time">1h</span><span class="pd-row-desc">Pedikur basah. Rendam kaki, pembersihan, pembentukan, perawatan kutikula, perawatan kapalan dan tumit, dan minyak vitamin, diakhiri pijat kaki dan betis. Tanpa gel polish.</span></p><p class="hs-row-price"><span data-idr="225000">Rp 225.000</span><a class="btn-book-row" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A26423237&pId=2869775&dppub=true" target="_blank" rel="noopener">Pesan</a></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Gel Pedicure</span><span class="hs-row-time">1h 45m</span><span class="pd-row-desc">Pedikur basah dengan warna gel. Semua yang ada di Classic Pedicure, termasuk rendam kaki, perawatan kapalan dan tumit, serta pijat kaki dan betis, diakhiri warna gel.</span></p><p class="hs-row-price"><span data-idr="300000">Rp 300.000</span><a class="btn-book-row" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A26423238&pId=2869775&dppub=true" target="_blank" rel="noopener">Pesan</a></p></div>
       </div>
+      <p class="pd-photo-note">Foto: warna gel dengan French tips. French tips adalah nail art dan dikenakan biaya terpisah, mulai <span data-idr="150000">Rp 150.000</span>.</p>
     </div>
   </div>
   <p class="fx-note" id="fxNote" role="status" hidden></p>
@@ -757,9 +783,10 @@
 <div class="svc-section reveal" id="good-to-know">
   <p class="section-label">03</p>
   <h2 class="section-title">Perlu Diketahui</h2>
-  <div class="hs-who-b"><p class="hs-who-k">Gel untuk Kuku Kaki</p><p class="hs-who-t">Warna gel di kuku kaki biasanya bertahan tiga minggu sampai satu bulan. Kalau masih ada gel di kuku Anda, tambahkan Gel Removal (Rp 75.000, 30 menit) saat memesan. Harganya sama untuk kuku kaki dan kuku tangan.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Alat yang Bersih</p><p class="hs-who-t">Kikir dan buffer selalu baru untuk setiap klien dan hanya dipakai sekali. Alat logam dibersihkan dengan alkohol dan dimasukkan ke kabinet UV setiap selesai dipakai.</p></div>
-  <div class="hs-who-b"><p class="hs-who-k">Tangan dan Kaki Sekaligus</p><p class="hs-who-t">Waktu Anda terbatas? Pesan <a href="/id/manicure-kerobokan">manicure</a> dan pedicure untuk jam yang sama, dan dua technician akan mengerjakannya bersamaan, satu untuk tangan dan satu untuk kaki. Tidak ada biaya tambahan. Hubungi kami lewat WhatsApp supaya kedua technician bisa disiapkan untuk Anda.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Nail Gel Kaki</h3><p class="hs-who-t">Nail gel di kuku kaki biasanya bertahan tiga minggu sampai satu bulan. Kalau masih ada gel di kuku Anda, tambahkan Pelepasan Gel (Rp 75.000, 30 menit) saat memesan. Harganya sama untuk kuku kaki dan kuku tangan.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Alat yang Bersih</h3><p class="hs-who-t">Kikir dan buffer selalu baru untuk setiap klien dan hanya dipakai sekali. Alat logam dibersihkan dengan alkohol dan dimasukkan ke kabinet UV setiap selesai dipakai.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Tangan dan Kaki Sekaligus</h3><p class="hs-who-t">Waktu Anda terbatas? Pesan <a href="/id/manicure-kerobokan">manicure</a> dan pedicure untuk jam yang sama, dan dua teknisi akan mengerjakannya bersamaan, satu untuk tangan dan satu untuk kaki. Tidak ada biaya tambahan. Hubungi kami lewat WhatsApp supaya kedua teknisi bisa disiapkan untuk Anda.</p></div>
+  <div class="hs-who-b"><h3 class="hs-who-k">Pedicure Dekat Denpasar dan Seminyak</h3><p class="hs-who-t">Kami di jalan kecil yang tenang, masuk sedikit dari Teuku Umar Barat di Kerobokan Kelod. Dari Denpasar sekitar lima belas menit, dari Seminyak sepuluh sampai lima belas menit, dan dari Kuta atau Legian lima belas sampai dua puluh menit naik motor atau mobil, tergantung lalu lintas.</p></div>
 </div>
 
 <!-- 04 HOME SERVICE: the band cards are copied from id/home-service-bali.html. -->
@@ -805,7 +832,7 @@
   <h2 class="section-title">Kata Klien</h2>
   <div class="rating-strip" id="hsRating" aria-label="Rating Google" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
-  <p class="hs-under" id="hsReviewsNote" hidden>Ulasan paling relevan dari Google.</p>
+  <p class="hs-under" id="hsReviewsNote" hidden>Ulasan paling relevan dari Google. Yang menyebut kuku ditampilkan lebih dulu.</p>
   <a class="journal-card-link" href="/id#gallery">Lihat hasil kerja kami di galeri</a>
 </div>
 
@@ -834,16 +861,16 @@
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">Bisa melepas gel yang lama?</h3></summary>
-          <div class="faq-a">Bisa. Gel Removal Rp 75.000, sekitar 30 menit. Tambahkan saat memesan.</div>
+          <div class="faq-a">Bisa. Pelepasan Gel Rp 75.000, sekitar 30 menit. Tambahkan saat memesan.</div>
         </details>
       </div>
       <div>
         <details class="faq-item">
           <summary><h3 class="faq-q">Bisa manicure dan pedicure sekaligus?</h3></summary>
-          <div class="faq-a">Bisa. Dua technician mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia.</div>
+          <div class="faq-a">Bisa. Dua teknisi mengerjakannya bersamaan tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia.</div>
         </details>
         <details class="faq-item">
-          <summary><h3 class="faq-q">Bisa pedicure di rumah atau villa?</h3></summary>
+          <summary><h3 class="faq-q">Bisa pedicure di rumah atau vila?</h3></summary>
           <div class="faq-a">Bisa, khusus pedikur kering (Express Pedicure dan Express Gel Pedicure). Pedikur basah dilakukan di studio.</div>
         </details>
         <details class="faq-item">
@@ -1049,14 +1076,16 @@
   })();
 </script>
 
-<!-- Live Google reviews for this page (PR #85): the rating, the count and two reviews all come from /api/reviews.
+<!-- Live Google reviews for this page: the rating, the count and two reviews all come from one /api/reviews call,
+     which also fills the star rating line in the hero. Reviews that mention nails or pedicures go first, in feed order, and the line under the cards says so (v2.75).
      Nothing is typed into the page. If the API fails or has no usable review, the block shows only its heading
      and the gallery link. Built with DOM methods, so review text is never parsed as HTML. -->
 <script>
 (function () {
-  var T = {"score": " di Google", "count": " ulasan", "link": "Baca di Google"};
+  var T = {"score": " di Google", "count": " ulasan", "link": "Baca di Google", "rated": "Rating ", "outOf": " dari 5, ", "google": " ulasan Google", "see": ". Lihat ulasan di halaman ini"};
+  var NAILS = /\b(?:nail|manicure|manikur|pedicure|pedikur|biab|kuku|kaki|kutek)|\bgel\b/i;
   var MAPS = 'https://www.google.com/maps/place/?q=place_id:ChIJHTK4hLlH0i0RMqbSXuaV1XY';
-  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), note = document.getElementById('hsReviewsNote');
+  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), line = document.getElementById('mnRating'), note = document.getElementById('hsReviewsNote');
   if (!box || !strip || !window.fetch) return;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function stars(r) { var n = Math.round(r); return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); }
@@ -1066,8 +1095,19 @@
     var picks = d.reviews.filter(function (r) {
       var t = r && (r.original_text || r.text || '');
       return typeof r.rating === 'number' && r.rating >= 4 && t.trim().length > 40;
-    }).slice(0, 2);
+    });
+    var nails = function (r) { return NAILS.test(r.original_text || r.text); };
+    picks = picks.filter(nails).concat(picks.filter(function (r) { return !nails(r); })).slice(0, 2);
     if (!picks.length) return;
+    if (line && d.user_ratings_total) {
+      var score = d.rating.toFixed(1), count = d.user_ratings_total + T.google;
+      var jump = el('a'), st = el('span', 'mn-stars', stars(d.rating));
+      jump.href = '#reviews';
+      jump.setAttribute('aria-label', T.rated + score + T.outOf + count + T.see);
+      st.setAttribute('aria-hidden', 'true');
+      jump.appendChild(st); jump.appendChild(el('span', 'mn-score', score)); jump.appendChild(el('span', 'mn-count', count));
+      line.appendChild(jump);
+    }
     strip.appendChild(el('span', 'rating-strip-stars', stars(d.rating)));
     strip.appendChild(el('span', 'rating-strip-score', d.rating.toFixed(1) + T.score));
     if (d.user_ratings_total) strip.appendChild(el('span', 'rating-strip-count', d.user_ratings_total + T.count));
@@ -1093,18 +1133,7 @@
       card.appendChild(link);
       box.appendChild(card);
     });
-    strip.hidden = false; box.hidden = false; note.hidden = false;
-  }).catch(function () {});
-})();
-</script>
-<!-- Live Google review count for the rating strip: shows no number if /api/reviews fails, so it can never go stale. -->
-<script>
-(function () {
-  var els = document.querySelectorAll('[data-live-review-count]');
-  if (!els.length || !window.fetch) return;
-  fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (d) {
-    if (!d || !d.user_ratings_total) return;
-    els.forEach(function (el) { el.textContent = d.user_ratings_total + el.getAttribute('data-suffix'); el.hidden = false; });
+    strip.hidden = false; box.hidden = false; if (note) note.hidden = false;
   }).catch(function () {});
 })();
 </script>

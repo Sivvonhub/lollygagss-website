@@ -27,7 +27,7 @@
   </script>
 
   <title>Home Service Nails and Lashes in Bali | Lollygagss</title>
-  <meta name="description" content="Mobile nails and lashes at your villa, home or hotel in Bali. Gel manicures, dry pedicures and lash extensions by our Kerobokan studio. Ask on WhatsApp.">
+  <meta name="description" content="Home service nails and eyelash extensions at your villa, home or hotel in Bali. Nail art, manicures and pedicures by our Kerobokan studio. Ask on WhatsApp.">
 
   <!-- Search Console Verification -->
   <meta name="google-site-verification" content="Z0zSRF8admGdH7TZp5bXov08-XMq9WgDhtPPXUL3Zb4" />
@@ -39,7 +39,7 @@
 
   <!-- Open Graph (social sharing) -->
   <meta property="og:title" content="Home Service Nails and Lashes in Bali | Lollygagss">
-  <meta property="og:description" content="Mobile nails and lashes at your villa, home or hotel in Bali. Gel manicures, dry pedicures and lash extensions by our Kerobokan studio. Ask on WhatsApp.">
+  <meta property="og:description" content="Home service nails and eyelash extensions at your villa, home or hotel in Bali. Nail art, manicures and pedicures by our Kerobokan studio. Ask on WhatsApp.">
   <meta property="og:image" content="https://lollygagss.id/images/og/lollygagss-studio-kerobokan-shopfront-1200x630.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -52,7 +52,7 @@
   <!-- Twitter / X card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Home Service Nails and Lashes in Bali | Lollygagss">
-  <meta name="twitter:description" content="Mobile nails and lashes at your villa, home or hotel in Bali. Gel manicures, dry pedicures and lash extensions by our Kerobokan studio. Ask on WhatsApp.">
+  <meta name="twitter:description" content="Home service nails and eyelash extensions at your villa, home or hotel in Bali. Nail art, manicures and pedicures by our Kerobokan studio. Ask on WhatsApp.">
   <meta name="twitter:image" content="https://lollygagss.id/images/og/lollygagss-studio-kerobokan-shopfront-1200x630.jpg">
 
   <!-- Service structured data -->
@@ -244,34 +244,10 @@
     },
     {
       "@type": "Question",
-      "name": "Who will come?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Lina, who owns the studio, Ely, our second technician, or both. They are the same two people who work in the studio."
-      }
-    },
-    {
-      "@type": "Question",
       "name": "Do you speak English?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Lina speaks English."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do you keep your tools clean?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What do I need to have ready?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "A table and two chairs near good light and a power point. For lashes, a bed or sofa where you can lie down comfortably."
       }
     },
     {
@@ -577,6 +553,26 @@
       .jump-row::-webkit-scrollbar { display:none; }
       .jump-row a { height:44px; flex:none; }
     }
+    /* Star rating line (v2.75), as on the manicure page: filled from /api/reviews. The height is reserved, so nothing moves when it loads or if it never does. */
+    .mn-rating { min-height:20px; margin-top:18px; }
+    .mn-rating a { display:inline-flex; align-items:center; gap:9px; height:20px; font-family:'Jost',sans-serif; font-size:14px; line-height:20px; color:var(--black); text-decoration:none; white-space:nowrap; }
+    .mn-rating a:focus-visible { outline:2px solid var(--rose-dark); outline-offset:4px; }
+    .mn-stars { color:var(--rose); font-size:16px; letter-spacing:3px; }
+    .mn-score { font-weight:500; }
+    .mn-count { text-decoration:underline; text-underline-offset:3px; }
+    @media(max-width:768px) {
+      /* 44px tap area: the rating line's box is 44px tall, so its text still sits 18px under the buttons. */
+      .mn-rating { min-height:44px; margin-top:6px; }
+      .mn-rating a { height:44px; }
+      .mn-rating + .jump { margin-top:12px; }
+      /* 44px tap areas for the links and questions, as on the manicure page. */
+      main .journal-card-link, main .hs-review-link, main .hs-review-head a { display:inline-flex; align-items:center; min-height:44px; padding:0; }
+      .hs-faq .faq-item { padding:8px 0; }
+      .hs-faq summary { min-height:44px; align-items:center; }
+      .hs-faq .faq-a { margin-top:4px; padding-bottom:8px; }
+    }
+    /* Good to Know and Who Comes titles are headings (v2.75); the look is the label's, unchanged. */
+    h3.hs-who-k { font-weight:400; }
   </style>
   <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
@@ -826,15 +822,14 @@
 <!-- PLACEHOLDER IMAGES (home service page, Dec 2026): the sunset (hero), getting ready, rainy day and nap time pictures are
      generated images, not photos of the studio's clients, staff or work. Replace them with real home service photos when
      they exist, using the same crops (hero 4:5; getting ready and nap time 16:9; rainy day 4:5). The captions are real text,
-     not part of the images. The Feet and Removals card now shows the Canva placeholder pedicure-express-dry-kerobokan (4:3)
-     until a real photo of a dry pedicure at a client's home or in the studio is supplied. -->
+     not part of the images. The Feet and Removals card shows a real photo, pedicure-white-gel-kerobokan (4:3), since v2.75. -->
 <!-- HERO -->
 <div class="hs-bg-blush">
 <div class="lp-hero hs-hero">
   <div class="lp-hero-copy">
     <p class="section-label">Kerobokan, Bali</p>
     <h1 class="section-title">Home Service Nails and Lashes in Bali</h1>
-    <p class="section-intro">Mobile nails and lashes at your villa, home or hotel, done by the same technicians who work in our Kerobokan studio. We bring the tools, lamps and products.</p>
+    <p class="section-intro">Home service nails and eyelash extensions at your villa, home or hotel in Bali: gel manicures, dry pedicures and nail art, done by the same technicians who work in our Kerobokan studio. We bring the tools, lamps and products.</p>
     <div class="hs-facts">
       <div class="hs-fact"><p class="hs-fact-k">Up to 10 km</p><p class="hs-fact-s">from our Kerobokan studio</p></div>
       <div class="hs-fact"><p class="hs-fact-k">Every day</p><p class="hs-fact-s">visits start 10:00 to 16:00</p></div>
@@ -844,6 +839,8 @@
       <a class="btn-primary" href="https://wa.me/6285121950351?text=Hi%20Lollygagss%20Studio%2C%20I%27d%20like%20to%20book%20a%20home%20service." target="_blank" rel="noopener">Ask about home service on WhatsApp</a>
       <a class="btn-secondary" href="#pricing">See how pricing works</a>
     </div>
+    <!-- Star rating line: empty here, filled by the reviews script near the end of the page. -->
+    <div class="mn-rating" id="mnRating"></div>
     <div class="jump" role="navigation" aria-label="On this page">
       <p class="jump-k">On this page</p>
       <div class="jump-row">
@@ -876,7 +873,7 @@
 <div class="svc-section reveal" id="services">
   <p class="section-label">01</p>
   <h2 class="section-title">What We Do at Your Place</h2>
-  <p class="section-intro">The same services at the same prices as in the studio.</p>
+  <p class="section-intro">The same services at the same prices as in the studio, from a mani pedi to a full set of eyelash extensions.</p>
   <div class="hs-menu">
     <div class="hs-menu-card">
       <picture>
@@ -894,11 +891,11 @@
       </div>
     </div>
     <div class="hs-menu-card">
-      <!-- Pedicure photo slot: the Feet and Removals card now shows the Canva placeholder pedicure-express-dry-kerobokan (4:3) until a real photo of a dry pedicure at a client's home or in the studio is supplied. -->
+      <!-- Pedicure photo (v2.75): a real photo of a finished gel pedicure, pedicure-white-gel-kerobokan (4:3), the same one as on the pedicure page's Express card. -->
       <picture>
-        <source type="image/avif" srcset="/images/services/pedicure-express-dry-kerobokan-400w.avif 400w, /images/services/pedicure-express-dry-kerobokan-600w.avif 600w, /images/services/pedicure-express-dry-kerobokan-800w.avif 800w, /images/services/pedicure-express-dry-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px">
-        <source type="image/webp" srcset="/images/services/pedicure-express-dry-kerobokan-400w.webp 400w, /images/services/pedicure-express-dry-kerobokan-600w.webp 600w, /images/services/pedicure-express-dry-kerobokan-800w.webp 800w, /images/services/pedicure-express-dry-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px">
-        <img class="hs-menu-img" src="/images/services/pedicure-express-dry-kerobokan-800w.jpg" width="1200" height="900" alt="A rolled white towel, a nail file, a buffer, nail vitamin oil and a frangipani flower on a wooden table" srcset="/images/services/pedicure-express-dry-kerobokan-400w.jpg 400w, /images/services/pedicure-express-dry-kerobokan-600w.jpg 600w, /images/services/pedicure-express-dry-kerobokan-800w.jpg 800w, /images/services/pedicure-express-dry-kerobokan-1200w.jpg 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px" loading="lazy" decoding="async">
+        <source type="image/avif" srcset="/images/services/pedicure-white-gel-kerobokan-400w.avif 400w, /images/services/pedicure-white-gel-kerobokan-600w.avif 600w, /images/services/pedicure-white-gel-kerobokan-800w.avif 800w, /images/services/pedicure-white-gel-kerobokan-1200w.avif 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px">
+        <source type="image/webp" srcset="/images/services/pedicure-white-gel-kerobokan-400w.webp 400w, /images/services/pedicure-white-gel-kerobokan-600w.webp 600w, /images/services/pedicure-white-gel-kerobokan-800w.webp 800w, /images/services/pedicure-white-gel-kerobokan-1200w.webp 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px">
+        <img class="hs-menu-img" src="/images/services/pedicure-white-gel-kerobokan-800w.jpg" width="1200" height="900" alt="Toenails in white gel colour after a pedicure at Lollygagss Studio, Kerobokan Bali" srcset="/images/services/pedicure-white-gel-kerobokan-400w.jpg 400w, /images/services/pedicure-white-gel-kerobokan-600w.jpg 600w, /images/services/pedicure-white-gel-kerobokan-800w.jpg 800w, /images/services/pedicure-white-gel-kerobokan-1200w.jpg 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px" loading="lazy" decoding="async">
       </picture>
       <div class="hs-menu-body">
         <h3 class="hs-menu-title">Feet and Removals</h3>
@@ -915,7 +912,7 @@
         <img class="hs-menu-img hs-menu-img-lashes" src="/images/services/lash-extensions-volume-kerobokan-800w.jpg" width="1200" height="1600" alt="Volume lash extensions close up at Lollygagss Studio, Kerobokan Bali" srcset="/images/services/lash-extensions-volume-kerobokan-400w.jpg 400w, /images/services/lash-extensions-volume-kerobokan-600w.jpg 600w, /images/services/lash-extensions-volume-kerobokan-800w.jpg 800w, /images/services/lash-extensions-volume-kerobokan-1200w.jpg 1200w" sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1100px) calc((100vw - 136px) / 3), 322px" loading="lazy" decoding="async">
       </picture>
       <div class="hs-menu-body">
-        <h3 class="hs-menu-title">Lashes</h3>
+        <h3 class="hs-menu-title">Eyelash Extensions</h3>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name"><a href="/lash-extensions-kerobokan">Classic Lashes</a></span><span class="hs-row-time">2h</span></p><p class="hs-row-price"><span data-idr="250000">Rp 250.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Volume Lashes</span><span class="hs-row-time">2h 30m</span></p><p class="hs-row-price"><span data-idr="350000">Rp 350.000</span></p></div>
         <div class="hs-row"><p class="hs-row-svc"><span class="hs-row-name">Classic Lash Infill</span><span class="hs-row-time">1h, on sets we applied</span></p><p class="hs-row-price"><span data-idr="150000">Rp 150.000</span></p></div>
@@ -1044,9 +1041,9 @@
   <div>
     <p class="section-label">04</p>
     <h2 class="section-title">Who Comes</h2>
-    <div class="hs-who-b"><p class="hs-who-k">Your technician</p><p class="hs-who-t">Lina, who owns the studio, Ely, our second technician, or both. They are the same two people who work in the studio. Lina speaks English.</p></div>
-    <div class="hs-who-b"><p class="hs-who-k">Clean tools</p><p class="hs-who-t">We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients.</p></div>
-    <div class="hs-who-b"><p class="hs-who-k">What you need</p><p class="hs-who-t">A table and two chairs near good light and a power point. For lashes, a bed or sofa where you can lie down comfortably. We bring the tools, lamps and products.</p></div>
+    <div class="hs-who-b"><h3 class="hs-who-k">Your technician</h3><p class="hs-who-t">Lina, who owns the studio, Ely, our second technician, or both. They are the same two people who work in the studio. Lina speaks English.</p></div>
+    <div class="hs-who-b"><h3 class="hs-who-k">Clean tools</h3><p class="hs-who-t">We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients.</p></div>
+    <div class="hs-who-b"><h3 class="hs-who-k">What you need</h3><p class="hs-who-t">A table and two chairs near good light and a power point. For lashes, a bed or sofa where you can lie down comfortably. We bring the tools, lamps and products.</p></div>
   </div>
 </div>
 
@@ -1057,7 +1054,7 @@
   <h2 class="section-title">What Clients Say</h2>
   <div class="rating-strip" id="hsRating" aria-label="Google rating" hidden></div>
   <div class="hs-reviews" id="hsReviews" hidden></div>
-  <p class="hs-under" id="hsReviewsNote" hidden>Most relevant reviews from Google.</p>
+  <p class="hs-under" id="hsReviewsNote" hidden>Google&#39;s most relevant reviews. Those that mention nails or lashes are shown first.</p>
   <a class="journal-card-link" href="/#gallery">See our work in the gallery</a>
 </div>
 
@@ -1100,23 +1097,11 @@
           <summary><h3 class="faq-q">How long does a visit take?</h3></summary>
           <div class="faq-a">A Gel Manicure takes about 1 hour and an Express Gel Pedicure about 1 hour 30 minutes. Classic Lashes take about 2 hours and Volume Lashes about 2 hours 30 minutes. We'll tell you the total time when we confirm.</div>
         </details>
-        <details class="faq-item">
-          <summary><h3 class="faq-q">Who will come?</h3></summary>
-          <div class="faq-a">Lina, who owns the studio, Ely, our second technician, or both. They are the same two people who work in the studio.</div>
-        </details>
       </div>
       <div>
         <details class="faq-item">
           <summary><h3 class="faq-q">Do you speak English?</h3></summary>
           <div class="faq-a">Yes. Lina speaks English.</div>
-        </details>
-        <details class="faq-item">
-          <summary><h3 class="faq-q">How do you keep your tools clean?</h3></summary>
-          <div class="faq-a">We open a new file and buffer for every client and use them once. Metal tools are cleaned with alcohol and go in a UV cabinet between clients.</div>
-        </details>
-        <details class="faq-item">
-          <summary><h3 class="faq-q">What do I need to have ready?</h3></summary>
-          <div class="faq-a">A table and two chairs near good light and a power point. For lashes, a bed or sofa where you can lie down comfortably.</div>
         </details>
         <details class="faq-item">
           <summary><h3 class="faq-q">Can you come to my hotel?</h3></summary>
@@ -1336,14 +1321,16 @@
   })();
 </script>
 
-<!-- Live Google reviews for this page (PR #85): the rating, the count and two reviews all come from /api/reviews.
+<!-- Live Google reviews for this page: the rating, the count and two reviews all come from one /api/reviews call,
+     which also fills the star rating line in the hero. Reviews that mention nails or lashes go first, in feed order, and the line under the cards says so (v2.75).
      Nothing is typed into the page. If the API fails or has no usable review, the block shows only its heading
      and the gallery link. Built with DOM methods, so review text is never parsed as HTML. -->
 <script>
 (function () {
-  var T = {"score": " on Google", "count": " reviews", "link": "Read on Google"};
+  var T = {"score": " on Google", "count": " reviews", "link": "Read on Google", "rated": "Rated ", "outOf": " out of 5, ", "google": " Google reviews", "see": ". See reviews on this page"};
+  var NAILS = /\b(?:nail|manicure|manikur|pedicure|pedikur|biab|kuku|kaki|kutek|lash|eyelash|bulu mata)|\bgel\b/i;
   var MAPS = 'https://www.google.com/maps/place/?q=place_id:ChIJHTK4hLlH0i0RMqbSXuaV1XY';
-  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), note = document.getElementById('hsReviewsNote');
+  var box = document.getElementById('hsReviews'), strip = document.getElementById('hsRating'), line = document.getElementById('mnRating'), note = document.getElementById('hsReviewsNote');
   if (!box || !strip || !window.fetch) return;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function stars(r) { var n = Math.round(r); return '\u2605'.repeat(n) + '\u2606'.repeat(5 - n); }
@@ -1353,8 +1340,19 @@
     var picks = d.reviews.filter(function (r) {
       var t = r && (r.original_text || r.text || '');
       return typeof r.rating === 'number' && r.rating >= 4 && t.trim().length > 40;
-    }).slice(0, 2);
+    });
+    var nails = function (r) { return NAILS.test(r.original_text || r.text); };
+    picks = picks.filter(nails).concat(picks.filter(function (r) { return !nails(r); })).slice(0, 2);
     if (!picks.length) return;
+    if (line && d.user_ratings_total) {
+      var score = d.rating.toFixed(1), count = d.user_ratings_total + T.google;
+      var jump = el('a'), st = el('span', 'mn-stars', stars(d.rating));
+      jump.href = '#reviews';
+      jump.setAttribute('aria-label', T.rated + score + T.outOf + count + T.see);
+      st.setAttribute('aria-hidden', 'true');
+      jump.appendChild(st); jump.appendChild(el('span', 'mn-score', score)); jump.appendChild(el('span', 'mn-count', count));
+      line.appendChild(jump);
+    }
     strip.appendChild(el('span', 'rating-strip-stars', stars(d.rating)));
     strip.appendChild(el('span', 'rating-strip-score', d.rating.toFixed(1) + T.score));
     if (d.user_ratings_total) strip.appendChild(el('span', 'rating-strip-count', d.user_ratings_total + T.count));
@@ -1380,18 +1378,7 @@
       card.appendChild(link);
       box.appendChild(card);
     });
-    strip.hidden = false; box.hidden = false; note.hidden = false;
-  }).catch(function () {});
-})();
-</script>
-<!-- Live Google review count for the rating strip: shows no number if /api/reviews fails, so it can never go stale. -->
-<script>
-(function () {
-  var els = document.querySelectorAll('[data-live-review-count]');
-  if (!els.length || !window.fetch) return;
-  fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (d) {
-    if (!d || !d.user_ratings_total) return;
-    els.forEach(function (el) { el.textContent = d.user_ratings_total + el.getAttribute('data-suffix'); el.hidden = false; });
+    strip.hidden = false; box.hidden = false; if (note) note.hidden = false;
   }).catch(function () {});
 })();
 </script>
