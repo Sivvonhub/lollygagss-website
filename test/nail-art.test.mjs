@@ -1,6 +1,6 @@
 // Nail art pages (v2.81), rebuilt in the manicure pages' layout: one H1, four
 // Book buttons on the services pages' own Fresha links, prices and times equal
-// to services.html, the distance cards equal to the home service page's, nine
+// to services.html, the distance cards equal to the home service page's, eight
 // FAQ items equal to the FAQPage JSON-LD, three studio pictures, the page's own
 // WhatsApp lines, the "we" voice, and no price question answered with only our
 // prices ("How much does nail art cost?" is gone).
@@ -195,15 +195,17 @@ for (const P of PAGES) {
     for (const id of ids) assert.equal(html.split(` id="${id}"`).length - 1, 1, `one #${id}`);
   });
 
-  test(`${P.file}: FAQPage JSON-LD equals the visible questions (nine, first open)`, () => {
+  test(`${P.file}: FAQPage JSON-LD equals the visible questions (eight, first open)`, () => {
     const ld = ldBlock(html, 'FAQPage');
     const visible = [...main.matchAll(/<details class="faq-item"( open)?>\s*<summary><h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)];
-    assert.equal(visible.length, 9);
-    assert.deepEqual(visible.map((m) => !!m[1]), [true, ...Array(8).fill(false)], 'only the first is open');
+    assert.equal(visible.length, 8);
+    assert.deepEqual(visible.map((m) => !!m[1]), [true, ...Array(7).fill(false)], 'only the first is open');
     const qa = visible.map((m) => [decode(m[2]), decode(m[3])]);
     assert.deepEqual(qa, ld.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
     assert.equal(qa[0][0], P.first);
     assert.ok(!html.includes(P.gone), 'no price question answered with only our prices');
+    // Simon, 24 Dec 2026: no promise about how long nail art lasts, and no "most booked tier" (sales do not show it).
+    assert.doesNotMatch(decode(html), /How long does nail art last|Berapa lama nail art bertahan|most booked|paling sering dipesan|Pinterest references land|referensi Pinterest berada/);
   });
 
   test(`${P.file}: links to the manicure, BIAB and nail salon pages, none to the BIAB article`, () => {
