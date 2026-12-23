@@ -1,7 +1,7 @@
 // Nail salon pages (v2.76), rebuilt in the manicure pages' layout. It is the
 // overview page: twenty price rows on the services pages' own Fresha links,
 // prices and times equal to services.html and the Service JSON-LD, the distance
-// cards equal to the home service page's, ten FAQ items equal to the FAQPage
+// cards equal to the home service page's, eleven FAQ items equal to the FAQPage
 // JSON-LD, seven pictures with alt text in the page's language, the page's own
 // three WhatsApp lines unchanged, and a review script that puts reviews about
 // nails first.
@@ -38,6 +38,12 @@ const PAGES = [
       ['Effects (Cat Eye or Glitter)', 'Nail Art: Effects (Cat Eye or Glitter)'], ['Simple', 'Nail Art: Simple', true], ['Detailed', 'Nail Art: Detailed', true], ['Advanced', 'Nail Art: Advanced', true],
       ['Classic Lashes', 'Classic Lashes'], ['Volume Lashes', 'Volume Lashes'], ['Classic Lash Infill', 'Classic Lash Infill'], ['Volume Lash Infill', 'Volume Lash Infill'], ['Lash Removal', 'Lash Removal']],
     links: ['/manicure-kerobokan', '/biab-manicure-kerobokan', '/pedicure-kerobokan', '/nail-art-kerobokan', '/lash-extensions-kerobokan', '/home-service-bali'],
+    friend: {
+      head: 'Coming With a Friend?', villa: '/home-service-bali',
+      body: 'Book the same start time and we will do your nails side by side, one technician each. You each pay the normal price for your own service, with no extra fee. Two technicians work Tuesday to Saturday. Message us on WhatsApp first so we can hold both for you. Three or four of you? We look after two at a time, or we can come to your villa.',
+      q: 'Can two of us have our nails done at the same time?',
+      a: 'Yes, Tuesday to Saturday, one technician each, at no extra fee. Message us on WhatsApp first so both are free. On Sunday and Monday one technician works, so you would go one after the other.',
+    },
     alts: {
       'lollygagss-studio-kerobokan-shopfront': 'Lollygagss Studio shopfront on Jl. Persada II, Kerobokan Kelod, Bali',
       'manicure-gel-nude-kerobokan': 'Gel manicure in one glossy nude pink at Lollygagss Studio, Kerobokan Bali',
@@ -64,6 +70,12 @@ const PAGES = [
       ['Effects (Cat Eye atau Glitter)', 'Seni Kuku: Effects (Cat Eye atau Glitter)'], ['Sederhana', 'Seni Kuku: Sederhana', true], ['Detail', 'Seni Kuku: Detail', true], ['Lanjutan', 'Seni Kuku: Lanjutan', true],
       ['Bulu Mata Classic', 'Bulu Mata Classic'], ['Bulu Mata Volume', 'Bulu Mata Volume'], ['Isi Ulang Bulu Mata Classic', 'Isi Ulang Bulu Mata Classic'], ['Isi Ulang Bulu Mata Volume', 'Isi Ulang Bulu Mata Volume'], ['Pelepasan Bulu Mata', 'Pelepasan Bulu Mata']],
     links: ['/id/manicure-kerobokan', '/id/biab-manicure-kerobokan', '/id/pedicure-kerobokan', '/id/nail-art-kerobokan', '/id/lash-extensions-kerobokan', '/id/home-service-bali'],
+    friend: {
+      head: 'Datang Bersama Teman?', villa: '/id/home-service-bali',
+      body: 'Pesan jam mulai yang sama dan kuku Anda berdua kami kerjakan berdampingan, masing-masing dengan satu teknisi. Masing-masing membayar harga normal untuk layanannya sendiri, tanpa biaya tambahan. Dua teknisi bekerja Selasa sampai Sabtu. Chat kami dulu lewat WhatsApp supaya kami bisa mengosongkan jadwal kedua teknisi untuk Anda. Datang bertiga atau berempat? Kami melayani dua orang sekaligus, atau kami bisa datang ke vila Anda.',
+      q: 'Bisa kuku kami berdua dikerjakan pada waktu yang sama?',
+      a: 'Bisa, Selasa sampai Sabtu, masing-masing dengan satu teknisi, tanpa biaya tambahan. Chat kami dulu lewat WhatsApp supaya keduanya tersedia. Hari Minggu dan Senin hanya satu teknisi yang bekerja, jadi Anda dikerjakan bergantian.',
+    },
     alts: {
       'lollygagss-studio-kerobokan-shopfront': 'Tampak depan Lollygagss Studio di Jl. Persada II, Kerobokan Kelod, Bali',
       'manicure-gel-nude-kerobokan': 'Nail gel satu warna nude pink mengilap di Lollygagss Studio, Kerobokan Bali',
@@ -193,12 +205,27 @@ for (const P of PAGES) {
     for (const id of ids) assert.equal(html.split(` id="${id}"`).length - 1, 1, `one #${id}`);
   });
 
-  test(`${P.file}: FAQPage JSON-LD equals the visible questions (ten, first open)`, () => {
+  test(`${P.file}: FAQPage JSON-LD equals the visible questions (eleven, first open)`, () => {
     const ld = ldBlock(html, 'FAQPage');
     const visible = [...main.matchAll(/<details class="faq-item"( open)?>\s*<summary><h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)];
-    assert.equal(visible.length, 10);
-    assert.deepEqual(visible.map((m) => !!m[1]), [true, ...Array(9).fill(false)], 'only the first is open');
+    assert.equal(visible.length, 11);
+    assert.deepEqual(visible.map((m) => !!m[1]), [true, ...Array(10).fill(false)], 'only the first is open');
     assert.deepEqual(visible.map((m) => [decode(m[2]), decode(m[3])]), ld.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
+  });
+
+  // v2.79: two friends at the same time, one technician each (Simon, 24 Dec 2026).
+  test(`${P.file}: the "coming with a friend" block and question, within what the studio can do`, () => {
+    const blocks = [...main.matchAll(/<div class="hs-who-b"><h3 class="hs-who-k">([^<]+)<\/h3><p class="hs-who-t">([\s\S]*?)<\/p><\/div>/g)];
+    assert.equal(blocks.length, 4);
+    assert.equal(blocks[1][1], P.friend.head);
+    assert.equal(decode(blocks[1][2]), P.friend.body);
+    assert.equal(blocks[1][2].split(`<a href="${P.friend.villa}">`).length - 1, 1, 'the villa words open the home service page');
+    assert.doesNotMatch(blocks[1][2], /wa\.me/, 'no new WhatsApp link: those are part of the tracking');
+    const qa = [...main.matchAll(/<h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>/g)].map((m) => [decode(m[1]), decode(m[2])]);
+    assert.deepEqual(qa[7], [P.friend.q, P.friend.a], 'straight after the manicure and pedicure question');
+    const text = decode(blocks[1][2]) + ' ' + P.friend.a;
+    assert.doesNotMatch(text, /\bgroup|bridal|wedding|rombongan|pengantin|pernikahan|discount|diskon|walk-in|lash|bulu mata/i);
+    assert.match(text, P.lang === 'en' ? /Tuesday to Saturday[\s\S]*Sunday and Monday one technician/ : /Selasa sampai Sabtu[\s\S]*Minggu dan Senin hanya satu teknisi/);
   });
 
   test(`${P.file}: seven pictures with alt text in the page's language, every file present`, () => {
