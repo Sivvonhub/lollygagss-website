@@ -198,10 +198,13 @@ for (const P of PAGES) {
     for (const r of refs) assert.ok(existsSync(ROOT + r.slice(1)), `${r} is missing`);
   });
 
-  test(`${P.file}: the hero picture is preloaded at the sizes the picture itself uses`, () => {
+  test(`${P.file}: the hero picture is preloaded once, as AVIF, at the sizes the picture itself uses`, () => {
     const pre = [...html.matchAll(/<link rel="preload" as="image"[^>]*?imagesizes="([^"]+)"/g)].map((m) => m[1]);
     const hero = /<img class="lp-hero-img hs-portrait"[\s\S]*?sizes="([^"]+)"/.exec(main)[1];
-    assert.deepEqual(pre, [hero, hero]);
+    // One format only: a second (WebP) preload made browsers download the hero twice.
+    assert.doesNotMatch(html, /<link rel="preload" as="image" type="image\/webp"/);
+    assert.match(html, /<link rel="preload" as="image" type="image\/avif"/);
+    assert.deepEqual(pre, [hero]);
   });
 
   test(`${P.file}: the page's own WhatsApp lines, plus the home service line`, () => {

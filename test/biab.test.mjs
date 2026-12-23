@@ -235,10 +235,13 @@ for (const P of PAGES) {
     assert.doesNotMatch(main, /images\/(?:gbp|gallery)\//, 'pictures come from images/services');
   });
 
-  test(`${P.file}: the hero picture is preloaded at the sizes the picture itself uses`, () => {
+  test(`${P.file}: the hero picture is preloaded once, as AVIF, at the sizes the picture itself uses`, () => {
     const pre = [...html.matchAll(/<link rel="preload" as="image"[^>]*?href="([^"]+)"[^>]*?imagesizes="([^"]+)"/g)];
     const hero = /<img class="lp-hero-img hs-portrait" src="([^"]+)"[\s\S]*?sizes="([^"]+)"/.exec(main);
-    assert.deepEqual(pre.map((m) => [m[1], m[2]]), [[hero[1], hero[2]], [hero[1], hero[2]]]);
+    // One format only: a second (WebP) preload made browsers download the hero twice.
+    assert.doesNotMatch(html, /<link rel="preload" as="image" type="image\/webp"/);
+    assert.match(html, /<link rel="preload" as="image" type="image\/avif"/);
+    assert.deepEqual(pre.map((m) => [m[1], m[2]]), [[hero[1], hero[2]]]);
   });
 
   test(`${P.file}: the page's own WhatsApp lines, plus the home service line`, () => {
