@@ -147,6 +147,26 @@ for (const P of PAGES) {
     assert.ok(!hero.includes('\u2014'), 'no em dash');
   });
 
+  test(`${P.file}: laptops line the Nail Art label up with the BIAB label`, () => {
+    // Shared rows (subgrid): the BIAB photo fills rows 1 to 3 and ends where the Nail Art photo ends,
+    // and both labels start in row 4, so the two names and rose lines sit on one line.
+    const block = /@supports \(grid-template-rows:subgrid\) \{[\s\S]*?\n {6}\}/.exec(css)?.[0];
+    assert.ok(block, 'the subgrid rules');
+    assert.match(block, /\.hero-photos \{ grid-template-rows:repeat\(4,auto\); row-gap:0; \}/);
+    assert.match(block, /\.hp \{ display:grid; grid-template-rows:subgrid; \}/);
+    assert.match(block, /\.hp-biab \{ grid-area:1 \/ 1 \/ 5 \/ 2; \}/);
+    assert.match(block, /\.hp-biab \.hp-frame \{ grid-row:1 \/ 4; align-self:end; \}/);
+    assert.match(block, /\.hp-biab \.hp-cap \{ grid-row:4; \}/);
+    assert.match(block, /\.hp-lash \{ grid-area:1 \/ 2 \/ 3 \/ 3; \}/);
+    assert.match(block, /\.hp-art \{ grid-area:3 \/ 2 \/ 5 \/ 3; align-self:auto; \}/);
+    // Same name size on all three, or the rose lines would sit a few pixels apart.
+    assert.match(block, /\.hp-lash \.hp-name, \.hp-art \.hp-name \{ font-size:20px; \}/);
+    // Narrow laptops: side photos show the name and rose line only, so no label runs to three lines.
+    assert.match(css, /@media\(min-width:1000px\) and \(max-width:1199px\) \{\s*@supports \(grid-template-rows:subgrid\) \{[\s\S]*?\.hp-lash \.hp-desc, \.hp-art \.hp-desc \{ display:none; \}/);
+    // The frames stay 3:4: lining up moves the photos, it does not crop them.
+    assert.doesNotMatch(block, /aspect-ratio|object-position/);
+  });
+
   test(`${P.file}: the Nails card starts with the gel manicure row`, () => {
     const start = html.indexOf('<div id="page-home"');
     const home = html.slice(start, html.indexOf('<div id="page-', start + 10));

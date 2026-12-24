@@ -1019,8 +1019,36 @@
       .hp-desc { display:block; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; line-height:1.25; color:var(--gray-dark); padding-top:6px; }
       .hp-lash .hp-name, .hp-art .hp-name { font-size:18px; }
       .hp-lash .hp-desc, .hp-art .hp-desc { font-size:15.5px; }
+      /* Where the browser can share rows between the three links (subgrid), the Nail Art photo ends
+         level with the BIAB photo and both labels start on one shared row, so the two names and rose
+         lines sit on one line. The side photos' width is worked out from the tall photo so the tops
+         are level too: 41.2px is three eighths of the Lashes label's height with a two-line
+         description. Without subgrid the rules above apply and the blocks end level instead. */
+      @supports (grid-template-rows:subgrid) {
+        .hero-v2 .hero-in { --hp-small:calc(var(--hp-big) * 0.5 - 41.2px); }
+        .hero-photos { grid-template-rows:repeat(4,auto); row-gap:0; }
+        .hp { display:grid; grid-template-rows:subgrid; }
+        .hp-biab { grid-area:1 / 1 / 5 / 2; }
+        .hp-biab .hp-frame { grid-row:1 / 4; align-self:end; }
+        .hp-biab .hp-cap { grid-row:4; }
+        .hp-lash { grid-area:1 / 2 / 3 / 3; }
+        .hp-lash .hp-cap { padding-bottom:18px; }
+        .hp-art { grid-area:3 / 2 / 5 / 3; align-self:auto; }
+        .hp-lash .hp-name, .hp-art .hp-name { font-size:20px; }
+        .hp-desc, .hp-lash .hp-desc, .hp-art .hp-desc { font-size:16px; text-wrap:balance; }
+        .hp-biab .hp-desc { max-width:12em; }
+      }
       .hp:hover .hp-frame img { transform:scale(1.04); }
       .hp:hover .hp-arr { transform:translateX(6px); }
+    }
+    /* Narrow laptops: the side photos are too narrow for a description in two lines (the Indonesian
+       ones run to three), so they show the name and rose line only, as phones do. 23.9px is three
+       eighths of the Lashes label's height without a description. */
+    @media(min-width:1000px) and (max-width:1199px) {
+      @supports (grid-template-rows:subgrid) {
+        .hero-v2 .hero-in { --hp-small:calc(var(--hp-big) * 0.5 - 23.9px); }
+        .hp-lash .hp-desc, .hp-art .hp-desc { display:none; }
+      }
     }
     @media(prefers-reduced-motion:reduce) {
       .hp-frame img, .hp-arr { transition:none; }
