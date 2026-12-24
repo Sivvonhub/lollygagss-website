@@ -23,6 +23,10 @@ const PAGES = [
       ['art', '/nail-art-kerobokan', 'advanced-3d-nail-art-kerobokan', 'Advanced 3D nail art in silver chrome at Lollygagss Studio, Kerobokan Bali', 'Nail Art', 'Four tiers, from cat eye to 3D'],
     ],
     gel: ['Gel manicure', 'Gel colour or a quick Express Manicure'], biab: 'BIAB manicure',
+    cards: ['Nails', 'Pedicures', 'Lashes', 'Home Service'], pediAll: 'All pedicures and prices',
+    pedi: [['/pedicure-kerobokan', 'Pedicure prices', 'Dry or wet, with or without gel colour'],
+      ['/pedicure-kerobokan#dry-or-wet', 'Dry or wet?', 'No soak, or a soak with callus and heel care and a massage'],
+      ['/pedicure-kerobokan#good-to-know', 'Hands and feet together', 'Message us on WhatsApp first so both are free']],
   },
   {
     file: 'id/index.html', p: '/id', fresha: 'https://www.fresha.com/id/a/',
@@ -35,6 +39,10 @@ const PAGES = [
       ['art', '/id/nail-art-kerobokan', 'advanced-3d-nail-art-kerobokan', 'Nail art 3D silver chrome tingkat lanjutan di Lollygagss Studio, Kerobokan Bali', 'Nail Art', 'Empat tingkat, dari cat eye sampai 3D'],
     ],
     gel: ['Nail gel', 'Warna gel atau Express Manicure yang cepat'], biab: 'Manikur BIAB',
+    cards: ['Kuku', 'Pedicure', 'Bulu Mata', 'Layanan ke Rumah'], pediAll: 'Daftar harga pedicure',
+    pedi: [['/id/pedicure-kerobokan', 'Harga pedicure', 'Kering atau basah, dengan atau tanpa warna gel'],
+      ['/id/pedicure-kerobokan#dry-or-wet', 'Kering atau basah?', 'Tanpa rendam, atau rendam dengan perawatan kapalan dan tumit serta pijat'],
+      ['/id/pedicure-kerobokan#good-to-know', 'Tangan dan kaki sekaligus', 'Chat kami dulu lewat WhatsApp supaya keduanya tersedia']],
   },
 ];
 
@@ -172,10 +180,39 @@ for (const P of PAGES) {
     const home = html.slice(start, html.indexOf('<div id="page-', start + 10));
     const card = /<div class="sv-card">([\s\S]*?)<\/div>\s*<a class="sv-all"/.exec(home)[1];
     const rows = [...card.matchAll(/<a class="sv-row" href="([^"]+)"><span class="sv-row-t"><span class="sv-row-name">([^<]+)<\/span><span class="sv-row-cap">([^<]+)<\/span><\/span><span class="sv-arr" aria-hidden="true">→<\/span><\/a>/g)];
-    assert.equal(rows.length, 4);
+    // Three rows since 25 Dec: pedicures moved to a card of their own.
+    assert.equal(rows.length, 3);
     assert.deepEqual([rows[0][1], rows[0][2], rows[0][3]], [`${P.p}/manicure-kerobokan`, ...P.gel]);
     assert.deepEqual([rows[1][1], rows[1][2]], [`${P.p}/biab-manicure-kerobokan`, P.biab]);
-    assert.deepEqual(rows.slice(2).map((r) => r[1]), [`${P.p}/nail-art-kerobokan`, `${P.p}/pedicure-kerobokan`]);
+    assert.deepEqual(rows.slice(2).map((r) => r[1]), [`${P.p}/nail-art-kerobokan`]);
+  });
+
+  test(`${P.file}: Studio Services is four cards, with pedicures in a card of their own`, () => {
+    const start = html.indexOf('<div id="page-home"');
+    const home = html.slice(start, html.indexOf('<div id="page-', start + 10));
+    const grid = home.slice(home.indexOf('<div class="sv-grid reveal-stagger">'), home.indexOf('</section>', home.indexOf('<div class="sv-grid reveal-stagger">')));
+    const cards = [...grid.matchAll(/<div class="(sv-card[^"]*)">\s*<div class="sv-num">(\d\d)<\/div>\s*<h3 class="sv-title">([^<]+)<\/h3>/g)].map((m) => [m[1], m[2], m[3]]);
+    assert.deepEqual(cards.map((c) => [c[0], c[1]]), [['sv-card', '01'], ['sv-card sv-deep', '02'], ['sv-card sv-rose', '03'], ['sv-card sv-blush', '04']]);
+    assert.deepEqual(cards.map((c) => c[2]), P.cards);
+    // Three rows in every card, each a link with a name and a line under it.
+    const rowRe = /<a class="sv-row" href="([^"]+)"><span class="sv-row-t"><span class="sv-row-name">([^<]+)<\/span><span class="sv-row-cap">([^<]+)<\/span><\/span><span class="sv-arr" aria-hidden="true">→<\/span><\/a>/g;
+    const parts = grid.split('<div class="sv-card').slice(1);
+    assert.equal(parts.length, 4);
+    for (const part of parts) assert.equal([...part.matchAll(rowRe)].length, 3);
+    const pedi = [...parts[1].matchAll(rowRe)].map((m) => [m[1], m[2], m[3]]);
+    assert.deepEqual(pedi, P.pedi);
+    assert.ok(parts[1].includes(`<a class="sv-all" href="${P.p}/services#pedicures">${P.pediAll} →</a>`));
+    // Home Service kept its words, rows and link; it is the fourth card, not a band.
+    assert.ok(!html.includes('sv-band'));
+    assert.match(parts[3], new RegExp(`<p class="sv-desc">[^<]+</p>\\s*<div class="sv-list">[\\s\\S]*<a class="sv-all" href="${P.p}/home-service-bali">`));
+    // The anchors the new rows point at exist.
+    const pediPage = read(P.p ? 'id/pedicure-kerobokan.html' : 'pedicure-kerobokan.html');
+    for (const id of ['dry-or-wet', 'good-to-know']) assert.ok(pediPage.includes(`id="${id}"`), id);
+    assert.ok(read(P.p ? 'id/services.html' : 'services.html').includes('id="pedicures"'));
+    // Colours: white text on the dark rose, dark text on the blush; rows stay at least 44 px tall.
+    assert.match(css, /\.sv-card\.sv-deep \{ background:var\(--rose-dark\); \}/);
+    assert.match(css, /\.sv-card\.sv-blush \{ background:var\(--blush\); color:var\(--black\); \}/);
+    assert.match(css, /\.sv-blush \.sv-row \{ min-height:56px;/);
   });
 }
 

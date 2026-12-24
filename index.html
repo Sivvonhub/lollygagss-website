@@ -440,7 +440,7 @@
       text-transform:uppercase; color:var(--gray); margin-top:8px; display:block;
     }
 
-    /* ── SERVICE BLOCK (home, Dec 2026): two cards and the Home Service band ── */
+    /* ── SERVICE BLOCK (home, Dec 2026): four cards, two by two on laptops: Nails, Pedicures, Lashes, Home Service ── */
     .sv-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:52px; }
     .sv-card { background:var(--black); color:var(--white); padding:52px 52px 44px; display:flex; flex-direction:column; }
     .sv-card.sv-rose { background:var(--rose); }
@@ -457,15 +457,18 @@
     .sv-all { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:inherit; text-decoration:none; opacity:.9; margin-top:auto; display:inline-flex; align-items:center; min-height:44px; }
     /* Small text on the rose card is near black: white that small on --rose fails 4.5:1. */
     .sv-rose .sv-num, .sv-rose .sv-row-cap, .sv-rose .sv-all { color:var(--black); opacity:1; }
-    .sv-band { display:grid; grid-template-columns:1fr 1fr; gap:2px; margin-top:2px; background:var(--blush); color:var(--black); }
-    .sv-band-l, .sv-band-r { padding:48px 52px 40px; display:flex; flex-direction:column; }
-    .sv-band-r { justify-content:center; }
-    .sv-band .sv-num { color:var(--rose-dark); opacity:1; }
-    .sv-band .sv-title { margin-bottom:11px; }
-    .sv-band-desc { font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:var(--gray-dark); line-height:1.5; margin-bottom:18px; }
-    .sv-band .sv-list, .sv-band .sv-row { border-color:rgba(26,26,26,.16); }
-    .sv-band .sv-list { margin-bottom:0; }
-    .sv-band .sv-row-cap { color:var(--rose-dark); }
+    /* Pedicures: the dark rose. White text passes 4.5:1 on it. */
+    .sv-card.sv-deep { background:var(--rose-dark); }
+    .sv-deep .sv-list, .sv-deep .sv-row { border-color:rgba(255,255,255,.3); }
+    .sv-deep .sv-row-cap { color:rgba(255,255,255,.88); }
+    .sv-deep .sv-num { opacity:.8; }
+    /* Home Service: the blush card, with dark text. */
+    .sv-card.sv-blush { background:var(--blush); color:var(--black); }
+    .sv-blush .sv-num { color:var(--rose-dark); opacity:1; }
+    .sv-blush .sv-title { margin-bottom:11px; }
+    .sv-desc { font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:var(--gray-dark); line-height:1.5; margin-bottom:18px; }
+    .sv-blush .sv-list, .sv-blush .sv-row { border-color:rgba(26,26,26,.16); }
+    .sv-blush .sv-row-cap { color:var(--rose-dark); }
     .sv-row:focus-visible, .sv-all:focus-visible, .sv-hero-hs:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
     .sv-hero-hs { color:var(--rose-dark); text-decoration:underline; text-decoration-color:var(--rose-light); text-decoration-thickness:1px; text-underline-offset:4px; display:inline-block; padding:12px 0; margin:-12px 0; }
     .sv-visit { margin-top:22px; }
@@ -478,14 +481,13 @@
       .sv-list { margin-bottom:10px; }
       .sv-row { min-height:62px; padding:10px 0; }
       .sv-row-name { font-size:21px; }
-      .sv-band { grid-template-columns:1fr; gap:0; }
-      .sv-band-l { padding:30px 28px 6px; }
-      .sv-band-desc { font-size:18px; margin-bottom:6px; }
-      .sv-band-l .sv-all { display:none; }
-      .sv-band-r { padding:0 28px 14px; }
-      .sv-band .sv-row { min-height:56px; padding:8px 0; }
-      .sv-band .sv-row-cap { display:none; }
-      .sv-band .sv-row:last-child { border-bottom:none; }
+      /* Home Service stays short on phones: three plain rows, as before. */
+      .sv-card.sv-blush { padding-bottom:14px; }
+      .sv-desc { font-size:18px; margin-bottom:12px; }
+      .sv-blush .sv-list { margin-bottom:0; }
+      .sv-blush .sv-row { min-height:56px; padding:8px 0; }
+      .sv-blush .sv-row-cap, .sv-blush .sv-all { display:none; }
+      .sv-blush .sv-row:last-child { border-bottom:none; }
     }
 
     /* ── BOOK BANNER ── */
@@ -1189,12 +1191,21 @@
           <a class="sv-row" href="/manicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Gel manicure</span><span class="sv-row-cap">Gel colour or a quick Express Manicure</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/biab-manicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">BIAB manicure</span><span class="sv-row-cap">Strengthening builder gel over natural nails</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/nail-art-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Nail art</span><span class="sv-row-cap">Four tiers, from cat eye to 3D</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
-          <a class="sv-row" href="/pedicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Pedicures</span><span class="sv-row-cap">Dry or wet, with or without gel colour</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
         </div>
         <a class="sv-all" href="/services#nail-services">All nail services and prices →</a>
       </div>
-      <div class="sv-card sv-rose">
+      <div class="sv-card sv-deep">
         <div class="sv-num">02</div>
+        <h3 class="sv-title">Pedicures</h3>
+        <div class="sv-list">
+          <a class="sv-row" href="/pedicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Pedicure prices</span><span class="sv-row-cap">Dry or wet, with or without gel colour</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/pedicure-kerobokan#dry-or-wet"><span class="sv-row-t"><span class="sv-row-name">Dry or wet?</span><span class="sv-row-cap">No soak, or a soak with callus and heel care and a massage</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+          <a class="sv-row" href="/pedicure-kerobokan#good-to-know"><span class="sv-row-t"><span class="sv-row-name">Hands and feet together</span><span class="sv-row-cap">Message us on WhatsApp first so both are free</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
+        </div>
+        <a class="sv-all" href="/services#pedicures">All pedicures and prices →</a>
+      </div>
+      <div class="sv-card sv-rose">
+        <div class="sv-num">03</div>
         <h3 class="sv-title">Lashes</h3>
         <div class="sv-list">
           <a class="sv-row" href="/lash-extensions-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Lash extensions</span><span class="sv-row-cap">Classic and Volume sets, and infills</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
@@ -1203,20 +1214,16 @@
         </div>
         <a class="sv-all" href="/services#lash-extensions">All lash services and prices →</a>
       </div>
-    </div>
-    <div class="sv-band reveal">
-      <div class="sv-band-l">
-        <div class="sv-num">03</div>
+      <div class="sv-card sv-blush">
+        <div class="sv-num">04</div>
         <h3 class="sv-title">Home Service</h3>
-        <p class="sv-band-desc">Nails and lashes at your villa, home or hotel.</p>
-        <a class="sv-all" href="/home-service-bali">Home service in Bali →</a>
-      </div>
-      <div class="sv-band-r">
+        <p class="sv-desc">Nails and lashes at your villa, home or hotel.</p>
         <div class="sv-list">
           <a class="sv-row" href="/home-service-bali#services"><span class="sv-row-t"><span class="sv-row-name">What we do at your place</span><span class="sv-row-cap">Manicures, dry pedicures, extensions and lashes</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/home-service-bali#pricing"><span class="sv-row-t"><span class="sv-row-name">What it costs</span><span class="sv-row-cap">Studio prices plus one travel fee per visit</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/home-service-bali#how-to-book"><span class="sv-row-t"><span class="sv-row-name">How to book</span><span class="sv-row-cap">Message us on WhatsApp with the date and your location pin</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
         </div>
+        <a class="sv-all" href="/home-service-bali">Home service in Bali →</a>
       </div>
     </div>
   </section>
