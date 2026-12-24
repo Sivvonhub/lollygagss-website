@@ -1,3 +1,35 @@
+v2.85 - 24 December 2026
+
+The home page first screen rebuilt, in English and Indonesian (/ and /id), from the picture Simon approved on 24 Dec, "Home - layout 1 with better labels" (Project docs claude/fable-brief-services-home-2026-12-24.md and claude/mockup-source-services-home-2026-12-24.md). Pull request 2 of 2; the services pages are v2.84. Everything below the first screen is as it was, apart from items 6 and 10.
+
+1. Laptop, left: the eyebrow, Lollygagss Studio, "Feel Beautiful", the existing H1 line with its home service link, one line "★ 5.0 on Google · Open every day, 09:00 to 19:00", then Book Now and View Services.
+
+2. Laptop, right: the BIAB photo tall, with the lash and nail art photos stacked beside it. Every frame is 3:4, the photos' own shape, so nothing is cropped at any width. That makes the two side photos smaller than in the approved picture, where they were cropped to a wide frame. The Nail Art photo ends level with the BIAB photo and the two labels start on one shared row, so the names and rose lines line up; the tops of the BIAB and Lashes photos are level too, and from 1200 px wide every description runs to two lines so the text ends level (Simon chose this from two mock-ups on 24 Dec, after the first build lined up the bottoms of the blocks and left the rose lines about 17 px apart). From 1000 to 1199 px the two side photos show the name and rose line only, because the Indonesian descriptions ran to three lines there. Browsers without subgrid (Safari before 16, Chrome before 117) get the first arrangement.
+
+3. Labels: the name in Playfair with a rose arrow and a rose line under it, then a description in italics. "BIAB Manicure / Strengthening builder gel over natural nails"; "Lashes / Classic and Volume sets, and infills"; "Nail Art / Four tiers, from cat eye to 3D". On hover the photo zooms slightly and the arrow moves; neither moves when reduced motion is set.
+
+4. Each photo and its label is one link, to /biab-manicure-kerobokan, /lash-extensions-kerobokan and /nail-art-kerobokan (the Indonesian twins on /id).
+
+5. Phone: Lollygagss Studio, the H1 line, the three photos whole in one row with the name and rose line only, the rating and hours line, View Services. "Feel Beautiful" and the hero Book Now are hidden on phones; Book Now is in the top bar and the bottom bar. At 390 x 664 the last button ends 103 px above the bottom bar. Between 769 and 999 px the same stacked layout is used, with both buttons.
+
+6. Nails card: a new first row, "Gel manicure / Gel colour or a quick Express Manicure", to /manicure-kerobokan. Indonesian: "Nail gel / Warna gel atau Express Manicure yang cepat", to /id/manicure-kerobokan.
+
+7. The rating number comes from the live feed /api/reviews, through the request the page already made for the reviews lower down (still one request). No rating is typed into the page. Until the feed answers, the rating's place in the line is kept by an unseen stand-in, so nothing moves when it arrives. If the feed fails, or with no script, the line shows the hours alone.
+
+8. The three first-screen photos load as AVIF, WebP or JPEG at 400 to 1200 px wide, picked by the browser for the space they fill, with width and height set. The tall photo is preloaded as AVIF. Measured in Chrome on a private copy: layout shift 0 on phone and laptop in both languages; a phone loads the three 400 px AVIF files.
+
+9. BIAB guide (journal/biab-bali): the sentence "For most people that is a shorter ride than crossing their own suburb on a Saturday." is gone (Simon, 24 Dec).
+
+10. Studio Services is four cards (added 25 Dec, after Simon noticed pedicures were not showcased and chose this from the mock-ups): Nails, Pedicures, Lashes, Home Service, two by two on laptops and one under the other on phones. The first screen keeps its three photos. Pedicures moved out of the Nails card into a card of their own, in the site's dark rose: "Pedicure prices / Dry or wet, with or without gel colour" to /pedicure-kerobokan; "Dry or wet? / No soak, or a soak with callus and heel care and a massage" to /pedicure-kerobokan#dry-or-wet; "Hands and feet together / Message us on WhatsApp first so both are free" to /pedicure-kerobokan#good-to-know; and "All pedicures and prices" to /services#pedicures. Nails keeps Gel manicure, BIAB manicure and Nail art. Home Service was a band under the two cards and is now the fourth card, with the same words, three rows and link; on phones it stays short, as before. The label under the tall photo stays "BIAB Manicure" (Simon, 25 Dec). On a 390 px phone the section is 1,893 px tall in place of 1,518 px.
+
+Also: the old first screen's soft moving background is gone with the old layout; the new block has a plain blush gradient, as in the approved picture.
+
+New Indonesian lines, for Dianti to read: "Nail gel" / "Warna gel atau Express Manicure yang cepat" (the new row); "di Google" (in "★ 5.0 di Google"). The three photo labels and "Buka setiap hari, 09.00–19.00" are words already on the Indonesian home page. Added 25 Dec with the Pedicure card: "Tanpa rendam, atau rendam dengan perawatan kapalan dan tumit serta pijat" and "Daftar harga pedicure". Its other lines are already on the Indonesian pages: "Harga pedicure", "Kering atau basah?" and "Tangan dan kaki sekaligus" are headings on /id/pedicure-kerobokan, and "Chat kami dulu lewat WhatsApp supaya keduanya tersedia" is a sentence there.
+
+Checks: npm test 472 pass on this branch (455 on main; test/home-first-screen.test.mjs is new, 17 tests). The four cards were checked in Chrome on a private copy in both languages at 360, 390, 768, 1024, 1280 and 1514 px: no sideways scroll, no missing file, no script errors, every row at least 56 px tall and every card link 44 px. Measured in Chrome at 1000, 1024, 1100, 1199, 1200, 1280, 1366, 1514 and 1920 px in both languages: photo tops level, photo bottoms level, names and rose lines level. scripts/check-b5-guards.mjs: only these three pages differ, in the page hash; WhatsApp links, Fresha links, GA4, book_click, title, description, canonical and structured data counts are the same. sync-dates set / and /id to 2026-12-24 in sitemap.xml (the BIAB guide already carried that date). Chrome on a private copy with outside addresses blocked, both languages, at 360, 390, 768, 1024 and 1280 px and the first screen at 390 x 664: no sideways scroll, no missing file, no script errors, and every button in the new block at least 44 px tall. No text was removed from either home page.
+
+Not changed: Book link addresses, WhatsApp lines, the wa-opener block, GA4, Clarity, book_click, the arrival counter, titles, descriptions, canonical, hreflang, page addresses, structured data, llms.txt, api/_hit-shared.js, the top bar, the footer, the landing pages and every other page.
+
 v2.84 - 24 December 2026
 
 The services pages rebuilt as a menu, in English and Indonesian (/services and /id/services), from the mock-up Simon chose on 24 Dec (Project docs claude/fable-brief-services-home-2026-12-24.md and claude/mockup-source-services-home-2026-12-24.md). Pull request 1 of 2; the home page first screen follows as v2.85.
