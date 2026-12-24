@@ -35,7 +35,7 @@ const PAGES = [
     rows: [['Gel Manicure', 'Gel Manicure'], ['BIAB Manicure', 'BIAB Manicure (Builder Overlay)'], ['Express Manicure', 'Express Manicure'],
       ['Express Pedicure', 'Express Pedicure'], ['Express Gel Pedicure', 'Express Gel Pedicure'], ['Classic Pedicure', 'Classic Pedicure'], ['Gel Pedicure', 'Gel Pedicure'],
       ['Gel Tip Extensions', 'Gel Tip Extensions'], ['Hard Gel Extensions', 'Hard Gel Extensions'], ['Gel Removal', 'Gel Removal'], ['Hard Gel & Extension Removal', 'Hard Gel & Extension Removal'],
-      ['Effects (Cat Eye or Glitter)', 'Nail Art: Effects (Cat Eye or Glitter)'], ['Simple', 'Nail Art: Simple', true], ['Detailed', 'Nail Art: Detailed', true], ['Advanced', 'Nail Art: Advanced', true],
+      ['Effects (Cat Eye or Glitter)', 'Effects (Cat Eye or Glitter)'], ['Simple', 'Simple', true], ['Detailed', 'Detailed', true], ['Advanced', 'Advanced', true],
       ['Classic Lashes', 'Classic Lashes'], ['Volume Lashes', 'Volume Lashes'], ['Classic Lash Infill', 'Classic Lash Infill'], ['Volume Lash Infill', 'Volume Lash Infill'], ['Lash Removal', 'Lash Removal']],
     links: ['/manicure-kerobokan', '/biab-manicure-kerobokan', '/pedicure-kerobokan', '/nail-art-kerobokan', '/lash-extensions-kerobokan', '/home-service-bali'],
     friend: {
@@ -67,7 +67,7 @@ const PAGES = [
     rows: [['Manikur Gel', 'Manikur Gel'], ['Manikur BIAB', 'Manikur BIAB (Builder Overlay)'], ['Express Manicure', 'Express Manicure'],
       ['Express Pedicure', 'Express Pedicure'], ['Express Gel Pedicure', 'Express Gel Pedicure'], ['Classic Pedicure', 'Classic Pedicure'], ['Gel Pedicure', 'Gel Pedicure'],
       ['Ekstensi Tip Gel', 'Ekstensi Tip Gel'], ['Ekstensi Hard Gel', 'Ekstensi Hard Gel'], ['Pelepasan Gel', 'Pelepasan Gel'], ['Pelepasan Hard Gel & Ekstensi', 'Pelepasan Hard Gel & Ekstensi'],
-      ['Effects (Cat Eye atau Glitter)', 'Seni Kuku: Effects (Cat Eye atau Glitter)'], ['Sederhana', 'Seni Kuku: Sederhana', true], ['Detail', 'Seni Kuku: Detail', true], ['Lanjutan', 'Seni Kuku: Lanjutan', true],
+      ['Effects (Cat Eye atau Glitter)', 'Effects (Cat Eye atau Glitter)'], ['Sederhana', 'Sederhana', true], ['Detail', 'Detail', true], ['Lanjutan', 'Lanjutan', true],
       ['Bulu Mata Classic', 'Bulu Mata Classic'], ['Bulu Mata Volume', 'Bulu Mata Volume'], ['Isi Ulang Bulu Mata Classic', 'Isi Ulang Bulu Mata Classic'], ['Isi Ulang Bulu Mata Volume', 'Isi Ulang Bulu Mata Volume'], ['Pelepasan Bulu Mata', 'Pelepasan Bulu Mata']],
     links: ['/id/manicure-kerobokan', '/id/biab-manicure-kerobokan', '/id/pedicure-kerobokan', '/id/nail-art-kerobokan', '/id/lash-extensions-kerobokan', '/id/home-service-bali'],
     friend: {
@@ -172,7 +172,10 @@ for (const P of PAGES) {
     const ld = ldBlock(html, 'Service');
     assert.equal(ld.serviceType, 'Nail Salon');
     const offers = ld.hasOfferCatalog.itemListElement;
-    assert.deepEqual(offers.map((o) => o.itemOffered.name), P.rows.map((r) => r[1]));
+    // v2.84: the services page rows dropped the "Nail Art:" prefix; the Service JSON-LD keeps it.
+    const artPrefix = P.lang === 'en' ? 'Nail Art: ' : 'Seni Kuku: ';
+    const ldName = (n) => (/^(?:Effects \(Cat Eye (?:or|atau) Glitter\)|Simple|Detailed|Advanced|Sederhana|Detail|Lanjutan)$/.test(n) ? artPrefix + n : n);
+    assert.deepEqual(offers.map((o) => o.itemOffered.name), P.rows.map((r) => ldName(r[1])));
     items.forEach(([, , time, from, idr, shown], i) => {
       const there = rows[P.rows[i][1]];
       assert.equal(+idr, rpToInt(shown));

@@ -35,10 +35,10 @@ const PAGES = [
       ['BIAB Manicure (Builder Overlay)', 'BIAB Manicure (Builder Overlay)', false],
       ['Gel Removal', 'Gel Removal', false],
       ['Hard Gel & Extension Removal', 'Hard Gel & Extension Removal', false],
-      ['Effects (Cat Eye or Glitter)', 'Nail Art: Effects (Cat Eye or Glitter)', false],
-      ['Simple', 'Nail Art: Simple', true],
-      ['Detailed', 'Nail Art: Detailed', true],
-      ['Advanced', 'Nail Art: Advanced', true],
+      ['Effects (Cat Eye or Glitter)', 'Effects (Cat Eye or Glitter)', false],
+      ['Simple', 'Simple', true],
+      ['Detailed', 'Detailed', true],
+      ['Advanced', 'Advanced', true],
     ],
     first: ['What is included in a BIAB manicure?', 'A dry manicure and cuticle care, then a builder gel overlay that strengthens your own nails, in the colour of your choice or left clear. Allow 1 hour 30 minutes. It is Rp 325.000. Nail art and removal are extra.'],
     lasts: ['How long does BIAB last?', 'Three to four weeks for most clients.'],
@@ -65,10 +65,10 @@ const PAGES = [
       ['Manikur BIAB (Builder Overlay)', 'Manikur BIAB (Builder Overlay)', false],
       ['Pelepasan Gel', 'Pelepasan Gel', false],
       ['Pelepasan Hard Gel & Ekstensi', 'Pelepasan Hard Gel & Ekstensi', false],
-      ['Effects (Cat Eye atau Glitter)', 'Seni Kuku: Effects (Cat Eye atau Glitter)', false],
-      ['Sederhana', 'Seni Kuku: Sederhana', true],
-      ['Detail', 'Seni Kuku: Detail', true],
-      ['Lanjutan', 'Seni Kuku: Lanjutan', true],
+      ['Effects (Cat Eye atau Glitter)', 'Effects (Cat Eye atau Glitter)', false],
+      ['Sederhana', 'Sederhana', true],
+      ['Detail', 'Detail', true],
+      ['Lanjutan', 'Lanjutan', true],
     ],
     first: ['Apa yang termasuk dalam Manikur BIAB?', 'Manikur kering dan perawatan kutikula, lalu lapisan builder gel penguat di atas kuku asli, dengan warna pilihan Anda atau dibiarkan bening. Lamanya 1 jam 30 menit. Harganya Rp 325.000. Nail art dan pelepasan dikenakan biaya terpisah.'],
     lasts: ['Berapa lama BIAB bertahan?', 'Tiga sampai empat minggu untuk kebanyakan klien.'],
@@ -166,7 +166,10 @@ for (const P of PAGES) {
 
   test(`${P.file}: prices and times equal ${P.services} and the Service JSON-LD`, () => {
     const offers = ldBlock(html, 'Service').hasOfferCatalog.itemListElement;
-    assert.deepEqual(offers.map((o) => o.itemOffered.name), P.rows.map((r) => r[1]));
+    // v2.84: the services page rows dropped the "Nail Art:" prefix; the Service JSON-LD keeps it.
+    const artPrefix = P.lang === 'en' ? 'Nail Art: ' : 'Seni Kuku: ';
+    const ldName = (n) => (/^(?:Effects \(Cat Eye (?:or|atau) Glitter\)|Simple|Detailed|Advanced|Sederhana|Detail|Lanjutan)$/.test(n) ? artPrefix + n : n);
+    assert.deepEqual(offers.map((o) => o.itemOffered.name), P.rows.map((r) => ldName(r[1])));
     items.forEach(([, , time, from, idr, shown], i) => {
       const there = rows[P.rows[i][1]];
       assert.equal(+idr, rpToInt(shown));

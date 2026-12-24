@@ -185,8 +185,8 @@ test('Indonesian manicure and pedicure pages use the price list words: teknisi, 
 });
 
 test('pedicure pages: new intro and heading, real photos, and the French tips note on the Classic card only', () => {
-  const simple = /class="svc-name">Nail Art: Simple<[\s\S]*?class="svc-price" data-idr="(\d+)"/.exec(read('services.html'));
-  assert.equal(+simple[1], 150000, 'Nail Art: Simple on the services page');
+  const simple = /class="svc-name">Simple<[\s\S]*?class="svc-price" data-idr="(\d+)"/.exec(read('services.html'));
+  assert.equal(+simple[1], 150000, 'Simple (nail art) on the services page');
   for (const [f, h2, note, intro] of [
     ['pedicure-kerobokan.html', 'Pedicure Prices',
       'Shown with gel colour and French tips. French tips are nail art and cost extra, from <span data-idr="150000">Rp 150.000</span>.',
