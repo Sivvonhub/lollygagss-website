@@ -1,3 +1,19 @@
+v2.86 - 25 December 2026
+
+The last small update before the page freeze: three changes and nothing else (Project doc claude/fable-brief-last-small-update-2026-12-25.md, on Simon's yes of 25 Dec).
+
+1. BIAB guide title (journal/biab-bali). The page title, og:title and twitter:title are now "What Is BIAB? Builder Gel Nails in Bali | Lollygagss" (was "What Is BIAB? Gel Nails in Bali from Rp 325k — Lollygagss"), and the Article headline in the structured data is "What Is BIAB? Builder Gel Nails in Bali". The heading on the page, the description, the address and Lina's full name in the byline are as they were.
+
+2. Footer year. "2026 " is out of the copyright line on all 25 pages that have one: 24 now read "© Lollygagss Studio. Bali, Indonesia." and links.html reads "© Lollygagss Studio · Kerobokan, Bali". Nothing else on the line changed. The error page (404.html) has no footer and is untouched.
+
+3. Old address. vercel.json has two new permanent redirects: /service to /services, and /id/service to /id/services.
+
+No Indonesian wording changed.
+
+Checks: npm test 495 pass (491 before; test/footer-and-redirects.test.mjs is new, 4 tests: no page carries a year in its copyright line, the line is otherwise as before, both redirects, and the BIAB guide title in its four places). scripts/check-b5-guards.mjs against main: 25 pages differ in the page hash, and the BIAB guide also in its title; WhatsApp links, Fresha links, GA4, book_click, descriptions, canonical and structured data counts are the same on every page. sync-dates set all 24 sitemap pages to 2026-12-25, and the Article dateModified on the four guides, because the footer line is visible text on every page; links.html is not in the sitemap.
+
+Not changed: prices, Book link addresses, WhatsApp lines, the wa-opener block, GA4, Clarity, book_click, the arrival counter, descriptions, canonical, hreflang, page addresses, llms.txt, api/_hit-shared.js, and every sentence in the guides.
+
 v2.85 - 24 December 2026
 
 The home page first screen rebuilt, in English and Indonesian (/ and /id), from the picture Simon approved on 24 Dec, "Home - layout 1 with better labels" (Project docs claude/fable-brief-services-home-2026-12-24.md and claude/mockup-source-services-home-2026-12-24.md). Pull request 2 of 2; the services pages are v2.84. Everything below the first screen is as it was, apart from items 6 and 10.
