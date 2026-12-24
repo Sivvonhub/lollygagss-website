@@ -16,7 +16,7 @@ All 22 rows keep their price, time and Book link. The tables were moved, not ret
 
 5. Card photos: small whole photos in the photo's own shape (four landscape, the nail art one portrait), not circles. Nothing is cropped. Alt text is the text these photos already carry on the landing pages.
 
-6. One rule above the links at the foot of each card, close to the last row.
+6. One rule above the links at the foot of each card, close to the last row. Added 25 Dec, after Simon chose "option A" from three mock-ups: the ten links inside the five cards keep their words but are set in quieter type (13.5 px sentence case in place of 11 px spaced capitals, with less space around them). A link that runs to two lines breaks evenly, so the arrow never sits on a line of its own. On a 390 px phone the Manicures card is 687 px tall in place of 763 px. No wording changed in either language, and the link in the home service band is as it was.
 
 7. The link "Nail salon in Kerobokan: location, hours and directions" is back in Manicures. The link from Extensions and Removal to the gel, BIAB or extensions guide uses the words that link already has on the page.
 
@@ -26,7 +26,7 @@ Also gone, as in the mock-up: the section numbers 01 to 08, "Display prices in:"
 
 New Indonesian lines, for Dianti to read: "Semua layanan kuku dan bulu mata, lengkap dengan durasi dan harganya. Ketuk Pesan di baris mana pun untuk melihat jadwal yang tersedia."; "Harga dalam"; "Kering atau basah"; "Pedikur Kering" / "Tanpa rendam"; "Pedikur Basah" / "Rendam, perawatan kapalan dan tumit, pijat"; "Ekstensi dan Pelepasan"; "Tip gel · Hard gel"; "Ditambahkan ke layanan gel apa pun"; "Classic · Volume · Isi ulang"; "Kami datang ke tempat Anda"; "Di seluruh kuku, atau beberapa kuku aksen dengan titik, garis, atau satu warna."
 
-Checks: npm test 472 pass (455 before; test/services-menu.test.mjs is new, 17 tests, and seven tests now expect the new row names and the fold-out questions). scripts/check-b5-guards.mjs: only these two pages differ, in the page hash; WhatsApp links, Fresha links, GA4, book_click, title, description, canonical and structured data counts are the same. sync-dates set both pages to 2026-12-24 in sitemap.xml. Chrome on a private copy with outside addresses blocked, both languages, at 360, 390, 768, 1024 and 1280 px and the first screen at 390 x 664: no sideways scroll, no missing file, no script errors, and every button on the page itself at least 44 px tall.
+Checks: npm test 474 pass (455 before; test/services-menu.test.mjs is new, 19 tests, and seven tests now expect the new row names and the fold-out questions). scripts/check-b5-guards.mjs: only these two pages differ, in the page hash; WhatsApp links, Fresha links, GA4, book_click, title, description, canonical and structured data counts are the same. sync-dates set both pages to 2026-12-24 in sitemap.xml. Chrome on a private copy with outside addresses blocked, both languages, at 360, 390, 768, 1024 and 1280 px and the first screen at 390 x 664: no sideways scroll, no missing file, no script errors, and every button on the page itself at least 44 px tall.
 
 Not changed: Book link addresses, WhatsApp lines, the wa-opener block, GA4, Clarity, book_click, the arrival counter, titles, descriptions, canonical, hreflang, page addresses, structured data, llms.txt, api/_hit-shared.js, the top bar, the footer and every other page.
 

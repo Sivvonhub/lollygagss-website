@@ -162,6 +162,20 @@ for (const P of PAGES) {
     }
   });
 
+  test(`${P.file}: links inside the cards are in quiet sentence-case type, with the same words`, () => {
+    const rule = /\.mv-card \.journal-card-link \{([^}]*)\}/.exec(css)[1];
+    assert.match(rule, /text-transform:none/);
+    assert.match(rule, /font-size:13\.5px/);
+    assert.match(rule, /letter-spacing:\.2px/);
+    // Ten links in the five cards, each still carrying its full wording and arrow.
+    const cards = main.slice(main.indexOf('<div class="mv-cols">'), main.indexOf('id="home-service"'));
+    const links = cards.match(/<a class="journal-card-link" href="[^"]+">[^<]+<\/a>/g);
+    assert.equal(links.length, 10);
+    for (const l of links) assert.match(l, /\u2192<\/a>$/);
+    // The home service band keeps its own link style.
+    assert.doesNotMatch(css, /\.mv-hs-text \.journal-card-link \{[^}]*text-transform:none/);
+  });
+
   test(`${P.file}: buttons are at least 44 px tall, one H1, no em dash`, () => {
     assert.match(css, /\.mv-bar \.svc-jump a \{[^}]*min-height:44px/);
     assert.match(css, /\.mv-card \.btn-book-row, \.mv-hs \.btn-book-row \{[^}]*min-height:44px/);
