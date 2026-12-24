@@ -745,25 +745,8 @@
       position:sticky; top:var(--nav-h); z-index:50;
     }
     .currency-bar > span { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gray); }
-    .currency-pills { display:flex; gap:4px; }
-    .pill {
-      font-family:'Jost',sans-serif; font-size:11px; font-weight:500;
-      padding:6px 16px; border:1px solid var(--gray-light);
-      background:none; cursor:pointer; border-radius:100px; transition:all .2s; color:var(--gray-dark);
-    }
-    .pill.active { background:var(--black); color:var(--white); border-color:var(--black); }
 
     .svc-section { padding:64px 48px; max-width:1100px; margin:0 auto; }
-    .svc-header {
-      display:flex; align-items:flex-start; justify-content:space-between;
-      margin-bottom:36px; padding-bottom:20px; border-bottom:2px solid var(--black);
-      gap:24px;
-    }
-    .design-note {
-      background:var(--blush); border-left:3px solid var(--rose);
-      padding:14px 18px; font-family:'Cormorant Garamond',serif;
-      font-size:15px; font-style:italic; color:var(--gray-dark); max-width:260px;
-    }
 
     .svc-table { width:100%; border-collapse:collapse; }
     .svc-table th {
@@ -801,23 +784,10 @@
     .svc-jump a:hover { background:var(--rose); color:var(--white); }
     .svc-section[id] { scroll-margin-top:150px; }
     .svc-intro { font-family:'Jost',sans-serif; font-size:13px; color:var(--gray-dark); margin-top:10px; max-width:520px; line-height:1.6; }
-    .pedi-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
-    .pedi-col h3 { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:500; margin:0; }
-    .pedi-col .pedi-sub { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--rose-dark); margin:4px 0 6px; padding-bottom:12px; border-bottom:1px solid var(--gray-light); }
-    .pedi-grid .svc-table thead { display:none; }
-    .pedi-grid .svc-table, .pedi-grid .svc-table tbody { display:block; width:100%; }
-    .pedi-grid .svc-table tr { display:grid; grid-template-columns:auto auto 1fr; grid-template-areas:"name name name" "price dur book"; align-items:center; gap:10px 14px; padding:20px 0; border-bottom:1px solid var(--blush); }
-    .pedi-grid .svc-table td { display:block; padding:0; border-bottom:0; }
-    .pedi-grid .svc-table td:nth-child(1) { grid-area:name; }
-    .pedi-grid .svc-table td:nth-child(2) { grid-area:dur; }
-    .pedi-grid .svc-table td:nth-child(3) { grid-area:price; }
-    .pedi-grid .svc-table td:nth-child(4) { grid-area:book; text-align:right; }
     @media(max-width:768px) {
       .svc-jump { margin-left:0; flex-basis:100%; padding-bottom:2px; }
       .svc-section[id] { scroll-margin-top:170px; }
-      .pedi-grid { grid-template-columns:1fr; gap:36px; }
     }
-    .section-divider { height:1px; background:var(--gray-light); margin:0 48px; }
 
     /* ── ABOUT ── */
     .about-grid { display:grid; grid-template-columns:1fr 1fr; min-height:75vh; }
@@ -1023,7 +993,6 @@
       .about-content { padding:60px 32px; }
       .contact-info { padding:60px 32px; }
       .currency-bar { padding:12px 24px; gap:8px; flex-wrap:wrap; }
-      .svc-header { flex-direction:column; }
       .svc-table thead { display:none; }
       .svc-table, .svc-table tbody { display:block; width:100%; }
       .svc-table tr { display:grid; grid-template-columns:auto auto 1fr; grid-template-areas:"name name name" "price dur book"; align-items:center; gap:10px 14px; padding:20px 0; border-bottom:1px solid var(--blush); }
@@ -1145,6 +1114,116 @@
     .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
     .journal-card-link { display:inline-block; padding:8px 0; }
     .currency-bar > .fx-note { font-family:'Jost',sans-serif; font-size:11px; color:var(--gray-dark); letter-spacing:.3px; text-transform:none; flex-basis:100%; }
+
+    /* ── SERVICES PAGE AS A MENU (v2.84) ──
+       Blush heading block, sticky jump buttons, five cards, home service as a dark
+       band, reviews under the menu, questions that fold open. */
+    .mv-hero { background:var(--blush); color:var(--black); padding:44px 48px 30px; text-align:left; }
+    .mv-hero > * { max-width:1100px; margin-left:auto; margin-right:auto; }
+    .mv-hero .section-label { color:var(--rose-dark); }
+    .mv-hero .section-title { color:var(--black); font-size:clamp(28px,4vw,46px); line-height:1.12; margin-top:8px; }
+    .mv-hero p.mv-intro { font-family:'Cormorant Garamond',serif; font-size:21px; font-style:italic; color:var(--gray-dark); margin-top:12px; line-height:1.45; }
+    .mv-hero .hero-rating { justify-content:flex-start; margin-top:16px; min-height:26px; }
+    .mv-hero .hero-rating-stars { color:var(--rose); }
+    .mv-hero .hero-rating-score { color:var(--black); }
+    .mv-hero .hero-rating-link { color:var(--rose-dark); border-bottom-color:var(--rose-light); }
+    .mv-hero .hero-rating-link:hover { color:var(--black); }
+    /* Currency menu in the heading block: phones only. Laptops use the menu in the top bar. */
+    .mv-curs { display:none; align-items:center; gap:8px; font-family:'Jost',sans-serif; font-size:12px; color:var(--gray-dark); margin-top:6px; }
+    .mv-curs select { font:500 13px 'Jost',sans-serif; color:var(--black); background:transparent; border:0; border-bottom:1px solid var(--rose); border-radius:0; min-height:44px; padding:0 4px; cursor:pointer; }
+    .currency-bar.mv-bar { padding:8px 48px; background:var(--white); flex-wrap:wrap; gap:0; }
+    .mv-bar .svc-jump { margin:0 auto; width:100%; max-width:1100px; gap:8px; }
+    .mv-bar .svc-jump a { font-size:12px; padding:0 16px; min-height:44px; display:inline-flex; align-items:center; }
+    .mv-bar > .fx-note { width:100%; max-width:1100px; margin:6px auto 2px; }
+    .mv-wrap { background:var(--white); padding:40px 48px 56px; }
+    /* Laptops: a two-column grid. Manicures sits beside Extensions and Removal, Pedicures beside
+       Lash Extensions, and Nail Art runs across both, so the columns end together. The cards stay
+       in the order of the jump buttons in the page; only their place on the grid changes. */
+    .mv-cols { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    #nail-services { grid-area:1 / 1; } #extensions { grid-area:1 / 2; }
+    #pedicures { grid-area:2 / 1; } #lash-extensions { grid-area:2 / 2; }
+    #nail-art { grid-area:3 / 1 / auto / -1; }
+    .mv-card { display:flex; flex-direction:column; min-width:0; }
+    .mv-card .mv-more { margin-top:auto; }
+    #nail-art .svc-table tbody { display:grid; grid-template-columns:1fr 1fr; column-gap:56px; }
+    #nail-art .svc-table tr:nth-last-child(-n+2) { border-bottom:0; }
+    .svc-section.mv-card { background:var(--cream); border:1px solid var(--gray-light); padding:24px 28px 18px; margin:0; max-width:none; scroll-margin-top:144px; }
+    .mv-head { display:flex; align-items:center; gap:16px; padding-bottom:14px; border-bottom:2px solid var(--black); }
+    /* Card photo: small and whole. The frame takes the photo's own shape, nothing is cropped. */
+    .mv-thumb { flex:none; display:block; line-height:0; }
+    .mv-thumb img { height:78px; width:auto; display:block; }
+    .mv-head .section-title { font-size:28px; line-height:1.15; margin:0; }
+    .mv-sub { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--rose-dark); margin-top:4px; }
+    .mv-note { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; line-height:1.45; color:var(--gray-dark); margin:12px 0 0; }
+    /* Sub-heading band inside a card: Dry and Wet Pedicures, Nail Removal, Lash Infills */
+    .mv-h3 { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; line-height:1.2; background:var(--blush); border-left:3px solid var(--rose); padding:12px 14px; margin:14px 0 0; }
+    .mv-h3 span { display:block; font-family:'Jost',sans-serif; font-weight:400; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--rose-dark); margin-top:4px; line-height:1.5; }
+    .svc-table + .mv-h3 { margin-top:10px; }
+    /* Rows: name, price and Book on one line; time under the name; what is included across the full width */
+    .mv-card .svc-table thead, .mv-hs .svc-table thead { display:none; }
+    .mv-card .svc-table, .mv-card .svc-table tbody, .mv-hs .svc-table, .mv-hs .svc-table tbody { display:block; width:100%; }
+    .mv-card .svc-table tr, .mv-hs .svc-table tr { display:grid; grid-template-columns:1fr auto auto; grid-template-areas:"name price book" "dur price book" "desc desc desc" "link link link"; align-items:start; gap:2px 14px; padding:14px 0; border-bottom:1px solid var(--gray-light); }
+    .mv-card .svc-table tr:last-child, .mv-hs .svc-table tr:last-child { border-bottom:0; }
+    .mv-card .svc-table td, .mv-hs .svc-table td { display:contents; }
+    .mv-card .svc-name, .mv-hs .svc-name { grid-area:name; align-self:end; font-family:'Jost',sans-serif; font-size:16px; font-weight:500; line-height:1.3; color:var(--black); padding-top:3px; }
+    .mv-card .svc-dur, .mv-hs .svc-dur { grid-area:dur; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gray-dark); }
+    .mv-card .svc-desc, .mv-hs .svc-desc { grid-area:desc; font-family:'Cormorant Garamond',serif; font-size:17px; letter-spacing:0; line-height:1.4; color:var(--gray-dark); margin-top:6px; }
+    .mv-card td .journal-card-link { grid-area:link; justify-self:start; margin-top:4px; }
+    .mv-card .svc-table td:nth-child(3), .mv-hs .svc-table td:nth-child(3) { display:block; grid-area:price; text-align:right; white-space:nowrap; padding:8px 0 0; border:0; }
+    .mv-card .svc-price, .mv-hs .svc-price { font-size:21px; }
+    .mv-card .svc-note { text-align:right; }
+    .mv-card .btn-book-row, .mv-hs .btn-book-row { grid-area:book; margin-left:0; min-height:44px; padding:0 16px; display:inline-flex; align-items:center; justify-content:center; background:var(--white); }
+    .mv-card .btn-book-row:hover, .mv-hs .btn-book-row:hover { background:var(--rose-dark); color:var(--white); }
+    /* Links under the rows: one rule above them, close to the last row */
+    .mv-more { padding-top:4px; border-top:1px solid var(--gray-light); display:flex; flex-direction:column; align-items:flex-start; }
+    .mv-more .journal-card-link { margin-top:0; line-height:1.5; }
+    /* Home service band */
+    .mv-hs { background:var(--black); color:var(--white); padding:56px 48px; scroll-margin-top:124px; }
+    .mv-hs-in { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+    .mv-hs .section-label { color:var(--rose-light); }
+    .mv-hs .section-title { color:var(--white); }
+    .mv-hs .svc-intro { color:rgba(255,255,255,.82); font-family:'Cormorant Garamond',serif; font-size:19px; line-height:1.5; max-width:none; margin-top:0; }
+    .mv-hs-text .journal-card-link { color:var(--rose-light); display:inline-block; margin-top:14px; }
+    .mv-hs-rows { background:var(--white); color:var(--black); padding:10px 24px 16px; border-top:3px solid var(--rose); }
+    .mv-hs-rows .mv-note { font-size:16px; margin-top:2px; padding-top:12px; border-top:1px solid var(--gray-light); }
+    /* Questions fold out, as on the landing pages */
+    details.faq-item { padding:0; }
+    details.faq-item > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 0; min-height:44px; }
+    details.faq-item > summary::-webkit-details-marker { display:none; }
+    details.faq-item > summary::after { content:'+'; font-family:'Jost',sans-serif; font-size:22px; font-weight:300; line-height:1; color:var(--rose-dark); flex:none; }
+    details.faq-item[open] > summary::after { content:'\2212'; }
+    details.faq-item > summary:focus-visible { outline:2px solid var(--rose-dark); outline-offset:4px; }
+    details.faq-item .faq-q { margin:0; font-size:19px; line-height:1.3; }
+    details.faq-item .faq-a { padding:0 0 20px; font-size:18px; font-weight:400; }
+    #questions, #reviews { scroll-margin-top:124px; }
+    /* One column below laptop width, in page order. */
+    @media(max-width:999px) {
+      .mv-cols { display:flex; flex-direction:column; gap:20px; }
+      #nail-art .svc-table tbody { display:block; }
+      #nail-art .svc-table tr:nth-last-child(2) { border-bottom:1px solid var(--gray-light); }
+      .mv-hs-in { grid-template-columns:1fr; gap:24px; }
+    }
+    @media(max-width:768px) {
+      .mv-hero { padding:26px 20px 12px; }
+      .mv-hero .section-title { font-size:27px; }
+      .mv-hero p.mv-intro { font-size:18px; margin-top:8px; }
+      .mv-hero .hero-rating { min-height:26px; margin-top:10px; gap:10px; }
+      .mv-curs { display:flex; }
+      .currency-bar.mv-bar { padding:8px 0 8px 20px; gap:0; }
+      .mv-bar .svc-jump { padding-right:20px; flex-basis:auto; padding-bottom:0; }
+      .mv-bar > .fx-note { padding-right:20px; }
+      .mv-wrap { padding:20px 12px 28px; }
+      .mv-cols { gap:16px; }
+      .svc-section.mv-card { padding:18px 16px 12px; scroll-margin-top:140px; }
+      .mv-head { gap:12px; padding-bottom:12px; }
+      .mv-thumb img { height:66px; }
+      .mv-head .section-title { font-size:24px; }
+      .mv-card .svc-table tr, .mv-hs .svc-table tr { padding:12px 0; gap:4px 10px; }
+      .mv-card .svc-price, .mv-hs .svc-price { font-size:19px; }
+      .mv-card .btn-book-row, .mv-hs .btn-book-row { padding:0 13px; }
+      .mv-hs { padding:40px 20px; }
+      .mv-hs-rows { padding:6px 16px 14px; }
+    }
   </style>
 </head>
 <body>
@@ -1205,39 +1284,465 @@
 <div id="page-services" class="page active">
 
   <!-- Hero -->
-  <div class="services-hero">
+  <div class="services-hero mv-hero">
     <p class="section-label">Our Menu</p>
     <h1 class="section-title">BIAB, Gel &amp; Lash Services in Kerobokan</h1>
-    <p>
-      Nail art Effects is a fixed price. The hand-painted tiers are starting prices: the final price depends on complexity and detail.
-    </p>
+    <p class="mv-intro">Every nail and lash service, with its time and price. Tap Book on any row to see the free times.</p>
     <div class="hero-rating" id="reviews-hero-badge"></div>
+    <!-- Phones: currency menu (laptops use the one in the top bar; setCurrency keeps the two in step) -->
+    <label class="mv-curs">Prices in <select class="mv-cur-select" onchange="setCurrency(this.value)"><option value="IDR">IDR</option><option value="AUD">AUD</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select></label>
   </div>
 
-  <!-- Currency bar (sticky) -->
-  <div class="currency-bar">
-    <span>Display prices in:</span>
-    <div class="currency-pills">
-      <button class="pill active" onclick="setCurrencyPill(this,'IDR')">IDR</button>
-      <button class="pill"        onclick="setCurrencyPill(this,'AUD')">AUD</button>
-      <button class="pill"        onclick="setCurrencyPill(this,'USD')">USD</button>
-      <button class="pill"        onclick="setCurrencyPill(this,'EUR')">EUR</button>
-      <button class="pill"        onclick="setCurrencyPill(this,'GBP')">GBP</button>
-    </div>
-    <span class="fx-note" id="fxNote" role="status" hidden></span>
+  <!-- Jump bar (sticky) -->
+  <div class="currency-bar mv-bar">
     <div class="svc-jump" role="navigation" aria-label="Jump to section">
-      <a href="#nail-services">Manicure</a>
-      <a href="#pedicures">Pedicure</a>
+      <a href="#nail-services">Manicures</a>
+      <a href="#pedicures">Pedicures</a>
       <a href="#extensions">Extensions</a>
-      <a href="#nail-art">Nail Art</a>
+      <a href="#nail-art">Nail art</a>
       <a href="#lash-extensions">Lashes</a>
       <a href="#home-service">Home service</a>
+      <a href="#questions">Questions</a>
+    </div>
+    <span class="fx-note" id="fxNote" role="status" hidden></span>
+  </div>
+
+  <!-- Menu: five cards, in the order of the jump buttons. Phones show them in one column.
+       Laptops show a grid: Manicures beside Extensions and Removal, Pedicures beside Lash
+       Extensions, then Nail Art across both columns, so no column ends above the other. -->
+  <div class="mv-wrap">
+    <div class="mv-cols">
+      <!-- ── MANICURES ── -->
+      <div class="svc-section mv-card" id="nail-services">
+        <div class="mv-head">
+          <picture class="mv-thumb">
+            <source type="image/avif" srcset="/images/services/manicure-gel-nude-kerobokan-400w.avif">
+            <source type="image/webp" srcset="/images/services/manicure-gel-nude-kerobokan-400w.webp">
+            <img src="/images/services/manicure-gel-nude-kerobokan-400w.jpg" width="400" height="300" alt="Gel manicure in one glossy nude pink at Lollygagss Studio, Kerobokan Bali" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="section-title">Manicures</h2>
+            <p class="mv-sub">Express · Gel · BIAB</p>
+          </div>
+        </div>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Express Manicure</div>
+                <div class="svc-desc">Dry manicure. Nails shaped, cuticles tidied and a nail vitamin finish. No soak, no polish.</div>
+              </td>
+              <td><div class="svc-dur">30m</div></td>
+              <td><div class="svc-price" data-idr="120000">Rp 120.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443577&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Gel Manicure</div>
+                <div class="svc-desc">Dry manicure prep with gel colour and a nail vitamin finish.</div>
+                <a class="journal-card-link" href="/journal/gel-biab-extensions-bali">Gel vs BIAB vs extensions, which is right for you? →</a>
+              </td>
+              <td><div class="svc-dur">1h</div></td>
+              <td><div class="svc-price" data-idr="195000">Rp 195.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443583&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">BIAB Manicure (Builder Overlay)</div>
+                <div class="svc-desc">Strengthening builder gel over natural nails. Includes dry manicure and cuticle care.</div>
+                <a class="journal-card-link" href="/journal/biab-bali">What is BIAB? Read our guide →</a>
+              </td>
+              <td><div class="svc-dur">1h 30m</div></td>
+              <td><div class="svc-price" data-idr="325000">Rp 325.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443614&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mv-more">
+          <a class="journal-card-link" href="/manicure-kerobokan">Gel manicure in Kerobokan: prices and what to know →</a>
+          <a class="journal-card-link" href="/biab-manicure-kerobokan">BIAB manicure in Kerobokan: prices and what it does →</a>
+          <a class="journal-card-link" href="/nail-salon-kerobokan">Nail salon in Kerobokan: location, hours and directions →</a>
+        </div>
+      </div>
+
+      <!-- ── PEDICURES ── -->
+      <div class="svc-section mv-card" id="pedicures">
+        <div class="mv-head">
+          <picture class="mv-thumb">
+            <source type="image/avif" srcset="/images/services/pedicure-white-gel-kerobokan-400w.avif">
+            <source type="image/webp" srcset="/images/services/pedicure-white-gel-kerobokan-400w.webp">
+            <img src="/images/services/pedicure-white-gel-kerobokan-400w.jpg" width="400" height="300" alt="Toenails in white gel colour after a pedicure at Lollygagss Studio, Kerobokan Bali" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="section-title">Pedicures</h2>
+            <p class="mv-sub">Dry or wet</p>
+          </div>
+        </div>
+        <h3 class="mv-h3">Dry Pedicures <span>No soak</span></h3>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Express Pedicure</div>
+                <div class="svc-desc">Dry pedicure. Toenails shaped, cuticles tidied and a nail vitamin finish. No soak, no polish.</div>
+              </td>
+              <td><div class="svc-dur">30m</div></td>
+              <td><div class="svc-price" data-idr="150000">Rp 150.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A28452259&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Express Gel Pedicure</div>
+                <div class="svc-desc">Dry pedicure with gel colour. Toenails shaped, cuticles tidied, gel colour and a nail vitamin finish. No soak.</div>
+              </td>
+              <td><div class="svc-dur">1h 30m</div></td>
+              <td><div class="svc-price" data-idr="225000">Rp 225.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A28452276&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 class="mv-h3">Wet Pedicures <span>Soak, callus and heel care, massage</span></h3>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Classic Pedicure</div>
+                <div class="svc-desc">Wet pedicure. Foot soak, cleaning, shaping, cuticle care, callus and heel care and vitamin oil, finished with a foot and calf massage. No polish.</div>
+              </td>
+              <td><div class="svc-dur">1h</div></td>
+              <td><div class="svc-price" data-idr="225000">Rp 225.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A26423237&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Gel Pedicure</div>
+                <div class="svc-desc">Wet pedicure with gel colour. Everything in the Classic Pedicure, the foot soak, callus and heel care and foot and calf massage included, finished with gel colour.</div>
+              </td>
+              <td><div class="svc-dur">1h 45m</div></td>
+              <td><div class="svc-price" data-idr="300000">Rp 300.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A26423238&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mv-more">
+          <a class="journal-card-link" href="/pedicure-kerobokan">Pedicures in Kerobokan: dry, wet and gel →</a>
+        </div>
+      </div>
+
+      <!-- ── EXTENSIONS AND REMOVAL ── -->
+      <div class="svc-section mv-card" id="extensions">
+        <div class="mv-head">
+          <picture class="mv-thumb">
+            <source type="image/avif" srcset="/images/services/nail-extensions-nude-kerobokan-400w.avif">
+            <source type="image/webp" srcset="/images/services/nail-extensions-nude-kerobokan-400w.webp">
+            <img src="/images/services/nail-extensions-nude-kerobokan-400w.jpg" width="400" height="300" alt="Nude nail extensions at Lollygagss Studio, Kerobokan Bali" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="section-title">Extensions and Removal</h2>
+            <p class="mv-sub">Gel tip · Hard gel</p>
+          </div>
+        </div>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Gel Tip Extensions</div>
+                <div class="svc-desc">Full set with plastic tips, gel colour and nail vitamin.</div>
+              </td>
+              <td><div class="svc-dur">1h 30m</div></td>
+              <td><div class="svc-price" data-idr="325000">Rp 325.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443597&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Hard Gel Extensions</div>
+                <div class="svc-desc">Hard gel built over a tip for strong, long-lasting length and shape. Removal priced separately.</div>
+              </td>
+              <td><div class="svc-dur">3h</div></td>
+              <td><div class="svc-price" data-idr="450000">Rp 450.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A25981382&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 class="mv-h3">Nail Removal</h3>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Hard Gel &amp; Extension Removal</div>
+                <div class="svc-desc">Safe removal of hard gel and nail tip extensions.</div>
+              </td>
+              <td><div class="svc-dur">45m</div></td>
+              <td><div class="svc-price" data-idr="100000">Rp 100.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443698&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Gel Removal</div>
+                <div class="svc-desc">Safe removal of gel polish.</div>
+              </td>
+              <td><div class="svc-dur">30m</div></td>
+              <td><div class="svc-price" data-idr="75000">Rp 75.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443694&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mv-more">
+          <a class="journal-card-link" href="/journal/gel-biab-extensions-bali">Gel vs BIAB vs extensions, which is right for you? →</a>
+        </div>
+      </div>
+
+      <!-- ── NAIL ART ── -->
+      <div class="svc-section mv-card" id="nail-art">
+        <div class="mv-head">
+          <picture class="mv-thumb">
+            <source type="image/avif" srcset="/images/services/advanced-3d-nail-art-kerobokan-400w.avif">
+            <source type="image/webp" srcset="/images/services/advanced-3d-nail-art-kerobokan-400w.webp">
+            <img src="/images/services/advanced-3d-nail-art-kerobokan-400w.jpg" width="400" height="533" alt="Advanced 3D nail art in silver chrome at Lollygagss Studio, Kerobokan Bali" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="section-title">Nail Art</h2>
+            <p class="mv-sub">Added to any gel service</p>
+          </div>
+        </div>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Effects (Cat Eye or Glitter)</div>
+                <div class="svc-desc">Across the full set, or a few accent nails with dots, a line or a single colour.</div>
+              </td>
+              <td><div class="svc-dur">30m</div></td>
+              <td>
+                <div class="svc-price" data-idr="75000">Rp 75.000</div>
+                <div class="svc-note">fixed price</div>
+              </td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844050&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Simple</div>
+                <div class="svc-desc">Two colour designs, basic patterns and simple French variations.</div>
+              </td>
+              <td><div class="svc-dur">45m</div></td>
+              <td>
+                <div class="svc-price" data-idr="150000">Rp 150.000</div>
+                <div class="svc-note">starting price</div>
+              </td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844086&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Detailed</div>
+                <div class="svc-desc">Mixed colours, simple characters, chrome and ombre.</div>
+              </td>
+              <td><div class="svc-dur">1h</div></td>
+              <td>
+                <div class="svc-price" data-idr="250000">Rp 250.000</div>
+                <div class="svc-note">starting price</div>
+              </td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844097&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Advanced</div>
+                <div class="svc-desc">3D art, intricate hand-painted details and custom designs.</div>
+              </td>
+              <td><div class="svc-dur">1h 30m</div></td>
+              <td>
+                <div class="svc-price" data-idr="400000">Rp 400.000</div>
+                <div class="svc-note">starting price</div>
+              </td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844157&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mv-more">
+          <a class="journal-card-link" href="/nail-art-kerobokan">Nail art in Kerobokan: four tiers and prices →</a>
+        </div>
+      </div>
+
+      <!-- ── LASH EXTENSIONS AND INFILLS ── -->
+      <div class="svc-section mv-card" id="lash-extensions">
+        <div class="mv-head">
+          <picture class="mv-thumb">
+            <source type="image/avif" srcset="/images/services/lash-extensions-closed-eyes-kerobokan-400w.avif">
+            <source type="image/webp" srcset="/images/services/lash-extensions-closed-eyes-kerobokan-400w.webp">
+            <img src="/images/services/lash-extensions-closed-eyes-kerobokan-400w.jpg" width="400" height="300" alt="Lash extensions seen with the eyes closed at Lollygagss Studio, Kerobokan Bali" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="section-title">Lash Extensions</h2>
+            <p class="mv-sub">Classic · Volume · Infills</p>
+          </div>
+        </div>
+        <p class="mv-note">Lash extensions are applied one by one. There are two sets, each with its own infill.</p>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Classic Lashes</div>
+                <div class="svc-desc">Natural, lightweight individual lash extensions.</div>
+                <a class="journal-card-link" href="/journal/lash-classic-volume-style-bali">Classic or Volume? Read our guide →</a>
+              </td>
+              <td><div class="svc-dur">2h</div></td>
+              <td><div class="svc-price" data-idr="250000">Rp 250.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27387368&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Volume Lashes</div>
+                <div class="svc-desc">Full volume or cat eye styling for a dramatic finish.</div>
+              </td>
+              <td><div class="svc-dur">2h 30m</div></td>
+              <td><div class="svc-price" data-idr="350000">Rp 350.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443755&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Lash Removal</div>
+                <div class="svc-desc">Safe and gentle removal of lash extensions.</div>
+              </td>
+              <td><div class="svc-dur">30m</div></td>
+              <td><div class="svc-price" data-idr="100000">Rp 100.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443766&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <h3 class="mv-h3">Lash Infills <span>Minimum 50% of lashes remaining, within 3 weeks</span></h3>
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="svc-name">Classic Lash Infill</div></td>
+              <td><div class="svc-dur">1h</div></td>
+              <td><div class="svc-price" data-idr="150000">Rp 150.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27845154&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td><div class="svc-name">Volume Lash Infill</div></td>
+              <td><div class="svc-dur">1h 30m</div></td>
+              <td><div class="svc-price" data-idr="250000">Rp 250.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27845183&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="mv-more">
+          <a class="journal-card-link" href="/lash-extensions-kerobokan">Lash extensions in Kerobokan: prices, sets and infills →</a>
+        </div>
+      </div>
     </div>
   </div>
 
+  <!-- ── HOME SERVICE ── -->
+  <div class="mv-hs" id="home-service">
+    <div class="mv-hs-in">
+      <div class="mv-hs-text">
+        <p class="section-label">We come to you</p>
+        <h2 class="section-title">Home Service</h2>
+        <p class="svc-intro">Nails and lashes at your villa, home or hotel, up to 10 km from the studio by road, including Kerobokan, Seminyak, Umalas, Berawa and Canggu. You pay studio prices for your services, plus one travel fee per visit. If two technicians work at the same time, the minimum applies to each of them and you still pay one travel fee. Pedicures at home are dry pedicures only (Express Pedicure and Express Gel Pedicure). Wet pedicures are done in the studio.</p>
+        <a class="journal-card-link" href="/home-service-bali">Home service in Bali: pricing, booking and FAQs →</a>
+      </div>
+      <div class="mv-hs-rows">
+        <table class="svc-table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="svc-name">Home Service (within 5 km)</div>
+                <div class="svc-desc">Travel fee. Minimum Rp 400.000 in services per technician. Within 5 km of the studio.</div>
+              </td>
+              <td><div class="svc-dur">1h+</div></td>
+              <td><div class="svc-price" data-idr="100000">Rp 100.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27645230&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="svc-name">Home Service Extended (5–10 km)</div>
+                <div class="svc-desc">Travel fee. Minimum Rp 400.000 in services per technician. 5–10 km from the studio.</div>
+              </td>
+              <td><div class="svc-dur">1h+</div></td>
+              <td><div class="svc-price" data-idr="200000">Rp 200.000</div></td>
+              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27646253&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="mv-note">Enquire via WhatsApp to confirm availability and your location.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- GOOGLE REVIEWS, SERVICES -->
-  <div class="reviews-section reveal">
+  <div class="reviews-section reveal" id="reviews">
     <div class="reviews-inner">
       <div class="reviews-header">
         <div>
@@ -1279,482 +1784,35 @@
     </div>
   </div>
 
-  <!-- ── 01 MANICURES ── -->
-  <div class="svc-section reveal" id="nail-services">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">01</p>
-        <h2 class="section-title">Manicures</h2>
-        <a class="journal-card-link" style="display:block;" href="/manicure-kerobokan">Gel manicure in Kerobokan: prices and what to know →</a>
-        <a class="journal-card-link" href="/biab-manicure-kerobokan">BIAB manicure in Kerobokan: prices and what it does →</a>
-        <a class="journal-card-link" style="display:block;" href="/nail-salon-kerobokan">Nail salon in Kerobokan: location, hours and directions →</a>
-      </div>
-      <div class="design-note">
-        Hand-painted nail art prices are starting amounts. Contact us to discuss your design.
-      </div>
-    </div>
-
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="svc-name">Express Manicure</div>
-            <div class="svc-desc">Dry manicure. Nails shaped, cuticles tidied and a nail vitamin finish. No soak, no polish.</div>
-          </td>
-          <td><div class="svc-dur">30m</div></td>
-          <td><div class="svc-price" data-idr="120000">Rp 120.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443577&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Gel Manicure</div>
-            <div class="svc-desc">Dry manicure prep with gel colour and a nail vitamin finish.</div>
-            <a class="journal-card-link" href="/journal/gel-biab-extensions-bali">Gel vs BIAB vs extensions, which is right for you? →</a>
-          </td>
-          <td><div class="svc-dur">1h</div></td>
-          <td><div class="svc-price" data-idr="195000">Rp 195.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443583&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">BIAB Manicure (Builder Overlay)</div>
-            <div class="svc-desc">Strengthening builder gel over natural nails. Includes dry manicure and cuticle care.</div>
-            <a class="journal-card-link" href="/journal/biab-bali">What is BIAB? Read our guide →</a>
-          </td>
-          <td><div class="svc-dur">1h 30m</div></td>
-          <td><div class="svc-price" data-idr="325000">Rp 325.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443614&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 02 PEDICURES ── -->
-  <div class="svc-section reveal" id="pedicures">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">02</p>
-        <h2 class="section-title">Pedicures</h2>
-        <p class="svc-intro">Express is dry and quick. Classic is wet, with a foot soak, callus and heel care, and a massage.</p>
-        <a class="journal-card-link" href="/pedicure-kerobokan">Pedicures in Kerobokan: dry, wet and gel →</a>
-      </div>
-    </div>
-    <div class="pedi-grid">
-      <div class="pedi-col">
-        <h3>Express</h3>
-        <p class="pedi-sub">Dry · no soak</p>
-        <table class="svc-table">
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Duration</th>
-              <th>Price</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <div class="svc-name">Express Pedicure</div>
-                <div class="svc-desc">Dry pedicure. Toenails shaped, cuticles tidied and a nail vitamin finish. No soak, no polish.</div>
-              </td>
-              <td><div class="svc-dur">30m</div></td>
-              <td><div class="svc-price" data-idr="150000">Rp 150.000</div></td>
-              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A28452259&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-            </tr>
-            <tr>
-              <td>
-                <div class="svc-name">Express Gel Pedicure</div>
-                <div class="svc-desc">Dry pedicure with gel colour. Toenails shaped, cuticles tidied, gel colour and a nail vitamin finish. No soak.</div>
-              </td>
-              <td><div class="svc-dur">1h 30m</div></td>
-              <td><div class="svc-price" data-idr="225000">Rp 225.000</div></td>
-              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A28452276&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="pedi-col">
-        <h3>Classic</h3>
-        <p class="pedi-sub">Wet · foot soak, callus and heel care, foot and calf massage</p>
-        <table class="svc-table">
-          <thead>
-            <tr>
-              <th>Service</th>
-              <th>Duration</th>
-              <th>Price</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <div class="svc-name">Classic Pedicure</div>
-                <div class="svc-desc">Wet pedicure. Foot soak, cleaning, shaping, cuticle care, callus and heel care and vitamin oil, finished with a foot and calf massage. No polish.</div>
-              </td>
-              <td><div class="svc-dur">1h</div></td>
-              <td><div class="svc-price" data-idr="225000">Rp 225.000</div></td>
-              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A26423237&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-            </tr>
-            <tr>
-              <td>
-                <div class="svc-name">Gel Pedicure</div>
-                <div class="svc-desc">Wet pedicure with gel colour. Everything in the Classic Pedicure, the foot soak, callus and heel care and foot and calf massage included, finished with gel colour.</div>
-              </td>
-              <td><div class="svc-dur">1h 45m</div></td>
-              <td><div class="svc-price" data-idr="300000">Rp 300.000</div></td>
-              <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A26423238&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 03 EXTENSIONS ── -->
-  <div class="svc-section reveal" id="extensions">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">03</p>
-        <h2 class="section-title">Nail Extensions</h2>
-      </div>
-    </div>
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="svc-name">Gel Tip Extensions</div>
-            <div class="svc-desc">Full set with plastic tips, gel colour and nail vitamin.</div>
-          </td>
-          <td><div class="svc-dur">1h 30m</div></td>
-          <td><div class="svc-price" data-idr="325000">Rp 325.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443597&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Hard Gel Extensions</div>
-            <div class="svc-desc">Hard gel built over a tip for strong, long-lasting length and shape. Removal priced separately.</div>
-          </td>
-          <td><div class="svc-dur">3h</div></td>
-          <td><div class="svc-price" data-idr="450000">Rp 450.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItemId=s%3A25981382&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 04 NAIL ART ── -->
-  <div class="svc-section reveal" id="nail-art">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">04</p>
-        <h2 class="section-title">Nail Art</h2>
-        <a class="journal-card-link" href="/nail-art-kerobokan">Nail art in Kerobokan: four tiers and prices →</a>
-      </div>
-      <div class="design-note">
-        Added on top of any gel service. Effects is a fixed price; Simple, Detailed and Advanced start from the amounts listed.
-      </div>
-    </div>
-
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Level</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="svc-name">Nail Art: Effects (Cat Eye or Glitter)</div>
-            <div class="svc-desc">Cat eye or glitter across the full set, or a few accent nails with dots, a line or a single colour. Added to any gel service: manicure, pedicure, BIAB or extensions. Anything more detailed is Nail Art: Simple.</div>
-          </td>
-          <td><div class="svc-dur">30m</div></td>
-          <td>
-            <div class="svc-price" data-idr="75000">Rp 75.000</div>
-            <div class="svc-note">fixed price</div>
-          </td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844050&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Nail Art: Simple</div>
-            <div class="svc-desc">Two colour designs, basic patterns and simple French variations.</div>
-          </td>
-          <td><div class="svc-dur">45m</div></td>
-          <td>
-            <div class="svc-price" data-idr="150000">Rp 150.000</div>
-            <div class="svc-note">starting price</div>
-          </td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844086&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Nail Art: Detailed</div>
-            <div class="svc-desc">Mixed colours, simple characters, chrome and ombre.</div>
-          </td>
-          <td><div class="svc-dur">1h</div></td>
-          <td>
-            <div class="svc-price" data-idr="250000">Rp 250.000</div>
-            <div class="svc-note">starting price</div>
-          </td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844097&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Nail Art: Advanced</div>
-            <div class="svc-desc">3D art, intricate hand-painted details and custom designs.</div>
-          </td>
-          <td><div class="svc-dur">1h 30m</div></td>
-          <td>
-            <div class="svc-price" data-idr="400000">Rp 400.000</div>
-            <div class="svc-note">starting price</div>
-          </td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27844157&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 05 NAIL REMOVAL ── -->
-  <div class="svc-section reveal">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">05</p>
-        <h2 class="section-title">Nail Removal</h2>
-      </div>
-    </div>
-
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="svc-name">Hard Gel &amp; Extension Removal</div>
-            <div class="svc-desc">Safe removal of hard gel and nail tip extensions.</div>
-          </td>
-          <td><div class="svc-dur">45m</div></td>
-          <td><div class="svc-price" data-idr="100000">Rp 100.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443698&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Gel Removal</div>
-            <div class="svc-desc">Safe removal of gel polish.</div>
-          </td>
-          <td><div class="svc-dur">30m</div></td>
-          <td><div class="svc-price" data-idr="75000">Rp 75.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443694&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 06 LASH EXTENSIONS ── -->
-  <div class="svc-section reveal" id="lash-extensions">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">06</p>
-        <h2 class="section-title">Lash Extensions</h2>
-        <p class="section-intro">Lash extensions are applied one by one. There are two sets, each with its own infill.</p>
-        <a class="journal-card-link" href="/lash-extensions-kerobokan">Lash extensions in Kerobokan: prices, sets and infills →</a>
-      </div>
-    </div>
-
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="svc-name">Classic Lashes</div>
-            <div class="svc-desc">Natural, lightweight individual lash extensions.</div>
-            <a class="journal-card-link" href="/journal/lash-classic-volume-style-bali">Classic or Volume? Read our guide →</a>
-          </td>
-          <td><div class="svc-dur">2h</div></td>
-          <td><div class="svc-price" data-idr="250000">Rp 250.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27387368&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Volume Lashes</div>
-            <div class="svc-desc">Full volume or cat eye styling for a dramatic finish.</div>
-          </td>
-          <td><div class="svc-dur">2h 30m</div></td>
-          <td><div class="svc-price" data-idr="350000">Rp 350.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443755&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Lash Removal</div>
-            <div class="svc-desc">Safe and gentle removal of lash extensions.</div>
-          </td>
-          <td><div class="svc-dur">30m</div></td>
-          <td><div class="svc-price" data-idr="100000">Rp 100.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27443766&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 07 LASH INFILLS ── -->
-  <div class="svc-section reveal">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">07</p>
-        <h2 class="section-title">Lash Infills</h2>
-      </div>
-      <div class="design-note">
-        Maintenance appointment. Minimum 50% of lashes remaining, within 3 weeks.
-      </div>
-    </div>
-
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><div class="svc-name">Classic Lash Infill</div></td>
-          <td><div class="svc-dur">1h</div></td>
-          <td><div class="svc-price" data-idr="150000">Rp 150.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27845154&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td><div class="svc-name">Volume Lash Infill</div></td>
-          <td><div class="svc-dur">1h 30m</div></td>
-          <td><div class="svc-price" data-idr="250000">Rp 250.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27845183&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="section-divider"></div>
-
-  <!-- ── 08 HOME SERVICE ── -->
-  <div class="svc-section reveal" id="home-service">
-    <div class="svc-header">
-      <div>
-        <p class="section-label">08</p>
-        <h2 class="section-title">Home Service</h2>
-        <p class="svc-intro">Nails and lashes at your villa, home or hotel, up to 10 km from the studio by road, including Kerobokan, Seminyak, Umalas, Berawa and Canggu. You pay studio prices for your services, plus one travel fee per visit. If two technicians work at the same time, the minimum applies to each of them and you still pay one travel fee. Pedicures at home are dry pedicures only (Express Pedicure and Express Gel Pedicure). Wet pedicures are done in the studio.</p>
-        <a class="journal-card-link" href="/home-service-bali">Home service in Bali: pricing, booking and FAQs →</a>
-      </div>
-      <div class="design-note">
-        Enquire via WhatsApp to confirm availability and your location.
-      </div>
-    </div>
-
-    <table class="svc-table">
-      <thead>
-        <tr>
-          <th>Service</th>
-          <th>Duration</th>
-          <th>Price</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="svc-name">Home Service (within 5 km)</div>
-            <div class="svc-desc">Travel fee. Minimum Rp 400.000 in services per technician. Within 5 km of the studio.</div>
-          </td>
-          <td><div class="svc-dur">1h+</div></td>
-          <td><div class="svc-price" data-idr="100000">Rp 100.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27645230&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-        <tr>
-          <td>
-            <div class="svc-name">Home Service Extended (5–10 km)</div>
-            <div class="svc-desc">Travel fee. Minimum Rp 400.000 in services per technician. 5–10 km from the studio.</div>
-          </td>
-          <td><div class="svc-dur">1h+</div></td>
-          <td><div class="svc-price" data-idr="200000">Rp 200.000</div></td>
-          <td><a class="btn-book-row" href="https://www.fresha.com/en-GB/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&offerItems=sv%3A27646253&pId=2869775&dppub=true" target="_blank" rel="noopener">Book</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- FAQ -->
-  <div class="faq-section reveal">
+  <!-- FAQ: answers are in the HTML; <details> opens and closes them, with no script. -->
+  <div class="faq-section reveal" id="questions">
     <div class="faq-inner">
       <p class="section-label">FAQ</p>
       <h2 class="section-title" style="margin-bottom:28px;">Questions</h2>
-      <div class="faq-item">
-        <div class="faq-q">What is the cheapest manicure or pedicure?</div>
+      <details class="faq-item" open>
+        <summary><h3 class="faq-q">What is the cheapest manicure or pedicure?</h3></summary>
         <div class="faq-a">Express Manicure is Rp 120.000 and Express Pedicure is Rp 150.000. Both are dry services: nails shaped and cuticles tidied, with no polish. With gel colour, Gel Manicure is Rp 195.000 and Express Gel Pedicure is Rp 225.000.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Is nail art included in the price?</div>
+      </details>
+      <details class="faq-item">
+        <summary><h3 class="faq-q">Is nail art included in the price?</h3></summary>
         <div class="faq-a">No. Nail art is added on top of a gel service. Cat eye or glitter (Effects) is a fixed Rp 75.000. Simple designs start from Rp 150.000, Detailed from Rp 250.000 and Advanced, including 3D, from Rp 400.000. The final price is confirmed before work starts.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Is removal included when I book a new set?</div>
+      </details>
+      <details class="faq-item">
+        <summary><h3 class="faq-q">Is removal included when I book a new set?</h3></summary>
         <div class="faq-a">No. Removal is charged separately. Gel Removal is Rp 75.000 (30 minutes), Hard Gel &amp; Extension Removal is Rp 100.000 (45 minutes) and Lash Removal is Rp 100.000 (30 minutes).</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How long does each appointment take?</div>
+      </details>
+      <details class="faq-item">
+        <summary><h3 class="faq-q">How long does each appointment take?</h3></summary>
         <div class="faq-a">Every service shows its time in the tables above. As a guide: Express Manicure 30 minutes, Gel Manicure 1 hour, BIAB Manicure 1 hour 30 minutes, Classic Lashes 2 hours and Volume Lashes 2 hours 30 minutes. Nail art adds 30 minutes to 1 hour 30 minutes.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How much is a lash infill, and how often do I need one?</div>
+      </details>
+      <details class="faq-item">
+        <summary><h3 class="faq-q">How much is a lash infill, and how often do I need one?</h3></summary>
         <div class="faq-a">Classic Lash Infill is Rp 150.000 and Volume Lash Infill is Rp 250.000. Most clients book an infill every two to three weeks.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How can I pay? Do you take cards?</div>
+      </details>
+      <details class="faq-item">
+        <summary><h3 class="faq-q">How can I pay? Do you take cards?</h3></summary>
         <div class="faq-a">We take cash, QRIS, or bank transfer from an Indonesian bank. We do not take cards. All prices are in Indonesian rupiah.</div>
-      </div>
+      </details>
     </div>
   </div>
 
@@ -1933,18 +1991,8 @@
     }
     cur = currency;
     updatePrices(currency);
-    // Sync pills and select
-    document.querySelectorAll('.pill').forEach(p =>
-      p.classList.toggle('active', p.textContent === currency)
-    );
-    document.querySelector('.currency-select').value = currency;
-  }
-
-  function setCurrencyPill(btn, currency) {
-    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelector('.currency-select').value = currency;
-    setCurrency(currency);
+    // Keep the top-bar menu (laptops) and the menu in the heading block (phones) in step
+    document.querySelectorAll('.currency-select, .mv-cur-select').forEach(s => { s.value = currency; });
   }
 
   // ── NAV SHADOW ON SCROLL ──
