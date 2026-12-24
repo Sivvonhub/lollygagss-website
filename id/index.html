@@ -172,6 +172,11 @@
     })();
   </script>
 
+  <link rel="preload" as="image" type="image/avif"
+        href="/images/services/biab-manicure-kerobokan-800w.jpg"
+        imagesrcset="/images/services/biab-manicure-kerobokan-400w.avif 400w, /images/services/biab-manicure-kerobokan-600w.avif 600w, /images/services/biab-manicure-kerobokan-800w.avif 800w, /images/services/biab-manicure-kerobokan-1200w.avif 1200w"
+        imagesizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 30.5vw, 390px"
+        fetchpriority="high">
   <link rel="preload" href="/fonts/jost-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jost-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jost-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -951,6 +956,76 @@
     .currency-bar > span, .lang-btn, .svc-table th { color:var(--gray-dark); }
     .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
     .journal-card-link { display:inline-block; padding:8px 0; }
+
+    /* ── HOME FIRST SCREEN (v2.85) ──
+       Laptops: the words on the left, three photos on the right (BIAB tall, lashes and
+       nail art stacked beside it). Phones: the studio name, the H1 line, the three photos
+       in one row, the rating and hours line and View Services. Every frame is 3:4, the
+       photos' own shape, so nothing is cropped at any width. */
+    .hero-v2 { background:linear-gradient(110deg,#fbf7f5,#f5ebe9); }
+    .hero-v2 .hero-in { max-width:1180px; margin:0 auto; padding:20px 20px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+    .hero-v2 .hero-eyebrow, .hero-v2 .hero-wordmark, .hero-v2 .hero-title, .hero-v2 .hero-sub, .hero-v2 .hero-ctas { animation:none; opacity:1; }
+    .hero-v2 .hero-eyebrow, .hero-v2 .hero-title { display:none; }
+    .hero-v2 .hero-wordmark { margin-bottom:0; }
+    .hero-v2 .hero-wordmark-script { font-size:46px; }
+    .hero-v2 .hero-sub { margin:10px 0 18px; }
+    .hero-v2 .hero-line { font-family:'Jost',sans-serif; font-size:13.5px; line-height:1.5; color:var(--gray-dark); margin:18px 0 16px; }
+    .hero-line-star { color:var(--rose); }
+    .hero-line-part { display:inline-block; white-space:nowrap; }
+    /* The rating is written in from the live feed. Until then its place is kept by an unseen
+       stand-in (data-hold), so nothing moves when it arrives; with no script, or no feed, the
+       line shows the hours alone. */
+    .hero-line-rating { display:none; }
+    .js .hero-line-rating { display:inline-block; }
+    .js .hero-line-rating::before { content:attr(data-hold); visibility:hidden; }
+    .js .hero-line-rating.is-live::before { content:none; }
+    .js .hero-line.no-rating .hero-line-rating { display:none; }
+    .hero-v2 .hero-ctas { margin:0; }
+    .hero-photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; width:100%; max-width:520px; }
+    .hp { display:block; color:var(--black); text-decoration:none; text-align:left; }
+    .hp:focus-visible { outline:2px solid var(--rose-dark); outline-offset:4px; }
+    .hp-frame { display:block; aspect-ratio:3 / 4; overflow:hidden; background:var(--blush); }
+    .hp-frame img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease-out); }
+    .hp-cap { display:block; padding-top:8px; }
+    .hp-name { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-family:'Playfair Display',serif; font-weight:700; font-size:14px; line-height:1.2; white-space:nowrap; border-bottom:1px solid var(--rose); padding-bottom:4px; }
+    .hp-arr, .hp-desc { display:none; }
+    @media(max-width:374px) { .hp-name { font-size:13px; } .hero-v2 .hero-line { font-size:13px; } }
+    @media(max-width:340px) { .hp-name { font-size:11.5px; } }
+    @media(max-width:768px) { .hero-v2 .hero-ctas .btn-primary { display:none; } }
+    @media(min-width:769px) and (max-width:999px) {
+      .hero-v2 .hero-in { padding:36px 32px 40px; }
+      .hero-v2 .hero-wordmark-script { font-size:60px; }
+      .hero-v2 .hero-sub { margin:12px 0 24px; }
+      .hero-v2 .hero-line { margin:22px 0 20px; font-size:14px; }
+      .hp-name { font-size:17px; padding-bottom:6px; }
+    }
+    @media(min-width:1000px) {
+      .hero-v2 .hero-in { --hp-big:clamp(300px,30.5vw,390px); --hp-small:clamp(115px,11.72vw,150px);
+        padding:44px 48px 48px; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:1fr repeat(6,auto) 1fr; column-gap:56px; text-align:left; }
+      .hero-v2 .hero-eyebrow { display:block; grid-area:2 / 1; }
+      .hero-v2 .hero-wordmark { grid-area:3 / 1; margin-bottom:16px; }
+      .hero-v2 .hero-wordmark-script { font-size:clamp(64px,6vw,80px); }
+      .hero-v2 .hero-title { display:block; grid-area:4 / 1; font-size:78px; }
+      .hero-v2 .hero-sub { grid-area:5 / 1; margin:18px 0 14px; }
+      .hero-v2 .hero-line { grid-area:6 / 1; margin:0; }
+      .hero-v2 .hero-ctas { grid-area:7 / 1; justify-content:flex-start; margin-top:26px; }
+      .hero-photos { grid-area:1 / 2 / -1 / 3; align-self:center; width:auto; max-width:none; grid-template-columns:var(--hp-big) var(--hp-small); grid-template-rows:auto auto; gap:18px 22px; }
+      .hp-biab { grid-area:1 / 1 / 3 / 2; }
+      .hp-lash { grid-area:1 / 2; }
+      .hp-art { grid-area:2 / 2; align-self:end; }
+      .hp-cap { padding-top:12px; }
+      .hp-name { font-size:20px; padding-bottom:7px; }
+      .hp-arr { display:inline; font-family:'Jost',sans-serif; font-weight:400; font-size:18px; color:var(--rose); transition:transform .3s var(--ease-out); }
+      .hp-desc { display:block; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; line-height:1.25; color:var(--gray-dark); padding-top:6px; }
+      .hp-lash .hp-name, .hp-art .hp-name { font-size:18px; }
+      .hp-lash .hp-desc, .hp-art .hp-desc { font-size:15.5px; }
+      .hp:hover .hp-frame img { transform:scale(1.04); }
+      .hp:hover .hp-arr { transform:translateX(6px); }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .hp-frame img, .hp-arr { transition:none; }
+      .hp:hover .hp-frame img, .hp:hover .hp-arr { transform:none; }
+    }
   </style>
 </head>
 <body>
@@ -1009,9 +1084,12 @@
 ══════════════════════════════════════ -->
 <div id="page-home" class="page active">
 
-  <section class="hero">
-    <div class="hero-bg" id="hero-bg"><div class="hero-bg-inner"></div></div>
-    <div class="hero-content">
+  <!-- First screen (v2.85). In page order: studio name, H1 line, three photos, rating and hours, buttons.
+       Laptops place the words on the left and the photos on the right with CSS grid; "Feel Beautiful"
+       and the eyebrow show on laptops only, and the hero Book Now is hidden on phones (it is in the
+       top bar and the bottom bar). -->
+  <section class="hero-v2">
+    <div class="hero-in">
       <p class="hero-eyebrow">Kuku · Bulu Mata · Bali</p>
       <div class="hero-wordmark">
         <span class="hero-wordmark-script">Lollygagss</span>
@@ -1022,6 +1100,34 @@
         <span class="hero-script">Cantik</span>
       </div>
       <h1 class="hero-sub">Studio Kuku dan Bulu Mata di Kerobokan, Bali. <a class="sv-hero-hs" href="/id/home-service-bali">Layanan ke rumah tersedia.</a></h1>
+      <div class="hero-photos">
+        <a class="hp hp-biab" href="/id/biab-manicure-kerobokan">
+          <picture class="hp-frame">
+            <source type="image/avif" srcset="/images/services/biab-manicure-kerobokan-400w.avif 400w, /images/services/biab-manicure-kerobokan-600w.avif 600w, /images/services/biab-manicure-kerobokan-800w.avif 800w, /images/services/biab-manicure-kerobokan-1200w.avif 1200w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 30.5vw, 390px">
+            <source type="image/webp" srcset="/images/services/biab-manicure-kerobokan-400w.webp 400w, /images/services/biab-manicure-kerobokan-600w.webp 600w, /images/services/biab-manicure-kerobokan-800w.webp 800w, /images/services/biab-manicure-kerobokan-1200w.webp 1200w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 30.5vw, 390px">
+            <img src="/images/services/biab-manicure-kerobokan-800w.jpg" srcset="/images/services/biab-manicure-kerobokan-400w.jpg 400w, /images/services/biab-manicure-kerobokan-600w.jpg 600w, /images/services/biab-manicure-kerobokan-800w.jpg 800w, /images/services/biab-manicure-kerobokan-1200w.jpg 1200w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 30.5vw, 390px" width="1200" height="1600" alt="Manikur BIAB builder gel di Lollygagss Studio, Kerobokan Bali" decoding="async" fetchpriority="high">
+          </picture>
+          <span class="hp-cap"><span class="hp-name">Manikur BIAB<span class="hp-arr" aria-hidden="true">→</span></span><span class="hp-desc">Builder gel penguat di atas kuku asli</span></span>
+        </a>
+        <a class="hp hp-lash" href="/id/lash-extensions-kerobokan">
+          <picture class="hp-frame">
+            <source type="image/avif" srcset="/images/services/lash-extensions-volume-kerobokan-400w.avif 400w, /images/services/lash-extensions-volume-kerobokan-600w.avif 600w, /images/services/lash-extensions-volume-kerobokan-800w.avif 800w, /images/services/lash-extensions-volume-kerobokan-1200w.avif 1200w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 11.72vw, 150px">
+            <source type="image/webp" srcset="/images/services/lash-extensions-volume-kerobokan-400w.webp 400w, /images/services/lash-extensions-volume-kerobokan-600w.webp 600w, /images/services/lash-extensions-volume-kerobokan-800w.webp 800w, /images/services/lash-extensions-volume-kerobokan-1200w.webp 1200w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 11.72vw, 150px">
+            <img src="/images/services/lash-extensions-volume-kerobokan-800w.jpg" srcset="/images/services/lash-extensions-volume-kerobokan-400w.jpg 400w, /images/services/lash-extensions-volume-kerobokan-600w.jpg 600w, /images/services/lash-extensions-volume-kerobokan-800w.jpg 800w, /images/services/lash-extensions-volume-kerobokan-1200w.jpg 1200w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 11.72vw, 150px" width="1200" height="1600" alt="Detail volume eyelash extension di Lollygagss Studio, Kerobokan Bali" decoding="async">
+          </picture>
+          <span class="hp-cap"><span class="hp-name">Bulu Mata<span class="hp-arr" aria-hidden="true">→</span></span><span class="hp-desc">Set Classic dan Volume, serta isi ulang</span></span>
+        </a>
+        <a class="hp hp-art" href="/id/nail-art-kerobokan">
+          <picture class="hp-frame">
+            <source type="image/avif" srcset="/images/services/advanced-3d-nail-art-kerobokan-400w.avif 400w, /images/services/advanced-3d-nail-art-kerobokan-600w.avif 600w, /images/services/advanced-3d-nail-art-kerobokan-800w.avif 800w, /images/services/advanced-3d-nail-art-kerobokan-900w.avif 900w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 11.72vw, 150px">
+            <source type="image/webp" srcset="/images/services/advanced-3d-nail-art-kerobokan-400w.webp 400w, /images/services/advanced-3d-nail-art-kerobokan-600w.webp 600w, /images/services/advanced-3d-nail-art-kerobokan-800w.webp 800w, /images/services/advanced-3d-nail-art-kerobokan-900w.webp 900w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 11.72vw, 150px">
+            <img src="/images/services/advanced-3d-nail-art-kerobokan-800w.jpg" srcset="/images/services/advanced-3d-nail-art-kerobokan-400w.jpg 400w, /images/services/advanced-3d-nail-art-kerobokan-600w.jpg 600w, /images/services/advanced-3d-nail-art-kerobokan-800w.jpg 800w, /images/services/advanced-3d-nail-art-kerobokan-900w.jpg 900w" sizes="(max-width: 560px) calc((100vw - 60px) / 3), (max-width: 999px) 167px, (max-width: 1279px) 11.72vw, 150px" width="1200" height="1600" alt="Nail art 3D silver chrome tingkat lanjutan di Lollygagss Studio, Kerobokan Bali" decoding="async">
+          </picture>
+          <span class="hp-cap"><span class="hp-name">Nail Art<span class="hp-arr" aria-hidden="true">→</span></span><span class="hp-desc">Empat tingkat, dari cat eye sampai 3D</span></span>
+        </a>
+      </div>
+      <!-- The rating is written in by the reviews script, from the live feed only. data-hold keeps its place. -->
+      <p class="hero-line" id="hero-line"><span class="hero-line-part hero-line-rating" id="hero-rating" data-label="di Google" data-hold="★ 0.0 di Google &nbsp;·&nbsp;"></span> <span class="hero-line-part">Buka setiap hari, 09.00–19.00</span></p>
       <div class="hero-ctas">
         <a class="btn-primary" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Pesan Sekarang</a>
         <a href="/id/services" class="btn-secondary">Lihat Layanan</a>
@@ -1038,6 +1144,7 @@
         <div class="sv-num">01</div>
         <h3 class="sv-title">Kuku</h3>
         <div class="sv-list">
+          <a class="sv-row" href="/id/manicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Nail gel</span><span class="sv-row-cap">Warna gel atau Express Manicure yang cepat</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/id/biab-manicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Manikur BIAB</span><span class="sv-row-cap">Builder gel penguat di atas kuku asli</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/id/nail-art-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Nail art</span><span class="sv-row-cap">Empat tingkat, dari cat eye sampai 3D</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
           <a class="sv-row" href="/id/pedicure-kerobokan"><span class="sv-row-t"><span class="sv-row-name">Pedicure</span><span class="sv-row-cap">Kering atau basah, dengan atau tanpa warna gel</span></span><span class="sv-arr" aria-hidden="true">→</span></a>
@@ -1715,7 +1822,7 @@
   }
 
   async function loadReviews() {
-    if (reviewsData) { populateAllReviews(reviewsData); return; }
+    if (reviewsData) { populateAllReviews(reviewsData); renderHeroRating(reviewsData); return; }
     // Show curated reviews immediately so the section is never empty.
     populateAllReviews(FALLBACK_REVIEWS);
     // Then try the live Google feed; if it succeeds, swap in the fresh data.
@@ -1729,6 +1836,27 @@
       // On any miss, the curated baseline already shown remains in place.
     } catch (e) {
       /* keep the curated baseline */
+    }
+    renderHeroRating(reviewsData);
+  }
+
+  // First screen: the rating number comes from the live feed only. With no feed
+  // the line shows the hours alone, never a typed rating.
+  function renderHeroRating(data) {
+    const line = document.getElementById('hero-line');
+    const part = document.getElementById('hero-rating');
+    if (!line || !part) return;
+    const rating = data && Number(data.rating);
+    if (rating > 0 && rating <= 5) {
+      const star = document.createElement('span');
+      star.className = 'hero-line-star';
+      star.setAttribute('aria-hidden', 'true');
+      star.textContent = '★';
+      part.textContent = '';
+      part.append(star, ' ' + rating.toFixed(1) + ' ' + part.getAttribute('data-label') + '  · ');
+      part.classList.add('is-live');
+    } else {
+      line.classList.add('no-rating');
     }
   }
 
