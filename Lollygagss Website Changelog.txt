@@ -30,6 +30,38 @@ Checks: npm test 472 pass on this branch (455 on main; test/home-first-screen.te
 
 Not changed: Book link addresses, WhatsApp lines, the wa-opener block, GA4, Clarity, book_click, the arrival counter, titles, descriptions, canonical, hreflang, page addresses, structured data, llms.txt, api/_hit-shared.js, the top bar, the footer, the landing pages and every other page.
 
+v2.84 - 24 December 2026
+
+The services pages rebuilt as a menu, in English and Indonesian (/services and /id/services), from the mock-up Simon chose on 24 Dec (Project docs claude/fable-brief-services-home-2026-12-24.md and claude/mockup-source-services-home-2026-12-24.md). Pull request 1 of 2; the home page first screen follows as v2.85.
+
+Layout: a blush heading block with the live Google rating; sticky jump buttons (Manicures, Pedicures, Extensions, Nail art, Lashes, Home service, Questions); five cards (Manicures, Pedicures, Extensions and Removal, Nail Art, Lash Extensions), each with a small photo, its rows and its links; home service as a dark band; the Google reviews under the menu; the six questions folding open with their words unchanged, the first one open. Each row shows the name, price and Book button on one line, the time under the name and the description across the full width.
+
+All 22 rows keep their price, time and Book link. The tables were moved, not retyped: a compare against main shows the same name, price, time, link and description on every row, apart from the two wording changes below.
+
+1. Pedicure headings: "Dry Pedicures" (No soak) and "Wet Pedicures" (Soak, callus and heel care, massage), each on a blush band with a rose left edge. The line "Express is dry and quick. Classic is wet, with a foot soak, callus and heel care, and a massage." is gone. Nail Removal and Lash Infills use the same band. Service names stay Express and Classic.
+
+2. Nail art wording: the row names drop "Nail Art:" (Effects (Cat Eye or Glitter), Simple, Detailed, Advanced). The Effects text is "Across the full set, or a few accent nails with dots, a line or a single colour." The two lines about fixed and starting prices are gone (the one in the heading block and the note beside the Nail Art heading); "fixed price" and "starting price" stay beside each price. The names in the structured data are unchanged.
+
+3. Currency: on phones one small "Prices in IDR" menu in the heading block replaces the five buttons. Laptops use the menu already in the top bar. setCurrency keeps the two in step. The message for when live rates are not available (fxNote) is kept and shows under the jump buttons, as does the "Approximate. You pay in rupiah" line. On these two pages only.
+
+4. Laptop layout: the mock-up's two free columns left a large gap under Pedicures. Five cards of these heights cannot be split into two columns that end together (the best split still leaves 330 to 460 px), so on laptops the cards sit on a grid: Manicures beside Extensions and Removal, Pedicures beside Lash Extensions, and Nail Art across both columns with its four tiers two by two. Cards in a row are the same height. In the page the cards stay in the order of the jump buttons, which is the order phones show.
+
+5. Card photos: small whole photos in the photo's own shape (four landscape, the nail art one portrait), not circles. Nothing is cropped. Alt text is the text these photos already carry on the landing pages.
+
+6. One rule above the links at the foot of each card, close to the last row. Added 25 Dec, after Simon chose "option A" from three mock-ups: the ten links inside the five cards keep their words but are set in quieter type (13.5 px sentence case in place of 11 px spaced capitals, with less space around them). A link that runs to two lines breaks evenly, so the arrow never sits on a line of its own. On a 390 px phone the Manicures card is 687 px tall in place of 763 px. No wording changed in either language, and the link in the home service band is as it was.
+
+7. The link "Nail salon in Kerobokan: location, hours and directions" is back in Manicures. The link from Extensions and Removal to the gel, BIAB or extensions guide uses the words that link already has on the page.
+
+8. The rating badge comes from the live feed, as before.
+
+Also gone, as in the mock-up: the section numbers 01 to 08, "Display prices in:", the note "Hand-painted nail art prices are starting amounts. Contact us to discuss your design." beside Manicures, and "Maintenance appointment." before the lash infill rule (the rule itself stays).
+
+New Indonesian lines, for Dianti to read: "Semua layanan kuku dan bulu mata, lengkap dengan durasi dan harganya. Ketuk Pesan di baris mana pun untuk melihat jadwal yang tersedia."; "Harga dalam"; "Kering atau basah"; "Pedikur Kering" / "Tanpa rendam"; "Pedikur Basah" / "Rendam, perawatan kapalan dan tumit, pijat"; "Ekstensi dan Pelepasan"; "Tip gel · Hard gel"; "Ditambahkan ke layanan gel apa pun"; "Classic · Volume · Isi ulang"; "Kami datang ke tempat Anda"; "Di seluruh kuku, atau beberapa kuku aksen dengan titik, garis, atau satu warna."
+
+Checks: npm test 474 pass (455 before; test/services-menu.test.mjs is new, 19 tests, and seven tests now expect the new row names and the fold-out questions). scripts/check-b5-guards.mjs: only these two pages differ, in the page hash; WhatsApp links, Fresha links, GA4, book_click, title, description, canonical and structured data counts are the same. sync-dates set both pages to 2026-12-24 in sitemap.xml. Chrome on a private copy with outside addresses blocked, both languages, at 360, 390, 768, 1024 and 1280 px and the first screen at 390 x 664: no sideways scroll, no missing file, no script errors, and every button on the page itself at least 44 px tall.
+
+Not changed: Book link addresses, WhatsApp lines, the wa-opener block, GA4, Clarity, book_click, the arrival counter, titles, descriptions, canonical, hreflang, page addresses, structured data, llms.txt, api/_hit-shared.js, the top bar, the footer and every other page.
+
 v2.83 - 24 December 2026
 
 Wrong facts and old wording fixed on the four journal guides, plus small fixes on four other pages (Project doc claude/fable-brief-wrong-facts-2026-12-24.md). Simon answered each item himself on 24 Dec. No redesign.

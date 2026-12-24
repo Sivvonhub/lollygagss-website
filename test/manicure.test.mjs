@@ -27,7 +27,7 @@ const PAGES = [
     title: 'Gel Manicure in Kerobokan, Bali | Rp 195.000 | Lollygagss',
     wa: "Hi Lollygagss Studio, I'd like to book a manicure.",
     // name on this page -> name on the services page, Fresha service
-    rows: [['Gel Manicure', 'Gel Manicure', 27443583], ['Cat Eye or Glitter', 'Nail Art: Effects (Cat Eye or Glitter)', 27844050],
+    rows: [['Gel Manicure', 'Gel Manicure', 27443583], ['Cat Eye or Glitter', 'Effects (Cat Eye or Glitter)', 27844050],
       ['Gel Removal', 'Gel Removal', 27443694], ['Hard Gel & Extension Removal', 'Hard Gel & Extension Removal', 27443698],
       ['Express Manicure', 'Express Manicure', 27443577]],
     biab: 'BIAB Manicure (Builder Overlay)', biabLine: 'Rp 325.000, 1 hour 30 minutes',
@@ -44,7 +44,7 @@ const PAGES = [
     book: 'Pesan', h1: 'Nail Gel dan Manicure di Kerobokan',
     title: 'Nail Gel di Kerobokan, Bali | Rp 195.000 | Lollygagss',
     wa: 'Halo Lollygagss Studio, saya mau pesan manicure.',
-    rows: [['Manikur Gel', 'Manikur Gel', 27443583], ['Cat Eye atau Glitter', 'Seni Kuku: Effects (Cat Eye atau Glitter)', 27844050],
+    rows: [['Manikur Gel', 'Manikur Gel', 27443583], ['Cat Eye atau Glitter', 'Effects (Cat Eye atau Glitter)', 27844050],
       ['Pelepasan Gel', 'Pelepasan Gel', 27443694], ['Pelepasan Hard Gel & Ekstensi', 'Pelepasan Hard Gel & Ekstensi', 27443698],
       ['Express Manicure', 'Express Manicure', 27443577]],
     biab: 'Manikur BIAB (Builder Overlay)', biabLine: 'Rp 325.000, 1 jam 30 menit',
