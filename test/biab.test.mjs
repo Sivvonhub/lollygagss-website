@@ -1,7 +1,7 @@
 // BIAB manicure pages (v2.78), rebuilt in the manicure pages' layout: one H1,
 // seven Book buttons on the services pages' own Fresha links, prices and times
 // equal to services.html and the Service JSON-LD, the distance cards equal to
-// the home service page's, ten FAQ items equal to the FAQPage JSON-LD with the
+// the home service page's, eleven FAQ items equal to the FAQPage JSON-LD with the
 // approved "What is included" question first, three studio pictures (none of
 // the old bottle photos), the page's own WhatsApp lines, no rebalance wording
 // while the menu has no infill service, and no link to the BIAB journal article.
@@ -202,11 +202,11 @@ for (const P of PAGES) {
     for (const id of ids) assert.equal(html.split(` id="${id}"`).length - 1, 1, `one #${id}`);
   });
 
-  test(`${P.file}: FAQPage JSON-LD equals the visible questions (ten, the approved one first and open)`, () => {
+  test(`${P.file}: FAQPage JSON-LD equals the visible questions (eleven, the approved one first and open)`, () => {
     const ld = ldBlock(html, 'FAQPage');
     const visible = [...main.matchAll(/<details class="faq-item"( open)?>\s*<summary><h3 class="faq-q">([\s\S]*?)<\/h3><\/summary>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/details>/g)];
-    assert.equal(visible.length, 10);
-    assert.deepEqual(visible.map((m) => !!m[1]), [true, ...Array(9).fill(false)], 'only the first is open');
+    assert.equal(visible.length, 11);
+    assert.deepEqual(visible.map((m) => !!m[1]), [true, ...Array(10).fill(false)], 'only the first is open');
     const qa = visible.map((m) => [decode(m[2]), decode(m[3])]);
     assert.deepEqual(qa, ld.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
     assert.deepEqual(qa[0], P.first, 'the question approved on 23 Dec, word for word');

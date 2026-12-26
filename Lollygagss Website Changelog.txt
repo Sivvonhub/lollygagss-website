@@ -1,3 +1,17 @@
+v2.87 - 27 December 2026
+
+One payment question added to the two BIAB pages (Project doc claude/overseer-brief-biab-payment-question-2026-12-27.md, on Simon's yes of 27 Dec). The other 12 landing pages already had it.
+
+1. /biab-manicure-kerobokan: "How can I pay?" / "Cash, QRIS or Indonesian bank transfer."
+
+2. /id/biab-manicure-kerobokan: "Bisa bayar pakai apa?" / "Tunai, QRIS atau transfer bank Indonesia."
+
+It is the last question on each page, after the location question, closed at the start, and is word for word the same in the visible list and the FAQPage structured data. Each page now has 11 questions (10 before). The wording is copied from the manicure pages, so there is no new Indonesian for Dianti to read.
+
+Checks: npm test 495 pass (495 before; test/biab.test.mjs now expects 11 questions). scripts/check-b5-guards.mjs against main: only these two pages differ, in the page hash. sync-dates set these two pages to 2026-12-27 in sitemap.xml. Chrome on a private copy with outside addresses blocked, both languages, at 360, 390, 768, 1024 and 1280 px: no sideways scroll, no script errors, and the new question opens. Not checked on a real phone.
+
+Not changed: any other wording, prices, Book link addresses, WhatsApp lines, the wa-opener block, GA4, Clarity, book_click, the arrival counter, titles, descriptions, canonical, hreflang and page addresses.
+
 v2.86 - 25 December 2026
 
 The last small update before the page freeze: three changes and nothing else (Project doc claude/fable-brief-last-small-update-2026-12-25.md, on Simon's yes of 25 Dec).
