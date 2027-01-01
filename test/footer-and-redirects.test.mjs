@@ -26,7 +26,7 @@ const PAGES = ALL.filter((f) => f !== '404.html');
 const COPYRIGHT = /(?:©|&copy;)[^<]*/g;
 
 test('every page has one copyright line, and none carries a year', () => {
-  assert.equal(PAGES.length, 25);
+  assert.equal(PAGES.length, 27);
   assert.doesNotMatch(read('404.html'), /©|&copy;/);
   for (const f of PAGES) {
     const lines = read(f).match(COPYRIGHT) || [];

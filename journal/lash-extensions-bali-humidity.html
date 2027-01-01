@@ -772,6 +772,10 @@
     .currency-bar > span, .lang-btn, .svc-table th { color:var(--gray-dark); }
     .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
     .journal-card-link { display:inline-block; padding:8px 0; }
+    /* Privacy link beside the copyright line (v2.88) */
+    .footer-btm-bar { flex-wrap:wrap; column-gap:18px; }
+    .footer-privacy { display:inline-flex; align-items:center; min-height:44px; margin-right:auto; font-family:'Jost',sans-serif; font-size:10px; letter-spacing:1px; color:rgba(255,255,255,.55); text-decoration:none; }
+    .footer-privacy:hover, .footer-privacy:focus-visible { color:var(--white); text-decoration:underline; text-underline-offset:3px; }
   </style>
 </head>
 <body>
@@ -1078,6 +1082,7 @@
   </div>
   <div class="footer-btm-bar">
     <p>© Lollygagss Studio. Bali, Indonesia.</p>
+    <a class="footer-privacy" href="/privacy">Privacy</a>
     <p>Jl. Persada II No. 4B, Kerobokan Kelod, Kuta Utara, Bali 80361</p>
   </div>
 </footer>

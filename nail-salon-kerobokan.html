@@ -668,6 +668,10 @@
     .lp-secondary-link { display:inline-block; padding:12px 0; }
     .journal-card-link { display:inline-block; padding:8px 0; }
     .fx-note { font-family:'Jost',sans-serif; font-size:11px; color:var(--gray-dark); margin-top:10px; }
+    /* Privacy link beside the copyright line (v2.88) */
+    .footer-btm { flex-wrap:wrap; column-gap:18px; }
+    .footer-privacy { display:inline-flex; align-items:center; min-height:44px; margin-right:auto; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:rgba(255,255,255,.55); text-decoration:none; }
+    .footer-privacy:hover, .footer-privacy:focus-visible { color:var(--white); text-decoration:underline; text-underline-offset:3px; }
   </style>
 </head>
 <body>
@@ -1087,6 +1091,7 @@
   </div>
   <div class="footer-btm">
     <p>© Lollygagss Studio. Bali, Indonesia.</p>
+    <a class="footer-privacy" href="/privacy">Privacy</a>
     <a href="https://www.instagram.com/lollygagss_studio/" target="_blank" rel="noopener" style="color:var(--rose-light);text-decoration:none;">♥ @lollygagss_studio</a>
   </div>
 </footer>
