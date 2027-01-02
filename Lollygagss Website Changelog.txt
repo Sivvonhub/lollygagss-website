@@ -1,3 +1,21 @@
+v2.88 - 2 January 2027
+
+Privacy page in English and Indonesian, and a link to it at the bottom of every page (Project doc claude/cc-brief-privacy-page-2027-01-02.md; wording approved by Simon on 2 Jan). A written exception to the January page freeze, so that it is live before the search read of 5 Jan to 1 Feb.
+
+1. New pages: /privacy and /id/privacy. One plain column of text in the site's own fonts, with the usual header and footer. Both are noindex and are not in sitemap.xml or llms.txt, like the links page, so they add nothing to the search read.
+
+2. Footer: "Privacy" ("Privasi" on the Indonesian pages) beside the copyright line on all 25 existing pages and the two new ones. The bar now wraps on a narrow phone. The copyright line itself is unchanged.
+
+3. Page list: both addresses added to HTML_PAGE_PATHS in api/_hit-shared.js, so visits are counted under their own path.
+
+Dates left alone on purpose: scripts/sync-dates.mjs was not run. The only new visible text on existing pages is one footer link, and running it would have marked all 24 sitemap pages and the four guides as updated. The next page change runs it as usual; it compares with main, so this link will not count then.
+
+No native speaker has read the Indonesian.
+
+Checks: npm test 503 pass (495 before; test/privacy.test.mjs is new, 4 tests, the page structure and footer tests now cover the two new pages, and two page counts went from 25 to 27). scripts/check-b5-guards.mjs against main: on the 25 existing pages only the page hash differs. Chrome on a private copy with outside addresses blocked, ten pages at 360, 390, 768 and 1280 px: no sideways scroll, no script errors, the link is 44 px high and can be tapped, and the language buttons go to the matching privacy page. Not checked on a real phone.
+
+Not changed: any other wording, prices, Book link addresses, WhatsApp lines, the wa-opener block, GA4, Google Ads, Clarity, book_click, titles, descriptions, canonicals, redirects and structured data on existing pages, and sitemap.xml.
+
 v2.87 - 27 December 2026
 
 One payment question added to the two BIAB pages (Project doc claude/overseer-brief-biab-payment-question-2026-12-27.md, on Simon's yes of 27 Dec). The other 12 landing pages already had it.

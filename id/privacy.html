@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.className+=' js';</script>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <!-- Server-side arrival beacon: fires immediately during head parse, ahead of gtag -->
+  <script>
+  try {
+    var __g = /[?&](gclid|gbraid|wbraid)=/.test(location.search) ? 1 : 0;
+    var __t = /[?&]bcn=test(&|$)/.test(location.search) ? 1 : 0;
+    var __ect = (navigator.connection && navigator.connection.effectiveType) || '';
+    var __vw = window.innerWidth || document.documentElement.clientWidth || 0;
+    var __u = '/api/a?p=' + encodeURIComponent(location.pathname) +
+      '&g=' + __g + '&ect=' + encodeURIComponent(__ect) + '&vw=' + __vw +
+      (__t ? '&t=1' : '');
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(__u);
+    } else {
+      fetch(__u, { method: 'POST', keepalive: true });
+    }
+  } catch (e) {}
+  </script>
+
+  <title>Privasi | Lollygagss Studio</title>
+  <meta name="description" content="Cara Lollygagss Studio di Kerobokan, Bali menjaga data Anda.">
+  <meta name="robots" content="noindex, follow">
+
+  <!-- Search Console Verification -->
+  <meta name="google-site-verification" content="Z0zSRF8admGdH7TZp5bXov08-XMq9WgDhtPPXUL3Zb4" />
+
+  <!-- Open Graph (social sharing) -->
+  <meta property="og:title" content="Privasi | Lollygagss Studio">
+  <meta property="og:description" content="Cara Lollygagss Studio di Kerobokan, Bali menjaga data Anda.">
+  <meta property="og:image" content="https://lollygagss.id/images/journal/biab-nails-bali-kerobokan.jpg">
+  <meta property="og:image:secure_url" content="https://lollygagss.id/images/journal/biab-nails-bali-kerobokan.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1600">
+  <meta property="og:image:alt" content="Manikur BIAB dengan kuku gel pink di Lollygagss Studio, Kerobokan Bali">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lollygagss.id/id/privacy">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Lollygagss Studio">
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privasi | Lollygagss Studio">
+  <meta name="twitter:description" content="Cara Lollygagss Studio di Kerobokan, Bali menjaga data Anda.">
+  <meta name="twitter:image" content="https://lollygagss.id/images/journal/biab-nails-bali-kerobokan.jpg">
+  <link rel="canonical" href="https://lollygagss.id/id/privacy">
+
+  <!-- Google Analytics -->
+  <script>
+  // Production only: keep Vercel preview traffic out of the GA4 property.
+  if (location.hostname === 'lollygagss.id') {
+    var __gaLoader = document.createElement('script');
+    __gaLoader.async = true;
+    __gaLoader.src = 'https://www.googletagmanager.com/gtag/js?id=G-62J9EXMBRP';
+    document.head.appendChild(__gaLoader);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-62J9EXMBRP');
+    gtag('config', 'AW-18316090924');
+  }
+  </script>
+
+  <!-- Fresha booking click event -->
+  <script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="fresha.com"]');
+    if (!a || typeof gtag !== 'function') return;
+    gtag('event', 'book_click', {
+      link_url: a.href,
+      link_text: (a.textContent || '').trim().slice(0, 100),
+      transport_type: 'beacon'
+    });
+  }, true);
+  </script>
+
+  <!-- Microsoft Clarity (deferred: idle callback / 1.5s fallback / first scroll or touch) -->
+  <script type="text/javascript">
+    (function() {
+      var clarityInited = false;
+      function initClarity() {
+        if (clarityInited) return;
+        clarityInited = true;
+        (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "wm9ol66bbv");
+      }
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(initClarity, { timeout: 2000 });
+      } else {
+        setTimeout(initClarity, 1500);
+      }
+      window.addEventListener('scroll', initClarity, { once: true, passive: true });
+      window.addEventListener('touchstart', initClarity, { once: true, passive: true });
+    })();
+  </script>
+
+  <link rel="preload" href="/fonts/jost-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jost-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/playfair-display-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Above-the-fold faces only, inlined so they're available before fonts.css
+       (now non-blocking, loaded below) finishes fetching. Keep in sync with
+       fonts.css's rules for these same six faces if they ever change. */
+    @font-face {
+      font-family: 'Jost'; font-style: normal; font-weight: 300; font-display: swap;
+      src: url(/fonts/jost-300-normal-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Jost'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url(/fonts/jost-400-normal-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Jost'; font-style: normal; font-weight: 500; font-display: swap;
+      src: url(/fonts/jost-500-normal-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap;
+      src: url(/fonts/playfair-display-700-normal-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Dancing Script'; font-style: normal; font-weight: 600; font-display: swap;
+      src: url(/fonts/dancing-script-600-normal-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap;
+      src: url(/fonts/cormorant-garamond-400-italic-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="preload" as="style" href="/fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/fonts/fonts.css"></noscript>
+  <style>
+    :root {
+      --white:      #FFFFFF;
+      --cream:      #FAF7F5;
+      --blush:      #F0E8E6;
+      --rose:       #C4796F;
+      --rose-light: #E8A89E;
+      --rose-dark:  #8F4E46;
+      --black:      #1A1A1A;
+      --gray-dark:  #4A4A4A;
+      --gray:       #8A8A8A;
+      --gray-light: #E0DAD8;
+      --nav-h:      72px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'Cormorant Garamond', serif;
+      background:var(--white);
+      color:var(--black);
+      overflow-x:hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      height:var(--nav-h);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 48px;
+      background:rgba(255,255,255,0.96);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--gray-light);
+      transition:box-shadow 0.3s;
+    }
+    .nav-logo { display:flex; align-items:center; gap:10px; cursor:pointer; }
+    .nav-logo picture { display:block; line-height:0; }
+    .nav-logo img { display:block; height:56px; width:auto; }
+    @media(max-width:768px) { .nav-logo img { height:46px; } }
+    .nav-links { display:flex; gap:36px; list-style:none; }
+    .nav-links a {
+      font-family:'Jost',sans-serif; font-size:11px; font-weight:400;
+      letter-spacing:2.5px; text-transform:uppercase;
+      text-decoration:none; color:var(--black);
+      cursor:pointer; transition:color .2s;
+      padding-bottom:3px; border-bottom:1px solid transparent;
+    }
+    .nav-links a:hover { color:var(--rose); }
+    .nav-links a.active { color:var(--rose); border-bottom-color:var(--rose); }
+    .nav-right { display:flex; align-items:center; gap:14px; }
+    .lang-toggle { display:flex; gap:4px; }
+    .lang-btn {
+      font-family:'Jost',sans-serif; font-size:11px; font-weight:500;
+      padding:5px 10px; border:1px solid var(--gray-light);
+      background:none; cursor:pointer; border-radius:2px;
+      transition:all .2s; color:var(--gray);
+    }
+    .lang-btn.active { background:var(--black); color:var(--white); border-color:var(--black); }
+    .currency-select {
+      font-family:'Jost',sans-serif; font-size:11px;
+      border:1px solid var(--gray-light); background:none;
+      padding:5px 10px; border-radius:2px; cursor:pointer; color:var(--gray-dark);
+      outline:none;
+    }
+    .btn-book-nav {
+      font-family:'Jost',sans-serif; font-size:11px; font-weight:500;
+      letter-spacing:2px; text-transform:uppercase;
+      padding:11px 26px; background:var(--black); color:var(--white);
+      border:none; cursor:pointer; transition:background .2s;
+      display:inline-block; text-decoration:none;
+    }
+    .btn-book-nav:hover { background:var(--rose); }
+
+    /* ── MOBILE HAMBURGER ── */
+    .nav-hamburger {
+      display:none; flex-direction:column; gap:5px; cursor:pointer;
+      background:none; border:none; padding:4px;
+    }
+    .nav-hamburger span {
+      display:block; width:22px; height:1.5px; background:var(--black); transition:all .3s;
+    }
+    .nav-mobile-menu {
+      display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+      background:var(--white); border-bottom:1px solid var(--gray-light);
+      padding:24px; z-index:199; flex-direction:column; gap:20px;
+    }
+    .nav-mobile-menu.open { display:flex; }
+    .nav-mobile-menu a {
+      font-family:'Jost',sans-serif; font-size:12px; letter-spacing:2px;
+      text-transform:uppercase; color:var(--gray-dark); text-decoration:none;
+    }
+    .nav-mobile-menu a.active { color:var(--rose); }
+
+    /* ── PAGES ── */
+    .js .page { display:none; padding-top:var(--nav-h); }
+    .page.active { display:block; }
+
+    /* ── PRIVACY PAGE ── */
+    .privacy { max-width:728px; margin:0 auto; padding:calc(var(--nav-h) + 72px) 24px 96px; }
+    .privacy h1 { font-family:'Playfair Display',serif; font-size:clamp(34px,4vw,56px); font-weight:700; line-height:1.08; margin-bottom:14px; }
+    .privacy h2 { font-family:'Playfair Display',serif; font-size:clamp(21px,2.2vw,26px); font-weight:700; line-height:1.25; margin:44px 0 10px; }
+    .privacy p { font-family:'Jost',sans-serif; font-size:16px; font-weight:300; line-height:1.75; color:var(--gray-dark); }
+    .privacy .privacy-date { font-size:13px; margin-bottom:32px; }
+    .privacy a { color:var(--rose-dark); text-underline-offset:3px; }
+    @media(max-width:768px) { .privacy { padding-top:calc(var(--nav-h) + 44px); padding-bottom:64px; } }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-float {
+      position:fixed; bottom:32px; right:32px; z-index:300;
+      width:58px; height:58px; background:#25D366; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; box-shadow:0 4px 24px rgba(37,211,102,.45);
+      transition:transform .2s, box-shadow .2s; text-decoration:none;
+    }
+    .wa-float:hover { transform:scale(1.1); box-shadow:0 6px 32px rgba(37,211,102,.55); }
+
+    /* ── FOOTER ── */
+    footer { background:var(--black); color:var(--white); padding:64px 48px 32px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; max-width:1100px; margin:0 auto 52px; }
+    @media(min-width:769px) and (max-width:1024px) { .footer-grid { grid-template-columns:1fr 1fr; gap:40px; } }
+    .footer-brand p { font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic; color:rgba(255,255,255,.55); line-height:1.75; margin-top:18px; max-width:320px; }
+    .footer-logo-badge { display:inline-block; position:relative; width:50px; height:50px; border-radius:50%; background:#fff; }
+    .footer-logo-badge picture { display:block; line-height:0; }
+    .footer-logo-badge img { display:block; position:absolute; top:50%; left:50%; width:40px; height:auto; transform:translate(-50%,-50%); }
+    .footer-h { font-family:'Jost',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-light); margin-bottom:20px; }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .footer-links li a { font-family:'Cormorant Garamond',serif; font-size:18px; color:rgba(255,255,255,.65); text-decoration:none; cursor:pointer; transition:color .2s; }
+    .footer-links li a:hover { color:var(--rose-light); }
+    .footer-btm { max-width:1100px; margin:0 auto; padding-top:24px; border-top:1px solid rgba(255,255,255,.1); display:flex; justify-content:space-between; align-items:center; }
+    .footer-btm p { font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:rgba(255,255,255,.55); }
+    /* Footer social icons */
+    .footer-social { display:flex; gap:12px; margin-top:22px; }
+    .footer-social a { width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.7); transition:all .25s; text-decoration:none; }
+    .footer-social a:hover { background:var(--rose); border-color:var(--rose); color:var(--white); transform:translateY(-3px); }
+    .footer-social svg { width:18px; height:18px; }
+    /* Animated nav underline */
+    .nav-links a { position:relative; }
+    .nav-links a::after { content:''; position:absolute; left:50%; bottom:-1px; width:0; height:1px; background:var(--rose); transform:translateX(-50%); transition:width .3s ease; }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .nav-links a.active { border-bottom-color:transparent; }
+    /* Currency price flash */
+    [data-idr] { transition:opacity .18s ease; }
+    [data-idr].price-flash { opacity:0; }
+    /* Scroll reveals */
+    .js .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    /* Magnetic WhatsApp */
+    .wa-float { transition:transform .18s ease, box-shadow .2s ease; }
+    /* Sticky mobile book bar */
+    .mobile-book-bar { display:none; }
+    @media(max-width:768px) {
+      .mobile-book-bar {
+        display:flex; position:fixed; bottom:0; left:0; right:0; z-index:250;
+        background:var(--white); border-top:1px solid var(--gray-light);
+        box-shadow:0 -4px 20px rgba(0,0,0,.08);
+      }
+      .mobile-book-bar a {
+        flex:1; text-align:center; padding:15px 8px;
+        font-family:'Jost',sans-serif; font-size:11px; font-weight:500;
+        letter-spacing:2px; text-transform:uppercase; text-decoration:none;
+        display:flex; align-items:center; justify-content:center; gap:8px;
+      }
+      .mbb-wa   { background:#075E54; color:#fff; }
+      .mbb-book { background:var(--black); color:#fff; }
+      .wa-float { display:none; }
+      body { padding-bottom:50px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .reveal { opacity:1 !important; transform:none !important; transition:none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px) {
+      nav { padding:0 20px; }
+      .nav-links, .currency-select { display:none; }
+      .nav-hamburger { display:flex; }
+      .btn-book-nav { padding:10px 18px; font-size:10px; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-grid { gap:40px; }
+    }
+      /* Accessibility (Dec 2026): darker text where the light rose or grey fell
+       below 4.5:1 on white, and a 44 px tap area for the menu button. */
+    .lang-btn { color:var(--gray-dark); }
+    .nav-hamburger { min-width:44px; min-height:44px; align-items:center; justify-content:center; }
+    /* Privacy link beside the copyright line (v2.88) */
+    .footer-btm { flex-wrap:wrap; column-gap:18px; }
+    .footer-privacy { display:inline-flex; align-items:center; min-height:44px; margin-right:auto; font-family:'Jost',sans-serif; font-size:11px; letter-spacing:1px; color:rgba(255,255,255,.55); text-decoration:none; }
+    .footer-privacy:hover, .footer-privacy:focus-visible { color:var(--white); text-decoration:underline; text-underline-offset:3px; }
+  </style>
+</head>
+<body>
+
+
+<!-- ══ NAVIGATION ══ -->
+<nav id="navbar">
+  <a class="nav-logo" href="/id" style="text-decoration:none;" aria-label="Lollygagss Studio, beranda">
+    <picture>
+      <source type="image/webp" srcset="/images/brand/lollygagss-studio-logo-64.webp 1x, /images/brand/lollygagss-studio-logo-128.webp 2x, /images/brand/lollygagss-studio-logo-192.webp 3x">
+      <img src="/images/brand/lollygagss-studio-logo-64.png" srcset="/images/brand/lollygagss-studio-logo-64.png 1x, /images/brand/lollygagss-studio-logo-128.png 2x, /images/brand/lollygagss-studio-logo-192.png 3x" width="78" height="64" alt="" decoding="async">
+    </picture>
+  </a>
+
+  <ul class="nav-links">
+    <li><a id="nav-home" href="/id">Beranda</a></li>
+    <li><a id="nav-services" href="/id/services">Layanan</a></li>
+    <li><a id="nav-about" href="/id#about">Tentang</a></li>
+    <li><a id="nav-gallery" href="/id#gallery">Galeri</a></li>
+    <li><a id="nav-journal" href="/id/journal">Jurnal</a></li>
+    <li><a id="nav-contact" href="/id#contact">Kontak</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <a class="lang-btn" href="/privacy" style="text-decoration:none;display:inline-block;">EN</a>
+      <span class="lang-btn active" style="display:inline-block;">ID</span>
+    </div>
+    <select class="currency-select" aria-label="Mata uang" onchange="setCurrency(this.value)">
+      <option value="IDR">IDR</option>
+      <option value="AUD">AUD</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="GBP">GBP</option>
+    </select>
+    <a class="btn-book-nav" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Pesan</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Buka menu" aria-controls="mobileMenu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="/id">Beranda</a>
+  <a href="/id/services">Layanan</a>
+  <a href="/id#about">Tentang</a>
+  <a href="/id#gallery">Galeri</a>
+  <a href="/id/journal">Jurnal</a>
+  <a href="/id#contact">Kontak</a>
+</div>
+
+
+<main id="main">
+<article class="privacy">
+  <h1>Privasi</h1>
+  <p class="privacy-date">Terakhir diperbarui: 2 Januari 2027</p>
+  <p>Lollygagss Studio adalah studio kuku dan bulu mata di Kerobokan, Bali. Begini cara kami menjaga data Anda.</p>
+
+  <h2>Apa yang kami simpan dan alasannya</h2>
+  <p>Saat Anda booking atau mengirim pesan, kami menyimpan nama, kontak, jadwal janji, pembayaran, dan percakapan Anda dengan kami. Kami memakainya untuk mengatur janji, melayani Anda, mencatat keuangan, dan memperbaiki layanan studio. Jika Anda memberi tahu kami tentang alergi atau kondisi kesehatan, kami memakainya hanya agar perawatan Anda aman. Kami meminta izin sebelum mengunggah foto Anda.</p>
+
+  <h2>Website ini</h2>
+  <p>Kami memakai cookie dan alat serupa, termasuk Google Analytics, Google Ads, dan Microsoft Clarity, untuk melihat bagaimana website digunakan dan apakah iklan kami berhasil. Anda bisa memblokir cookie di browser dan website tetap berfungsi.</p>
+
+  <h2>Dengan siapa kami membagikannya</h2>
+  <p>Kami tidak pernah menjual data Anda. Kami membagikannya hanya kepada perusahaan yang membantu kami menjalankan studio, seperti layanan booking, pesan, website, iklan, dan laporan, termasuk alat AI. Sebagian menyimpan data di luar Indonesia.</p>
+
+  <h2>Berapa lama kami menyimpannya</h2>
+  <p>Kami menyimpan data klien selama kami membutuhkannya untuk melayani Anda sebagai klien, dan catatan pembayaran selama diwajibkan oleh hukum. Hanya orang yang menjalankan studio yang bisa membukanya.</p>
+
+  <h2>Pilihan Anda</h2>
+  <p>Anda bisa meminta untuk melihat, memperbaiki, atau menghapus data Anda, atau berubah pikiran tentang foto. Kirim email ke <a href="mailto:hello@lollygagss.id">hello@lollygagss.id</a> atau pesan <a href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20tanya." target="_blank" rel="noopener">WhatsApp</a>. Kami akan memastikan itu benar Anda dan menjawab dalam tiga hari. Jika ada data yang wajib kami simpan menurut hukum, kami akan memberi tahu Anda.</p>
+</article>
+</main>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo-badge" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/images/brand/lollygagss-studio-logo-64.webp 1x, /images/brand/lollygagss-studio-logo-128.webp 2x, /images/brand/lollygagss-studio-logo-192.webp 3x">
+          <img src="/images/brand/lollygagss-studio-logo-64.png" srcset="/images/brand/lollygagss-studio-logo-64.png 1x, /images/brand/lollygagss-studio-logo-128.png 2x, /images/brand/lollygagss-studio-logo-192.png 3x" width="40" height="33" alt="" decoding="async">
+        </picture>
+      </span>
+      <p>Studio kuku dan bulu mata di jantung Kerobokan, Bali. Presisi, kepedulian, dan seni, untuk Anda.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/lollygagss_studio/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.threads.com/@lollygagss_studio" target="_blank" rel="noopener" aria-label="Threads">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.18 22h-.04c-2.85-.02-5.04-.95-6.51-2.78C4.27 17.6 3.6 15.21 3.55 12.27v-.04c.05-2.94.72-5.33 2.08-6.95C7.1 3.45 9.29 2.52 12.14 2.5h.04c2.18.02 4 .51 5.41 1.48 1.33.91 2.26 2.21 2.77 3.86l-1.85.55c-.84-2.66-2.74-4.02-5.34-4.04-1.72.01-3.02.55-3.87 1.6-.79.98-1.2 2.39-1.24 4.21v.07c.04 1.82.45 3.23 1.24 4.21.85 1.05 2.15 1.59 3.87 1.6 1.55-.01 2.58-.38 3.44-1.23.99-.98 1.07-2.18 1-2.94-.41 1.5-1.65 2.39-3.34 2.39-2.05 0-3.4-1.18-3.4-2.99 0-1.79 1.46-2.9 3.61-2.9.78 0 1.5.12 2.11.35-.08-1.32-.78-2.08-2.05-2.09-.86 0-1.49.31-1.94 1.04l-1.68-1.01c.74-1.21 1.95-1.86 3.62-1.86 2.51.02 3.9 1.62 3.97 4.3.01.06.01.13.01.19v.06c0 .06 0 .11-.01.17.93.56 1.62 1.36 2 2.34.5 1.29.53 3.4-1.18 5.11-1.31 1.31-2.9 1.9-5.16 1.92z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-h">Navigasi</div>
+      <ul class="footer-links">
+        <li><a href="/id">Beranda</a></li>
+        <li><a href="/id/services">Layanan</a></li>
+        <li><a href="/id/home-service-bali">Layanan ke Rumah</a></li>
+        <li><a href="/id#about">Tentang</a></li>
+        <li><a href="/id#gallery">Galeri</a></li>
+        <li><a href="/id/journal">Jurnal</a></li>
+        <li><a href="/id#contact">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Layanan Kami</div>
+      <ul class="footer-links">
+        <li><a href="/id/manicure-kerobokan">Nail Gel dan Manicure</a></li>
+        <li><a href="/id/biab-manicure-kerobokan">Manikur BIAB</a></li>
+        <li><a href="/id/nail-art-kerobokan">Nail Art</a></li>
+        <li><a href="/id/pedicure-kerobokan">Pedicure</a></li>
+        <li><a href="/id/lash-extensions-kerobokan">Eyelash Extension</a></li>
+        <li><a href="/id/salon-kuku-kerobokan">Salon Kuku Kerobokan</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-h">Kontak</div>
+      <ul class="footer-links">
+        <li><a href="tel:+6285121950351">+62 851-2195-0351</a></li>
+        <li><a href="mailto:hello@lollygagss.id">hello@lollygagss.id</a></li>
+        <li><a href="https://www.instagram.com/lollygagss_studio/" target="_blank">@lollygagss_studio</a></li>
+        <li><a href="/id#contact">Jl. Persada II No. 4B, Kerobokan</a></li>
+        <li><a href="/id#contact">Buka setiap hari, 09.00–19.00.</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p>© Lollygagss Studio. Bali, Indonesia.</p>
+    <a class="footer-privacy" href="/id/privacy">Privasi</a>
+    <p><a href="https://www.instagram.com/lollygagss_studio/" target="_blank" rel="noopener" style="color:var(--rose-light);text-decoration:none;">♥ @lollygagss_studio</a></p>
+  </div>
+</footer>
+
+<!-- ══ FLOATING WHATSAPP ══ -->
+<!-- ══ STICKY MOBILE BOOK BAR ══ -->
+<div class="mobile-book-bar">
+  <a class="mbb-wa" href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20booking." target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a class="mbb-book" href="https://www.fresha.com/id/a/lollygagss-studio-kuta-utara-jl-persada-ii-no-4b-ntnu6pao/booking?menu=true&share=true&dppub=true" target="_blank" rel="noopener">Pesan Sekarang</a>
+</div>
+
+<a class="wa-float" aria-label="WhatsApp" rel="noopener"
+   href="https://wa.me/6285121950351?text=Halo%20Lollygagss%20Studio%2C%20saya%20mau%20booking."
+   target="_blank" title="Chat di WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+  // ── ROUTING (dedicated page, no SPA routing needed) ──
+  function showPage(id) {
+    window.location.href = '/id#' + id;
+  }
+
+  // ── CURRENCY ──
+  let cur = 'IDR';
+  // Fallback rates (IDR base), refreshed 2026-07-23. Updated via live fetch below.
+  const RATES = { IDR:1, AUD:0.0000800, USD:0.0000560, EUR:0.0000490, GBP:0.0000420 };
+  const SYM   = { IDR:'Rp ', AUD:'A$\u00a0', USD:'US$\u00a0', EUR:'€\u00a0', GBP:'£\u00a0' };
+  const DEC   = { IDR:0, AUD:2, USD:2, EUR:2, GBP:2 };
+
+  // Live exchange rates: cached in localStorage for 24h so most visits skip
+  // the network call entirely; otherwise fetched after window.load so it
+  // never competes with anything render-critical (prices already render
+  // correctly on the fallback rates above).
+  (function() {
+    var CACHE_KEY = 'lg_rates_v1';
+    var TTL_MS = 24 * 60 * 60 * 1000;
+    function applyRates(rates) {
+      ['AUD','USD','EUR','GBP'].forEach(c => {
+        if (rates[c]) RATES[c] = rates[c];
+      });
+      if (cur !== 'IDR') updatePrices(cur);
+    }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (e) {}
+    if (cached && cached.rates && (Date.now() - cached.time) < TTL_MS) {
+      applyRates(cached.rates);
+      return;
+    }
+    window.addEventListener('load', function() {
+      fetch('https://api.exchangerate-api.com/v4/latest/IDR')
+        .then(r => r.json())
+        .then(d => {
+          if (d && d.rates) {
+            applyRates(d.rates);
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({ rates: d.rates, time: Date.now() }));
+            } catch (e) {}
+          }
+        })
+        .catch(() => {}); // silent, use fallback rates
+    });
+  })();
+
+  function formatPrice(idr, currency) {
+    const val = idr * RATES[currency];
+    return SYM[currency] + val.toLocaleString('en-AU',{
+      minimumFractionDigits: DEC[currency],
+      maximumFractionDigits: DEC[currency]
+    });
+  }
+
+  function updatePrices(currency) {
+    document.querySelectorAll('[data-idr]').forEach(el => {
+      el.classList.add('price-flash');
+      setTimeout(() => {
+        el.textContent = formatPrice(parseInt(el.getAttribute('data-idr')), currency);
+        el.classList.remove('price-flash');
+      }, 180);
+    });
+  }
+
+  function setCurrency(currency) {
+    cur = currency;
+    updatePrices(currency);
+    // Sync pills and select
+    document.querySelectorAll('.pill').forEach(p =>
+      p.classList.toggle('active', p.textContent === currency)
+    );
+    document.querySelector('.currency-select').value = currency;
+  }
+
+  function setCurrencyPill(btn, currency) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector('.currency-select').value = currency;
+    setCurrency(currency);
+  }
+
+  // ── NAV SHADOW ON SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.boxShadow =
+      window.scrollY > 20 ? '0 2px 24px rgba(0,0,0,0.08)' : 'none';
+  }, { passive:true });
+
+  // ── SCROLL REVEALS ──
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || !els.length) {
+      els.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ── MAGNETIC WHATSAPP ── (hover-capable devices only)
+  (function () {
+    const wa = document.querySelector('.wa-float');
+    if (!wa || !window.matchMedia('(hover:hover)').matches) return;
+    window.addEventListener('mousemove', (e) => {
+      const r = wa.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      if (Math.hypot(dx, dy) < 160) {
+        wa.style.transform = 'translate(' + (dx * 0.25) + 'px,' + (dy * 0.25) + 'px) scale(1.12)';
+      } else { wa.style.transform = ''; }
+    }, { passive: true });
+  })();
+  // Mobile hamburger menu
+  (function(){
+    var hb = document.getElementById('hamburger');
+    var mm = document.getElementById('mobileMenu');
+    if (hb && mm) {
+      hb.addEventListener('click', function(){ mm.classList.toggle('open'); });
+      mm.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ mm.classList.remove('open'); }); });
+    }
+  })();
+</script>
+<!-- Accessibility (Dec 2026): keep the menu button's aria-expanded in step with the menu. -->
+<script>
+(function () {
+  var hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+  if (!hb || !mm) return;
+  function sync() { hb.setAttribute('aria-expanded', mm.classList.contains('open') ? 'true' : 'false'); }
+  hb.addEventListener('click', function () { setTimeout(sync, 0); });
+  mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(sync, 0); }); });
+})();
+</script>
+<!-- wa-opener v2: adds how the visitor found us to pre-filled WhatsApp lines, and a short code for Google ad visitors (saved in the background to /api/r). Campaign, ad group and keyword are saved for ad visitors when the URL carries lgc, lgg, lgk. No click listener here: whatsapp_click comes from a GA4 rule on wa.me clicks. -->
+<script>
+(function () {
+  try {
+    var KEY = 'lg_wa_src', RKEY = 'lg_wa_ref', ABC = '23456789CDFHJKMNPQRTVWX', TYPES = ['gclid', 'gbraid', 'wbraid'];
+    var q = location.search, src = '', saved = '', rh = '', ref = '', st = null;
+    var um = (q.match(/[?&]utm_medium=([^&]*)/) || [])[1] || '';
+    var us = ((q.match(/[?&]utm_source=([^&]*)/) || [])[1] || '').toLowerCase();
+    try { rh = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
+    if (/[?&](gclid|gbraid|wbraid)=/.test(q)) src = 'ad';
+    else if (/^gbp/i.test(um)) src = 'maps';
+    else if (us === 'ig' || us === 'instagram' || /(^|\.)instagram\.com$/.test(rh)) src = 'instagram';
+    else if (us === 'threads' || /(^|\.)threads\.(com|net)$/.test(rh)) src = 'threads';
+    else if (us === 'facebook' || us === 'fb' || /(^|\.)facebook\.com$/.test(rh)) src = 'facebook';
+    else if (us === 'pinterest' || /(^|\.)pinterest\.[a-z.]+$/.test(rh)) src = 'pinterest';
+    else if (/(^|\.)google\.[a-z.]+$/.test(rh)) src = 'google';
+    try { saved = sessionStorage.getItem(KEY) || ''; } catch (e) {}
+    var use = src === 'ad' ? 'ad' : (saved || src);
+    if (!use) return;
+    try { sessionStorage.setItem(KEY, use); } catch (e) {}
+
+    // Ad visitors: a 5-character ref worked out from the click ID (same click
+    // ID, same ref), kept in sessionStorage with the record to save. Any
+    // problem (storage blocked, no fetch, odd click ID) means no ref and the
+    // v1 text. The ref is shown at once; the save never holds up a link.
+    function h53(s) {
+      var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch;
+      for (i = 0; i < s.length; i++) { ch = s.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507); h1 ^= Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507); h2 ^= Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+    }
+    function mkRef(s) { var h = h53(s), r = '', i; for (i = 0; i < 5; i++) { r += ABC.charAt(h % 23); h = Math.floor(h / 23); } return r; }
+    function load() { var o = null, s = sessionStorage.getItem(RKEY); try { o = JSON.parse(s || 'null'); } catch (e) {} return (o && typeof o === 'object' && o.pend && o.pend.filter) ? o : { cur: null, pend: [] }; }
+    function keep(o) { var s = JSON.stringify(o); sessionStorage.setItem(RKEY, s); return sessionStorage.getItem(RKEY) === s; }
+    // Campaign ID, ad group ID and keyword from the ad's address. A missing or
+    // odd value is left out; none at all gives null. Never throws.
+    function adOf(sp) {
+      var o = {}, any = false, num = /^[0-9]{1,20}$/, x;
+      try {
+        x = sp.get('lgc') || ''; if (num.test(x)) { o.c = x; any = true; }
+        x = sp.get('lgg') || ''; if (num.test(x)) { o.g = x; any = true; }
+        x = (sp.get('lgk') || '').toLowerCase().replace(/\s+/g, ' ').replace(/^ | $/g, '');
+        if (/^[a-z0-9 .&'+_-]{1,80}$/.test(x)) { o.k = x; any = true; }
+      } catch (e) {}
+      return any ? o : null;
+    }
+    if (use === 'ad' && typeof fetch === 'function') {
+      try {
+        st = load();
+        if (src === 'ad') {
+          var sp = new URLSearchParams(q), ids = {}, k = '', c = '', i, v;
+          for (i = 0; i < TYPES.length; i++) {
+            v = sp.get(TYPES[i]);
+            if (v === null) continue;
+            if (!k) { k = TYPES[i]; c = v; }
+            if (/^[A-Za-z0-9_-]{1,512}$/.test(v)) ids[TYPES[i]] = v;
+          }
+          var good = !!k && ids[k] === c;
+          if (!(good && st.cur && st.cur.k === k && st.cur.c === c)) {
+            st.pend = st.pend.filter(function (z) { return z && !(good && z.k === k && z.c === c); });
+            if (st.cur && !st.cur.ok && st.cur.n < 5) { st.pend.push(st.cur); if (st.pend.length > 3) st.pend.shift(); }
+            st.cur = good ? { r: mkRef(k + ':' + c), k: k, c: c, ids: ids, p: location.pathname, l: document.documentElement.lang === 'id' ? 'id' : 'en', t: /[?&]bcn=test(&|$)/.test(q) ? 1 : 0, a: new Date().toISOString(), ok: 0, n: 0 } : null;
+            var ad = good ? adOf(sp) : null;
+            if (ad) st.cur.ad = ad;
+          }
+          if (!keep(st)) st = null;
+        }
+        if (st && st.cur) ref = st.cur.r;
+      } catch (e) { st = null; ref = ''; }
+    }
+
+    var EN = { ad: 'I saw your ad', maps: 'I found you on Google Maps', instagram: 'I found you on Instagram', threads: 'I found you on Threads', facebook: 'I found you on Facebook', pinterest: 'I found you on Pinterest', google: 'I found you on Google' };
+    var ID = { ad: 'saya lihat iklannya', maps: 'saya tahu dari Google Maps', instagram: 'saya tahu dari Instagram', threads: 'saya tahu dari Threads', facebook: 'saya tahu dari Facebook', pinterest: 'saya tahu dari Pinterest', google: 'saya tahu dari Google' };
+    if (!EN[use]) return;
+    // Ad visitors with a ref: the v1 line, then the code as its own sentence.
+    function withCode(s, code) { return /[.!?]$/.test(s) ? s + code : s + '.' + code; }
+    var GE = 'Hi Lollygagss Studio, ', GI = 'Halo Lollygagss Studio, ';
+    var links = document.querySelectorAll('a[href^="https://wa.me/"]'), next = [];
+    for (var j = 0; j < links.length; j++) {
+      var u = new URL(links[j].href), t = u.searchParams.get('text'), n = '';
+      if (!t) continue;
+      if (t.indexOf(GE) === 0) { n = GE + EN[use] + ' and ' + t.slice(GE.length); if (ref) n = withCode(n, ' My code is ' + ref + '.'); }
+      else if (t.indexOf(GI) === 0) { n = GI + ID[use] + ' dan ' + t.slice(GI.length).replace(/^saya /, ''); if (ref) n = withCode(n, ' Kode saya ' + ref + '.'); }
+      if (n) next.push([links[j], u.origin + u.pathname + '?text=' + encodeURIComponent(n).replace(/'/g, '%27')]);
+    }
+    for (var m = 0; m < next.length; m++) next[m][0].href = next[m][1];
+
+    // Background save, with retries: once more on this page after 4 s, on
+    // every later page of the visit, and on a back/forward-cache restore.
+    // Up to 5 attempts per record. A 400 (rejected) is not retried.
+    if (!st) return;
+    var again = false, busy = {};
+    function mark(rec, ok, stop) {
+      try {
+        var o = load(), all = [o.cur].concat(o.pend), x;
+        for (var y = 0; y < all.length; y++) {
+          x = all[y];
+          if (x && x.k === rec.k && x.c === rec.c) { if (ok) x.ok = 1; if (stop) x.n = 5; }
+        }
+        o.pend = o.pend.filter(function (z) { return z && !z.ok && z.n < 5; });
+        keep(o);
+      } catch (e) {}
+    }
+    function flush() {
+      try {
+        var o = load(), all = [o.cur].concat(o.pend), out = [];
+        for (var y = 0; y < all.length; y++) {
+          var rec = all[y];
+          if (!rec || rec.ok || rec.n >= 5 || busy[rec.k + ':' + rec.c]) continue;
+          rec.n++;
+          out.push(rec);
+        }
+        if (!out.length || !keep(o)) return;
+        out.forEach(function (rec) {
+          var id = rec.k + ':' + rec.c;
+          busy[id] = 1;
+          var msg = { r: rec.r, k: rec.k, c: rec.c, ids: rec.ids, p: rec.p, l: rec.l, t: rec.t, a: rec.a, n: rec.n };
+          if (rec.ad) msg.ad = rec.ad;
+          var body = JSON.stringify(msg);
+          fetch('/api/r', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).then(function (res) {
+            busy[id] = 0;
+            if (res.ok) mark(rec, true, false);
+            else if (res.status === 400) mark(rec, false, true);
+            else retry();
+          }, function () { busy[id] = 0; retry(); });
+        });
+      } catch (e) {}
+    }
+    function retry() { if (!again) { again = true; setTimeout(flush, 4000); } }
+    flush();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) flush(); });
+  } catch (e) {}
+})();
+</script>
+
+</body>
+</html>
